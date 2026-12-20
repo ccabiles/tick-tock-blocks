@@ -9,7 +9,7 @@ A colourful game that helps young children learn to tell the time, on analog and
 - Stars, streaks and 15 achievement badges
 - A practice clock with draggable hands that reads the time aloud
 - Read-aloud mode for children who can't read yet
-- Add your own picture and name for each character (pictures stay in your browser)
+- Paint each character a colour of your choice, or add your own picture and name (saved in your browser)
 
 ## Play
 

@@ -79,6 +79,12 @@ button:focus-visible,input:focus-visible{outline:4px solid var(--blue);outline-o
 .mpb{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 8px}
 .mpb label:focus-within{outline:4px solid #fff;outline-offset:3px}
 .vh{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden}
+.sw{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:4px 0 10px}
+.swb{width:36px;height:36px;border-radius:10px;border:3px solid var(--line);padding:0;position:relative;cursor:pointer}
+.swb.on{outline:4px solid #fff;outline-offset:2px}
+.swb.cust{background:conic-gradient(#e8302a,#ffd21f,#3fbf3f,#2f7bff,#8a4fe0,#e8302a)}
+.swb.cust:focus-within{outline:4px solid #fff;outline-offset:2px}
+.sw .link{color:#fff;min-height:36px}
 .nm{display:flex;align-items:center;gap:8px;font-weight:600;font-size:15px}
 .nm input{font:inherit;font-size:16px;width:9em;min-height:40px;padding:4px 10px;border-radius:12px;border:3px solid var(--line);background:#fff;color:#1d1a3a}
 .mp h3{font-size:24px;margin:0 0 4px}
@@ -217,7 +223,7 @@ footer{padding:22px 18px 40px;text-align:center;color:var(--soft);font-size:14px
   <div class="band ink">
     <div class="wrap">
       <h2>Meet the Block Pals</h2>
-      <p style="max-width:44em">Want different characters? Tap <b>Add picture</b> to use a photo of a favourite toy or your own drawing, and type a new name. Pictures stay in this browser on this device.</p>
+      <p style="max-width:44em">Tap a colour to paint a character. Want different characters? Tap <b>Add picture</b> to use a photo of a favourite toy or your own drawing, and type a new name. Pictures stay in this browser on this device.</p>
       <p id="pmsg" role="status" aria-live="polite" style="font-weight:700;min-height:1.5em"></p>
       <div class="meetg" id="meet"></div>
     </div>
@@ -309,12 +315,17 @@ const PALS={
   pip:{name:'Pip',cols:1,rows:1,c:'#5cc93b',l:'#7fe05f',d:'#337f1c',role:'Minutes',blurb:'One small block, one minute at a time. {n} spots every single tick.'}
 };
 const PK='ttb-pictures-v1',esc=v=>String(v).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
-let PICS={pics:{},names:{}};
+let PICS={pics:{},names:{},colors:{}};
+const SW=[['red','#e8302a'],['orange','#ff8a1f'],['yellow','#ffd21f'],['green','#3fbf3f'],['blue','#2f7bff'],['purple','#8a4fe0'],['pink','#ff5fa8'],['brown','#9b6a3c'],['grey','#9a9aa8'],['white','#f4f4f4']];
+const okHex=v=>/^#[0-9a-f]{6}$/i.test(v||'');
+function mix(h,t,a){const n=parseInt(h.slice(1),16),r=n>>16,g=n>>8&255,b=n&255,x=parseInt(t.slice(1),16);return '#'+[r,g,b].map((c,i)=>{const o=(x>>(16-8*i))&255;return Math.round(c+(o-c)*a).toString(16).padStart(2,'0')}).join('')}
+function tint(k){const h=PICS.colors[k];return okHex(h)?{c:h,l:mix(h,'#ffffff',.3),d:mix(h,'#000000',.42)}:{}}
+const col=k=>okHex(PICS.colors[k])?PICS.colors[k]:PALS[k].c;
 function applyNames(){for(const k in PALS){const p=PALS[k];p.def=p.def||p.name;const raw=(PICS.names[k]||'').trim()||p.def;p.raw=raw;p.name=esc(raw)}}
 function savePics(){try{localStorage.setItem(PK,JSON.stringify(PICS));return true}catch(e){return false}}
 function pal(k,mood='happy',s=1){const ph=PICS.pics[k];
   if(ph&&/^data:image\/(png|jpeg|webp);base64,/.test(ph)){const w=100,h=120;return `<svg viewBox="0 0 ${w} ${h}" width="${w*s}" height="${h*s}" role="img" aria-label="${PALS[k].name}"><image href="${ph}" x="0" y="0" width="${w}" height="${h}" preserveAspectRatio="xMidYMax meet"/></svg>`}
-  const p=PALS[k],C=26,ox=18,oy=p.crown?22:10,W=p.cols*C,H=p.rows*C,vw=W+ox*2,vh=oy+H+12;
+  const p={...PALS[k],...tint(k)},C=26,ox=18,oy=p.crown?22:10,W=p.cols*C,H=p.rows*C,vw=W+ox*2,vh=oy+H+12;
   let g='';
   const ay=oy+Math.min(1,p.rows-1)*C+C/2, up=mood==='wow'?-16:-8, lup=mood==='wow'?-16:4;
   g+=`<path d="M${ox+2} ${ay}l-13 ${lup}" stroke="${p.d}" stroke-width="5" stroke-linecap="round"/><path d="M${ox+W-2} ${ay}l13 ${up}" stroke="${p.d}" stroke-width="5" stroke-linecap="round"/>`;
@@ -413,7 +424,7 @@ let hsvg;
 function renderHome(){header();
   $('#levels').innerHTML=LV.map((l,i)=>{const lock=i>=S.unlocked,p=PALS[l.pal];
     return `<button class="lv${lock?' locked':''}" data-lv="${i}" ${lock?'aria-disabled="true"':''} aria-label="Level ${i+1}, ${l.name}${lock?', locked':''}">
-      <div class="top-c" style="background:${p.c}33">${pal(l.pal,'happy',i===0?.95:1.1)}</div>
+      <div class="top-c" style="background:${col(l.pal)}33">${pal(l.pal,'happy',i===0?.95:1.1)}</div>
       <small>Level ${i+1} · with ${p.name}</small><h3>${l.name}</h3>
       <div class="stars">${[0,1,2].map(k=>star(k<S.stars[i])).join('')}</div>
       ${lock?`<span class="lock">${lockI}</span>`:''}</button>`}).join('');
@@ -511,11 +522,17 @@ function renderPals(){$('#hpals').innerHTML=['doz','hal','quad','fifi','pip'].ma
 function renderMeet(){$('#meet').innerHTML=Object.keys(PALS).map(k=>{const p=PALS[k],has=!!PICS.pics[k];return `<div class="mp"><div class="mpic">${pal(k,'happy',1)}</div><div>
   <h3>${p.name}</h3><p><b>${p.role}.</b> ${p.blurb.replace('{n}',p.name)}</p>
   <div class="mpb"><label class="btn sm">${has?'Change picture':'Add picture'}<input class="vh" type="file" accept="image/png,image/jpeg,image/webp,image/gif" data-up="${k}"></label>${has?`<button class="btn sm alt" data-rm="${k}">Remove</button>`:''}</div>
+  ${has?'':`<div class="sw" role="group" aria-label="Colour for ${p.name}">${SW.map(([n,c])=>`<button class="swb${col(k)===c?' on':''}" style="background:${c}" data-col="${k}" data-c="${c}" aria-label="${n}" title="${n}"></button>`).join('')}<label class="swb cust" title="Any colour"><input class="vh" type="color" data-colin="${k}" value="${col(k)}" aria-label="Pick any colour"></label>${PICS.colors[k]?`<button class="link" data-colreset="${k}">Reset colour</button>`:''}</div>`}
   <label class="nm">Name <input data-nm="${k}" value="${p.name}" maxlength="16" placeholder="${esc(p.def)}" autocomplete="off"></label></div></div>`}).join('')}
 function shrink(file){return new Promise((ok,no)=>{const u=URL.createObjectURL(file),im=new Image();
   im.onload=()=>{const M=360,r=Math.min(1,M/Math.max(im.naturalWidth,im.naturalHeight)),w=Math.max(1,Math.round(im.naturalWidth*r)),h=Math.max(1,Math.round(im.naturalHeight*r)),c=document.createElement('canvas');c.width=w;c.height=h;c.getContext('2d').drawImage(im,0,0,w,h);URL.revokeObjectURL(u);
     ok(/png|gif|webp/.test(file.type)?c.toDataURL('image/png'):c.toDataURL('image/jpeg',.85))};
   im.onerror=()=>{URL.revokeObjectURL(u);no(new Error('bad image'))};im.src=u})}
+
+function setCol(k,c,name){if(c)PICS.colors[k]=c;else delete PICS.colors[k];savePics();
+  renderPals();renderMeet();renderHome();$('#logo').innerHTML=pal('pip','happy',1.1);
+  $('#pmsg').textContent=c?PALS[k].raw+' is '+(name||'a new colour')+' now!':PALS[k].raw+' is back to the first colour.';happy();if(name)say(PALS[k].raw+' is '+name+' now!');
+  const f=document.querySelector(`#meet [data-col="${k}"].on`);if(f)f.focus({preventScroll:true})}
 
 /* ---------- boot ---------- */
 function start(d){let ls=null;try{ls=JSON.parse(localStorage.getItem(K))}catch(e){}
@@ -526,18 +543,21 @@ function start(d){let ls=null;try{ls=JSON.parse(localStorage.getItem(K))}catch(e
   $('#lsay').innerHTML=spk(1);
   hsvg=mountClock($('#hclock'),0,{help:0});
   const live=()=>{const n=new Date();setHands(hsvg,(n.getHours()%12)*60+n.getMinutes())};live();setInterval(live,5000);
-  try{const v=JSON.parse(localStorage.getItem(PK));if(v&&typeof v==='object')PICS={pics:v.pics||{},names:v.names||{}}}catch(e){}
+  try{const v=JSON.parse(localStorage.getItem(PK));if(v&&typeof v==='object')PICS={pics:v.pics||{},names:v.names||{},colors:v.colors||{}}}catch(e){}
   applyNames();renderPals();renderMeet();
   document.addEventListener('change',async e=>{const up=e.target.closest('[data-up]'),nm=e.target.closest('[data-nm]');
     if(up&&up.files[0]){const k=up.dataset.up,msg=$('#pmsg');msg.textContent='Adding picture...';
       try{PICS.pics[k]=await shrink(up.files[0]);if(!savePics()){delete PICS.pics[k];savePics();msg.textContent='That picture is too big to save. Try a smaller one, or remove another picture first.'}else{msg.textContent='Picture added for '+PALS[k].raw+'!';happy()}}
       catch(err){msg.textContent='Sorry, that file could not be read as a picture. Try a JPG or PNG.'}
       up.value='';renderPals();renderMeet();renderHome();$('#logo').innerHTML=pal('pip','happy',1.1)}
+    const ci=e.target.closest('[data-colin]');if(ci&&okHex(ci.value))setCol(ci.dataset.colin,ci.value);
     if(nm){PICS.names[nm.dataset.nm]=nm.value.slice(0,16);savePics();applyNames();renderPals();renderMeet();renderHome()}});
   document.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g){go(g.dataset.go);return}
     const lv=e.target.closest('[data-lv]');if(lv){const i=+lv.dataset.lv;if(i<S.unlocked)startRound(i);else{oops();lv.animate?.([{transform:'translateX(-6px)'},{transform:'translateX(6px)'},{transform:'none'}],{duration:300})}return}
     const pp=e.target.closest('[data-pal]');if(pp){const p=PALS[pp.dataset.pal];happy();speak('Hi! I am '+p.raw+'!');pp.firstElementChild.classList.remove('cheer');void pp.offsetWidth;pp.firstElementChild.classList.add('cheer')}});
-  $('#meet').addEventListener('click',e=>{const rm=e.target.closest('[data-rm]');if(rm){delete PICS.pics[rm.dataset.rm];savePics();$('#pmsg').textContent='Picture removed. '+PALS[rm.dataset.rm].raw+' is back to blocks.';renderPals();renderMeet();renderHome();$('#logo').innerHTML=pal('pip','happy',1.1)}});
+  $('#meet').addEventListener('click',e=>{const sb=e.target.closest('[data-col]');if(sb){setCol(sb.dataset.col,sb.dataset.c,sb.getAttribute('aria-label'));return}
+    const cr=e.target.closest('[data-colreset]');if(cr){setCol(cr.dataset.colreset,null);return}
+const rm=e.target.closest('[data-rm]');if(rm){delete PICS.pics[rm.dataset.rm];savePics();$('#pmsg').textContent='Picture removed. '+PALS[rm.dataset.rm].raw+' is back to blocks.';renderPals();renderMeet();renderHome();$('#logo').innerHTML=pal('pip','happy',1.1)}});
   $('#go').onclick=()=>{let i=0;for(let k=0;k<S.unlocked;k++)if(S.stars[k]<3){i=k;break}else i=k;startRound(i)};
   $('#unlock').onclick=()=>{S.unlocked=LV.length;save();renderHome()};
   $('#snd').onclick=()=>{S.sound=!S.sound;save();header();if(S.sound)happy()};
