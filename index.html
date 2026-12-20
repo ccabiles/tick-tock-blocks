@@ -186,7 +186,7 @@ footer{padding:22px 18px 40px;text-align:center;color:var(--soft);font-size:14px
 .view{padding-bottom:40px}
 .mb{background:#14a3a3;color:#fff}
 .slb{background:#e8458b;color:#fff}.slb h2{color:#fff}
-div.rst{text-align:center}.rstq{max-width:34em;margin:10px auto;background:var(--card);border:3px solid var(--line);border-radius:22px;padding:14px 18px;box-shadow:0 6px 0 var(--line);font-weight:600}.btn.red{background:#e8302a;color:#fff}
+div.rst{text-align:center;margin-top:18px}.rstq{max-width:34em;margin:10px auto;background:var(--card);border:3px solid var(--line);border-radius:22px;padding:14px 18px;box-shadow:0 6px 0 var(--line);font-weight:600}.btn.red{background:#e8302a;color:#fff}
 label.qwopt{display:flex;gap:8px;align-items:center;justify-content:center;font-weight:600;margin:14px 0 4px;color:var(--soft)}
 #slart{display:flex;justify-content:center;gap:24px}#slart .bub2{width:150px;height:150px;border-radius:50%;background:#fff;border:3px solid var(--line);box-shadow:0 7px 0 var(--line);display:grid;place-items:center;color:#e8458b}#slart .bub2 svg{width:90px;height:90px}#slart .bub2:last-child{color:#2f6bff}
 .sl-ear{display:flex;justify-content:center;margin:8px 0 16px}.sl-ear .btn{display:inline-flex;align-items:center;gap:10px;font-size:22px;padding:14px 26px}.sl-ear svg{width:40px;height:40px}
@@ -278,10 +278,10 @@ label.qwopt{display:flex;gap:8px;align-items:center;justify-content:center;font-
       <div class="levels" id="levels"></div>
       <label class="qwopt"><input type="checkbox" class="qwt"> <span data-t="qwt">Grown-ups: use “half past”, “quarter past” and “quarter to”</span></label>
       <button class="link" id="unlock" data-t="unlock">Grown-ups: unlock all levels</button>
-      <div class="rst"><button class="link" id="rst" data-t="rst">Grown-ups: reset all progress</button>
-        <div class="rstq" id="rstq" hidden role="alertdialog" aria-labelledby="rstt"><p id="rstt" data-t="rstq">Start again from the beginning? This clears all stars, badges, levels, marble run pieces and marbles. Pictures, names, colours and settings are kept.</p>
-          <div class="next"><button class="btn red" id="rsty" data-t="rsty">Yes, reset everything</button><button class="btn alt" id="rstn" data-t="rstn">Cancel</button></div></div>
-        <p id="rstdone" role="status" aria-live="polite" style="font-weight:700;min-height:1.4em"></p></div>
+      <div class="rst"><button class="link rst-open" data-t="rst">Grown-ups: reset all progress</button>
+        <div class="rstq" hidden role="alertdialog"><p data-t="rstq">Start again from the beginning?</p>
+          <div class="next"><button class="btn red rst-yes" data-t="rsty">Yes, reset everything</button><button class="btn alt rst-no" data-t="rstn">Cancel</button></div></div>
+        <p class="rstdone" role="status" aria-live="polite" style="font-weight:700;min-height:1.4em"></p></div>
     </div>
   </div>
   <div class="band slb">
@@ -372,6 +372,10 @@ label.qwopt{display:flex;gap:8px;align-items:center;justify-content:center;font-
   <p id="bsum" style="color:var(--soft)"></p>
   <div class="bmeter"><i id="bm"></i></div>
   <div class="bgrid" id="bgrid"></div>
+  <div class="rst"><button class="btn alt rst-open" data-t="rst">Grown-ups: reset all progress</button>
+        <div class="rstq" hidden role="alertdialog"><p data-t="rstq">Start again from the beginning?</p>
+          <div class="next"><button class="btn red rst-yes" data-t="rsty">Yes, reset everything</button><button class="btn alt rst-no" data-t="rstn">Cancel</button></div></div>
+        <p class="rstdone" role="status" aria-live="polite" style="font-weight:700;min-height:1.4em"></p></div>
 </section>
 </main>
 
@@ -1210,11 +1214,12 @@ function start(d){let ls=null;try{ls=JSON.parse(localStorage.getItem(K))}catch(e
     const rm=e.target.closest('[data-rm]');if(rm){const k=rm.dataset.rm;delete PICS.pics[k];savePics();msg(tr('Picture removed. '+PALS[k].name+' is back to blocks.','しゃしんを けしたよ。'+PALS[k].name+' は ブロックに もどったよ。','사진을 지웠어요. '+PALS[k].name+'은(는) 다시 블록이에요.'));renderPals();renderMeet();renderHome();$('#logo').innerHTML=pal('pip','happy',1.1)}});
   $('#go').onclick=()=>{let i=0;for(let k=0;k<S.unlocked;k++)if(S.stars[k]<3){i=k;break}else i=k;startRound(i)};
   $('#unlock').onclick=()=>{S.unlocked=LV.length;save();renderHome()};
-  $('#rst').onclick=()=>{$('#rstq').hidden=!$('#rstq').hidden;$('#rstdone').textContent='';if(!$('#rstq').hidden)$('#rstn').focus()};
-  $('#rstn').onclick=()=>{$('#rstq').hidden=true};
-  $('#rsty').onclick=()=>{const keep={sound:S.sound,voice:S.voice,hm:S.hm,hp:S.hp,lang:S.lang,qw:S.qw,marble:S.marble,sl:S.sl};
-    S=Object.assign(def(),keep);MG=null;R=null;save();$('#rstq').hidden=true;applyLang();
-    $('#rstdone').innerHTML=show(tr('All progress has been reset. Ready for a fresh start!','きろくを リセットしました。さあ、さいしょから はじめよう！','기록을 모두 지웠어요. 처음부터 시작해요!'));$('#rst').focus()};
+  document.addEventListener('click',e=>{const box=e.target.closest('.rst');if(!box)return;const q=box.querySelector('.rstq'),d=box.querySelector('.rstdone');
+    if(e.target.closest('.rst-open')){q.hidden=!q.hidden;d.textContent='';if(!q.hidden){q.scrollIntoView({block:'nearest',behavior:'smooth'});box.querySelector('.rst-no').focus({preventScroll:true})}}
+    else if(e.target.closest('.rst-no'))q.hidden=true;
+    else if(e.target.closest('.rst-yes')){const keep={sound:S.sound,voice:S.voice,hm:S.hm,hp:S.hp,lang:S.lang,qw:S.qw,marble:S.marble,sl:S.sl};
+      S=Object.assign(def(),keep);MG=null;R=null;save();q.hidden=true;applyLang();if(view==='badges')renderBadges();
+      d.innerHTML=show(tr('All progress has been reset. Ready for a fresh start!','きろくを リセットしました。さあ、さいしょから はじめよう！','기록을 모두 지웠어요. 처음부터 시작해요!'));box.querySelector('.rst-open').focus()}});
   $('#snd').onclick=()=>{S.sound=!S.sound;save();header();if(S.sound)happy()};
   $$('[data-add]').forEach(b=>b.onclick=()=>{LT=mod(LT+(+b.dataset.add),720);setHands(lsvg,LT);updLearn();tick()});
   $('#now').onclick=()=>{const n=new Date();LT=(n.getHours()%12)*60+n.getMinutes();setHands(lsvg,LT);updLearn();const w=TW(LT);speak(tr('It is '+w.en,'いまは '+w.ja+' だよ','지금은 '+w.ko+'!'))};
