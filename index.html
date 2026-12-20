@@ -4,15 +4,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Tick Tock Blocks</title>
-<meta name="claude:search" content="A colourful learn-to-tell-the-time game for young children, starring friendly stacked block characters. Kids read analog clocks, match digital times, drag clock hands to set the time, earn stars and unlock achievement badges across five levels from o'clock to every minute. Questions and instructions can be read aloud for children who can't read yet. Includes a free-play practice clock that reads the time aloud, and lets families swap in their own photos or drawings for each character. Similar to a clock-reading teaching app or time-telling quiz.">
+<meta name="claude:search" content="A colourful learn-to-tell-the-time game for young children, starring friendly stacked block characters. Kids read analog clocks, match digital times, drag clock hands to set the time, earn stars and unlock achievement badges across five levels from o'clock to every minute. Questions and instructions can be read aloud for children who can't read yet. Can be played in English, Japanese or both. Includes a free-play practice clock that reads the time aloud, and lets families swap in their own photos or drawings for each character. Similar to a clock-reading teaching app or time-telling quiz.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=M+PLUS+Rounded+1c:wght@500;700&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#ffd23f,#1b1840);--bg2:light-dark(#ffe17a,#231f52);--card:light-dark(#fff,#2d2862);--ink:light-dark(#1d1a3a,#fff4d1);--soft:light-dark(#4f4970,#cfc8ee);--line:light-dark(#1d1a3a,#0c0a24);--blue:#2f6bff;--coral:#ff5a5f;--yes:#22b862}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:500 17px/1.5 Fredoka,"Baloo 2","Trebuchet MS",system-ui,sans-serif;overflow-x:clip;min-height:100vh}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 17px/1.5 Fredoka,"M PLUS Rounded 1c","Hiragino Maru Gothic ProN","Baloo 2","Trebuchet MS",system-ui,sans-serif;overflow-x:clip;min-height:100vh}
 h1,h2,h3{line-height:1.05;margin:0 0 .4em;font-weight:700}
 h1{font-size:clamp(34px,6vw,54px)}h2{font-size:clamp(26px,4vw,36px)}
 p{margin:0 0 1em}
@@ -184,14 +184,21 @@ footer{padding:22px 18px 40px;text-align:center;color:var(--soft);font-size:14px
 @keyframes fall{to{transform:translateY(105vh) rotate(720deg)}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 .view{padding-bottom:40px}
+.jp{display:block;font-size:.72em;font-weight:600;opacity:.88;line-height:1.3;margin-top:3px}
+.chip .jp,.btn .jp,.ctrl .jp,.tog .jp,.nm .jp,.link .jp,small .jp,.streak .jp,#pn .jp{display:inline;margin:0 0 0 6px;font-size:.82em}
+.opt .jp{display:block;margin:2px 0 0}
+.langs{display:inline-flex;border:3px solid var(--line);border-radius:999px;overflow:hidden;background:var(--card)}
+.langs button{border:0;background:none;min-height:38px;padding:4px 12px;font-weight:700;font-size:15px}
+.langs button[aria-pressed=true]{background:var(--blue);color:#fff}
 </style>
 </head>
 <body>
 <header class="top">
   <button class="logo" data-go="home" aria-label="Tick Tock Blocks home"><span id="logo"></span>Tick Tock Blocks</button>
   <nav class="nav">
-    <button class="chip" data-go="learn">Practice clock</button>
-    <button class="chip" data-go="badges"><span id="bico"></span>Badges <b id="bc">0</b></button>
+    <div class="langs" role="group" aria-label="Language / ことば"><button data-lang="en">EN</button><button data-lang="ja" lang="ja">日本語</button><button data-lang="mix">EN + 日本語</button></div>
+    <button class="chip" data-go="learn" data-t="learn">Practice clock</button>
+    <button class="chip" data-go="badges"><span id="bico"></span><span data-t="badges">Badges</span> <b id="bc">0</b></button>
     <span class="chip" title="Stars collected"><span id="sico"></span><b id="sc">0</b></span>
     <button class="chip" id="voice" aria-label="Read instructions aloud, on or off"></button>
     <button class="chip" id="snd" aria-label="Sound on or off"></button>
@@ -202,11 +209,11 @@ footer{padding:22px 18px 40px;text-align:center;color:var(--soft);font-size:14px
 <section id="home" class="view">
   <div class="hero">
     <div>
-      <h1>Learn to tell the time with the Block Pals</h1>
-      <p>Read the clock, move the hands, match analog to digital. Every right answer earns a star, and stars unlock badges.</p>
+      <h1 data-t="h1">Learn to tell the time with the Block Pals</h1>
+      <p data-t="hp">Read the clock, move the hands, match analog to digital. Every right answer earns a star, and stars unlock badges.</p>
       <div class="cta">
-        <button class="btn" id="go">Let's play!</button>
-        <button class="btn alt" data-go="learn">Practice clock</button>
+        <button class="btn" id="go" data-t="go">Let's play!</button>
+        <button class="btn alt" data-go="learn" data-t="learn">Practice clock</button>
         <button class="btn blue hear" id="hhear" aria-label="Hear how to play">Listen</button>
       </div>
     </div>
@@ -217,26 +224,26 @@ footer{padding:22px 18px 40px;text-align:center;color:var(--soft);font-size:14px
   </div>
   <div class="band">
     <div class="wrap">
-      <h2>Your clock adventure</h2>
-      <p style="color:var(--soft)">Get 5 right in a round to unlock the next level. Get all 10 for three stars.</p>
+      <h2 data-t="adv">Your clock adventure</h2>
+      <p style="color:var(--soft)" data-t="advp">Get 5 right in a round to unlock the next level. Get all 10 for three stars.</p>
       <div class="levels" id="levels"></div>
-      <button class="link" id="unlock">Grown-ups: unlock all levels</button>
+      <button class="link" id="unlock" data-t="unlock">Grown-ups: unlock all levels</button>
     </div>
   </div>
   <div class="band ink">
     <div class="wrap">
-      <h2>Meet the Block Pals</h2>
-      <p style="max-width:44em">Tap a colour to paint a character. Want different characters? Tap <b>Add picture</b> to use a photo of a favourite toy or your own drawing, and type a new name. Tap <b>Hear me</b> to meet each voice, and choose a different one if you like. Pictures stay in this browser on this device.</p>
+      <h2 data-t="meet">Meet the Block Pals</h2>
+      <p style="max-width:44em" data-t="meetp">Tap a colour to paint a character. Want different characters? Tap <b>Add picture</b> to use a photo of a favourite toy or your own drawing, and type a new name. Tap <b>Hear me</b> to meet each voice, and choose a different one if you like. Pictures stay in this browser on this device.</p>
       <p id="pmsg" role="status" aria-live="polite" style="font-weight:700;min-height:1.5em"></p>
       <div class="meetg" id="meet"></div>
     </div>
   </div>
-  <footer>Progress is saved in this browser. Tick Tock Blocks and its Block Pals are original characters made for this page. Pictures you add stay on this device.</footer>
+  <footer data-t="foot">Progress is saved in this browser. Tick Tock Blocks and its Block Pals are original characters made for this page. Pictures you add stay on this device.</footer>
 </section>
 
 <section id="play" class="view wrap" hidden>
   <div class="pbar">
-    <button class="btn alt sm" data-go="home">Exit</button>
+    <button class="btn alt sm" data-go="home" data-t="exit">Exit</button>
     <div class="prog" role="progressbar" aria-label="Round progress"><i id="pf"></i></div>
     <span id="pn" style="font-weight:700">1 / 10</span>
     <span class="streak" id="stk"></span>
@@ -248,8 +255,8 @@ footer{padding:22px 18px 40px;text-align:center;color:var(--soft);font-size:14px
 </section>
 
 <section id="learn" class="view wrap" hidden>
-  <h2 style="margin-top:10px">Practice clock</h2>
-  <p style="color:var(--soft)">Drag the hands round the clock. Watch the digital time change, and tap the speaker to hear it.</p>
+  <h2 style="margin-top:10px" data-t="learn">Practice clock</h2>
+  <p style="color:var(--soft)" data-t="lp">Drag the hands round the clock. Watch the digital time change, and tap the speaker to hear it.</p>
   <div class="stage">
     <div class="lgrid">
       <div class="qclock" id="lclock"></div>
@@ -257,14 +264,14 @@ footer{padding:22px 18px 40px;text-align:center;color:var(--soft);font-size:14px
         <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap"><button class="say hear" id="lins" aria-label="Hear the instructions"></button><div class="dig" id="ldig">3:00</div><button class="say" id="lsay" aria-label="Say the time"></button></div>
         <div class="words" id="lwords"></div>
         <div class="ctrl">
-          <div><button class="btn alt sm" data-add="-60" aria-label="One hour back">−</button><span>Hour</span><button class="btn alt sm" data-add="60" aria-label="One hour on">+</button></div>
-          <div><button class="btn alt sm" data-add="-5" aria-label="Five minutes back">−</button><span>5 minutes</span><button class="btn alt sm" data-add="5" aria-label="Five minutes on">+</button></div>
-          <div><button class="btn alt sm" data-add="-1" aria-label="One minute back">−</button><span>1 minute</span><button class="btn alt sm" data-add="1" aria-label="One minute on">+</button></div>
-          <div><button class="btn blue sm" id="now" style="width:100%">Time now</button></div>
+          <div><button class="btn alt sm" data-add="-60" aria-label="One hour back">−</button><span data-t="hour">Hour</span><button class="btn alt sm" data-add="60" aria-label="One hour on">+</button></div>
+          <div><button class="btn alt sm" data-add="-5" aria-label="Five minutes back">−</button><span data-t="m5">5 minutes</span><button class="btn alt sm" data-add="5" aria-label="Five minutes on">+</button></div>
+          <div><button class="btn alt sm" data-add="-1" aria-label="One minute back">−</button><span data-t="m1">1 minute</span><button class="btn alt sm" data-add="1" aria-label="One minute on">+</button></div>
+          <div><button class="btn blue sm" id="now" style="width:100%" data-t="now">Time now</button></div>
         </div>
         <div class="tog">
-          <label><input type="checkbox" id="hm"> Minute numbers</label>
-          <label><input type="checkbox" id="hp"> Past and to</label>
+          <label><input type="checkbox" id="hm"> <span data-t="hm">Minute numbers</span></label>
+          <label><input type="checkbox" id="hp"> <span data-t="hpt">Past and to</span></label>
         </div>
         <div class="ltip"><div id="lpal"></div><div class="bubble" id="ltip"></div></div>
       </div>
@@ -273,7 +280,7 @@ footer{padding:22px 18px 40px;text-align:center;color:var(--soft);font-size:14px
 </section>
 
 <section id="badges" class="view wrap" hidden>
-  <h2 style="margin-top:10px">Badge collection</h2>
+  <h2 style="margin-top:10px" data-t="bh">Badge collection</h2>
   <p id="bsum" style="color:var(--soft)"></p>
   <div class="bmeter"><i id="bm"></i></div>
   <div class="bgrid" id="bgrid"></div>
@@ -291,6 +298,27 @@ const rnd=n=>Math.floor(Math.random()*n);
 const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=rnd(i+1);[a[i],a[j]]=[a[j],a[i]]}return a};
 const mod=(a,n)=>((a%n)+n)%n;
 
+/* ---------- language ---------- */
+const tr=(en,ja)=>({en,ja});
+function show(o){if(o==null)return '';if(typeof o==='string')return o;return S.lang==='ja'?o.ja:S.lang==='mix'?`${o.en}<span class="jp" lang="ja">${o.ja}</span>`:o.en}
+const cat=(...a)=>tr(a.map(x=>typeof x==='string'?x:x.en).join(''),a.map(x=>typeof x==='string'?x:x.ja).join(''));
+const T={
+  learn:tr('Practice clock','れんしゅう どけい'),badges:tr('Badges','バッジ'),
+  h1:tr('Learn to tell the time with the Block Pals','ブロックの なかまと とけいを よもう'),
+  hp:tr('Read the clock, move the hands, match analog to digital. Every right answer earns a star, and stars unlock badges.','とけいを よんだり、はりを うごかしたり、アナログと デジタルを くらべたり しよう。せいかいすると ほしが もらえて、ほしを あつめると バッジが もらえるよ。'),
+  go:tr("Let's play!",'あそぼう！'),listen:tr('Listen','きいてね'),
+  adv:tr('Your clock adventure','とけいの ぼうけん'),
+  advp:tr('Get 5 right in a round to unlock the next level. Get all 10 for three stars.','5もん せいかいすると つぎの レベルが ひらくよ。10もん ぜんぶ せいかいで ほし 3つ！'),
+  unlock:tr('Grown-ups: unlock all levels','おとなの かたへ：すべての レベルを ひらく'),
+  meet:tr('Meet the Block Pals','ブロックの なかまたち'),
+  meetp:tr('Tap a colour to paint a character. Want different characters? Tap <b>Add picture</b> to use a photo of a favourite toy or your own drawing, and type a new name. Tap <b>Hear me</b> to meet each voice, and choose a different one if you like. Pictures stay in this browser on this device.','いろを タップして キャラクターを ぬってね。<b>しゃしんを いれる</b> で、すきな おもちゃの しゃしんや じぶんで かいた えも つかえるよ。なまえも かえられるよ。<b>こえを きく</b> で こえを きいて、すきな こえを えらんでね。しゃしんは この ブラウザだけに ほぞんされます。'),
+  foot:tr('Progress is saved in this browser. Tick Tock Blocks and its Block Pals are original characters made for this page. Pictures you add stay on this device.','きろくは この ブラウザに ほぞんされます。Tick Tock Blocks と ブロックの なかまたちは この ページの オリジナル キャラクターです。いれた しゃしんは この きかいだけに のこります。'),
+  exit:tr('Exit','おわる'),
+  lp:tr('Drag the hands round the clock. Watch the digital time change, and tap the speaker to hear it.','とけいの はりを うごかしてね。デジタルの じかんも かわるよ。スピーカーを タップすると じかんを よんでくれるよ。'),
+  hour:tr('Hour','じかん'),m5:tr('5 minutes','5ふん'),m1:tr('1 minute','1ぷん'),now:tr('Time now','いまの じかん'),
+  hm:tr('Minute numbers','ふんの かず'),hpt:tr('Past and to','すぎ と まえ'),bh:tr('Badge collection','バッジ コレクション')
+};
+
 /* ---------- time helpers ---------- */
 const NW=['zero','one','two','three','four','five','six','seven','eight','nine','ten','eleven','twelve','thirteen','fourteen','fifteen','sixteen','seventeen','eighteen','nineteen','twenty'];
 for(let i=21;i<=29;i++)NW[i]='twenty-'+NW[i-20];NW[30]='thirty';
@@ -304,28 +332,34 @@ function words(t){const m=t%60,h=hr(t),n=nx(t);
   if(m===45)return 'quarter to '+n;
   if(m<30)return m%5?NW[m]+(m===1?' minute':' minutes')+' past '+h:NW[m]+' past '+h;
   const r=60-m;return r%5?NW[r]+(r===1?' minute':' minutes')+' to '+n:NW[r]+' to '+n}
+const fun=m=>m+([2,5,7,9].includes(m%10)?'ふん':'ぷん');
+function jaW(t){const m=t%60,h=hr(t);return m===0?h+'じ':m===30?h+'じはん':h+'じ '+fun(m)}
+const TW=t=>tr(words(t),jaW(t));
 function explain(t){const m=t%60,h=hr(t),n=nx(t);
   const sh=m===0?'The short hand points right at '+h:'The short hand is between '+h+' and '+n;
   const lh=m===0?'the long hand points up at 12':m%5===0?'the long hand points at '+(m/5)+', which means '+m+' minutes':'the long hand is '+m+' little ticks round';
-  return sh+', and '+lh+'. So it is '+words(t)+' ('+digital(t)+').'}
+  const js=m===0?`みじかい はりは ${h}、ながい はりは 12 を さしているよ。`:`みじかい はりは ${h} と ${n} の あいだ。`+(m%5===0?`ながい はりは ${m/5} を さしているから ${fun(m)}。`:`ながい はりは ${m}めもり すすんでいるよ。`);
+  return tr(sh+', and '+lh+'. So it is '+words(t)+' ('+digital(t)+').',js+`だから ${jaW(t)}（${digital(t)}）だね。`)}
+function jaSpeech(x){return x.replace(/<[^>]+>/g,'').replace(/（[^）]*）/g,'').replace(/(\d+)じはん/g,'$1時半').replace(/(\d+)じ (\d+)(ふん|ぷん)/g,'$1時$2分').replace(/(\d+)じ(?![か])/g,'$1時').replace(/(\d+)(ふん|ぷん)/g,'$1分')}
 
 /* ---------- characters ---------- */
 const PALS={
-  doz:{name:'Doz',cols:3,rows:4,c:'#14a3a3',l:'#2fc2c0',d:'#0a6b6b',crown:1,role:"O'clock",blurb:"Twelve blocks, one for every hour. {n} rules the top of the clock and loves o'clock."},
-  hal:{name:'Hal',cols:1,rows:2,c:'#ff8a3d',l:'#ffb26b',d:'#bf5612',role:'Half past',blurb:'Two blocks, two halves. When the long hand drops to 6, {n} shouts "half past!"'},
-  quad:{name:'Quad',cols:2,rows:2,c:'#e84393',l:'#ff6fb1',d:'#9c1d60',role:'Quarters',blurb:'Four blocks make four quarters. {n} knows quarter past and quarter to.'},
-  fifi:{name:'Fifi',cols:1,rows:5,c:'#7b5cff',l:'#9f88ff',d:'#4a2fc4',role:'Fives',blurb:'A tower of five who counts round the clock in fives: 5, 10, 15, 20...'},
-  pip:{name:'Pip',cols:1,rows:1,c:'#5cc93b',l:'#7fe05f',d:'#337f1c',role:'Minutes',blurb:'One small block, one minute at a time. {n} spots every single tick.'}
+  doz:{name:'Doz',cols:3,rows:4,c:'#14a3a3',l:'#2fc2c0',d:'#0a6b6b',crown:1,role:tr("O'clock",'ちょうど'),blurb:tr("Twelve blocks, one for every hour. {n} rules the top of the clock and loves o'clock.",'12この ブロック、1じかんに 1つずつ。{n}は とけいの てっぺんが だいすき。')},
+  hal:{name:'Hal',cols:1,rows:2,c:'#ff8a3d',l:'#ffb26b',d:'#bf5612',role:tr('Half past','はん'),blurb:tr('Two blocks, two halves. When the long hand drops to 6, {n} shouts "half past!"','2この ブロックで はんぶんこ。ながい はりが 6に きたら、{n}が「はん！」って いうよ。')},
+  quad:{name:'Quad',cols:2,rows:2,c:'#e84393',l:'#ff6fb1',d:'#9c1d60',role:tr('Quarters','15ふん と 45ふん'),blurb:tr('Four blocks make four quarters. {n} knows quarter past and quarter to.','4この ブロックで とけいを 4つに わけるよ。{n}は 15ふんと 45ふんが とくい。')},
+  fifi:{name:'Fifi',cols:1,rows:5,c:'#7b5cff',l:'#9f88ff',d:'#4a2fc4',role:tr('Fives','5ずつ'),blurb:tr('A tower of five who counts round the clock in fives: 5, 10, 15, 20...','5この ブロックの タワー。5、10、15、20… と 5ずつ かぞえるよ。')},
+  pip:{name:'Pip',cols:1,rows:1,c:'#5cc93b',l:'#7fe05f',d:'#337f1c',role:tr('Minutes','1ぷん'),blurb:tr('One small block, one minute at a time. {n} spots every single tick.','ちいさな 1この ブロック。{n}は めもりを 1つずつ みつけるよ。')}
 };
 const PK='ttb-pictures-v1',esc=v=>String(v).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
-let PICS={pics:{},names:{},colors:{},voices:{}};
-const SW=[['red','#e8302a'],['orange','#ff8a1f'],['yellow','#ffd21f'],['green','#3fbf3f'],['blue','#2f7bff'],['purple','#8a4fe0'],['pink','#ff5fa8'],['brown','#9b6a3c'],['grey','#9a9aa8'],['white','#f4f4f4']];
+let PICS={pics:{},names:{},colors:{},voices:{},vja:{}};
+const SW=[[tr('red','あか'),'#e8302a'],[tr('orange','オレンジ'),'#ff8a1f'],[tr('yellow','きいろ'),'#ffd21f'],[tr('green','みどり'),'#3fbf3f'],[tr('blue','あお'),'#2f7bff'],[tr('purple','むらさき'),'#8a4fe0'],[tr('pink','ピンク'),'#ff5fa8'],[tr('brown','ちゃいろ'),'#9b6a3c'],[tr('grey','はいいろ'),'#9a9aa8'],[tr('white','しろ'),'#f4f4f4']];
 const okHex=v=>/^#[0-9a-f]{6}$/i.test(v||'');
 function mix(h,t,a){const n=parseInt(h.slice(1),16),r=n>>16,g=n>>8&255,b=n&255,x=parseInt(t.slice(1),16);return '#'+[r,g,b].map((c,i)=>{const o=(x>>(16-8*i))&255;return Math.round(c+(o-c)*a).toString(16).padStart(2,'0')}).join('')}
 function tint(k){const h=PICS.colors[k];return okHex(h)?{c:h,l:mix(h,'#ffffff',.3),d:mix(h,'#000000',.42)}:{}}
 const col=k=>okHex(PICS.colors[k])?PICS.colors[k]:PALS[k].c;
 function applyNames(){for(const k in PALS){const p=PALS[k];p.def=p.def||p.name;const raw=(PICS.names[k]||'').trim()||p.def;p.raw=raw;p.name=esc(raw)}}
 function savePics(){try{localStorage.setItem(PK,JSON.stringify(PICS));return true}catch(e){return false}}
+const blurb=k=>{const p=PALS[k];return tr(p.blurb.en.replace('{n}',p.name),p.blurb.ja.replace('{n}',p.name))};
 function pal(k,mood='happy',s=1){const ph=PICS.pics[k];
   if(ph&&/^data:image\/(png|jpeg|webp);base64,/.test(ph)){const w=100,h=120;return `<svg viewBox="0 0 ${w} ${h}" width="${w*s}" height="${h*s}" role="img" aria-label="${PALS[k].name}"><image href="${ph}" x="0" y="0" width="${w}" height="${h}" preserveAspectRatio="xMidYMax meet"/></svg>`}
   const p={...PALS[k],...tint(k)},C=26,ox=18,oy=p.crown?22:10,W=p.cols*C,H=p.rows*C,vw=W+ox*2,vh=oy+H+12;
@@ -350,9 +384,9 @@ const VOICE='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 0 
 const lockI='<svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2" fill="#fff"/><path d="M8 11V8a4 4 0 0 1 8 0v3" stroke="#fff" stroke-width="2.5" fill="none"/></svg>';
 
 /* ---------- clock ---------- */
-function clockSVG(t,o={}){const help=o.help||0;let s=`<svg class="clock" viewBox="-24 -24 248 248" role="img" aria-label="Clock showing ${words(t)}" style="display:block;width:100%;height:auto;color:inherit">`;
+function clockSVG(t,o={}){const help=o.help||0,ja=S.lang==='ja';let s=`<svg class="clock" viewBox="-24 -24 248 248" role="img" aria-label="Clock showing ${words(t)}" style="display:block;width:100%;height:auto;color:inherit">`;
   s+='<circle cx="100" cy="106" r="101" fill="rgba(0,0,0,.18)"/><circle cx="100" cy="100" r="101" fill="#1d1a3a"/><circle cx="100" cy="100" r="92" fill="#fffaf0"/>';
-  if(help&1)s+='<path d="M100 100V8a92 92 0 0 1 0 184z" fill="#dcecff"/><path d="M100 100V8a92 92 0 0 0 0 184z" fill="#ffe2e2"/><text x="146" y="182" font-size="12" font-weight="700" fill="#2f6bff" text-anchor="middle" font-family="Fredoka,sans-serif">past</text><text x="54" y="182" font-size="12" font-weight="700" fill="#e0353b" text-anchor="middle" font-family="Fredoka,sans-serif">to</text>';
+  if(help&1)s+=`<path d="M100 100V8a92 92 0 0 1 0 184z" fill="#dcecff"/><path d="M100 100V8a92 92 0 0 0 0 184z" fill="#ffe2e2"/><text x="146" y="182" font-size="12" font-weight="700" fill="#2f6bff" text-anchor="middle" font-family="Fredoka,'M PLUS Rounded 1c',sans-serif">${ja?'すぎ':'past'}</text><text x="54" y="182" font-size="12" font-weight="700" fill="#e0353b" text-anchor="middle" font-family="Fredoka,'M PLUS Rounded 1c',sans-serif">${ja?'まえ':'to'}</text>`;
   for(let i=0;i<60;i++){const a=i*Math.PI/30,f=i%5===0,r1=92,r2=f?80:86;s+=`<line x1="${100+r1*Math.sin(a)}" y1="${100-r1*Math.cos(a)}" x2="${100+r2*Math.sin(a)}" y2="${100-r2*Math.cos(a)}" stroke="#1d1a3a" stroke-width="${f?3.5:1.4}" stroke-linecap="round"/>`}
   for(let n=1;n<=12;n++){const a=n*Math.PI/6;s+=`<text x="${100+66*Math.sin(a)}" y="${100-66*Math.cos(a)+8}" font-size="23" font-weight="700" text-anchor="middle" fill="#1d1a3a" font-family="Fredoka,sans-serif">${n}</text>`}
   if(help&2)for(let k=0;k<12;k++){const a=k*Math.PI/6;s+=`<text x="${100+111*Math.sin(a)}" y="${100-111*Math.cos(a)+4}" font-size="11" font-weight="700" text-anchor="middle" fill="currentColor" font-family="Fredoka,sans-serif">${pad(k*5)}</text>`}
@@ -380,61 +414,64 @@ const happy=()=>{tone(523);tone(659,.14,'sine',.14,.1);tone(784,.22,'sine',.14,.
 const oops=()=>{tone(330,.18,'triangle',.12);tone(247,.26,'triangle',.12,.16)};
 const fanfare=()=>[523,659,784,1047,784,1047].forEach((f,i)=>tone(f,.2,'square',.06,i*.12));
 function tick(){const n=performance.now();if(n-lastTick>45){tone(1500,.03,'square',.03);lastTick=n}}
-function say(text){if(S.voice)speak(text)}
-/* voices: best built-in voice per character, with its own pitch and pace */
+
+/* voices: best built-in voice per character and language, with its own pitch and pace */
 const VP={nar:{p:1.0,r:.92},doz:{p:.8,r:.86},hal:{p:1.05,r:.97},quad:{p:1.2,r:.95},fifi:{p:1.32,r:1.02},pip:{p:1.5,r:1.06}};
 const ORDER=['nar','doz','hal','quad','fifi','pip'];
-let VO=[];
+let VOL={en:[],ja:[]};
 function vscore(v){const n=v.name+' '+v.voiceURI;let sc=0;
   if(/natural|neural/i.test(n))sc+=60;if(/premium|enhanced/i.test(n))sc+=50;if(/online/i.test(n))sc+=25;if(/google/i.test(n))sc+=30;if(/siri/i.test(n))sc+=35;
-  if(/samantha|daniel|karen|moira|tessa|serena|aria|jenny|guy|sonia|libby|ryan|natasha|william|ava|allison|zoe|evan|nicky|kate|oliver|emma/i.test(n))sc+=15;
-  if(/^en-(GB|US|AU|IE|NZ|CA)/i.test(v.lang))sc+=8;
+  if(/samantha|daniel|karen|moira|tessa|serena|aria|jenny|guy|sonia|libby|ryan|natasha|william|ava|allison|zoe|evan|nicky|kate|oliver|emma|kyoko|o-ren|otoya|hattori|nanami|keita|ayumi|haruka|ichiro|sayaka|mizuki/i.test(n))sc+=15;
+  if(/^(en-(GB|US|AU|IE|NZ|CA)|ja-JP)/i.test(v.lang))sc+=8;
   if(/compact|espeak|mbrola|robot|zarvox|bad news|bells|boing|bubbles|cellos|whisper|wobble|jester|organ|superstar|trinoids|albert|fred|junior|ralph|grandma|grandpa|eddy|flo|reed|rocko|sandy|shelley/i.test(n))sc-=80;
   return sc}
-function loadVoices(){try{VO=speechSynthesis.getVoices().filter(v=>/^en/i.test(v.lang)).sort((a,b)=>vscore(b)-vscore(a))}catch(e){VO=[]}}
+function loadVoices(){try{const all=speechSynthesis.getVoices();for(const lg of ['en','ja'])VOL[lg]=all.filter(v=>new RegExp('^'+lg,'i').test(v.lang)).sort((a,b)=>vscore(b)-vscore(a))}catch(e){VOL={en:[],ja:[]}}}
 try{loadVoices();speechSynthesis.addEventListener('voiceschanged',()=>{loadVoices();if(view==='home')renderMeet()})}catch(e){}
-function voiceFor(k){const pick=PICS.voices?.[k];if(pick){const v=VO.find(x=>x.voiceURI===pick);if(v)return v}
-  if(!VO.length)return null;const top=VO[0],good=VO.filter(v=>vscore(v)>=vscore(top)-25&&vscore(v)>-20);
+function voiceFor(k,lg){const L=VOL[lg]||[],pick=(lg==='ja'?PICS.vja:PICS.voices)?.[k];if(pick){const v=L.find(x=>x.voiceURI===pick);if(v)return v}
+  if(!L.length)return null;const top=L[0],good=L.filter(v=>vscore(v)>=vscore(top)-25&&vscore(v)>-20);
   return good[ORDER.indexOf(k)%good.length]||top}
 function speaker(){if(view==='play'&&R)return LV[R.lv].pal;if(view==='learn')return $('#lpal').dataset.k||'nar';return 'nar'}
-function say(text,who){if(S.voice)speak(text,who)}
-function speak(text,who){if(!S.sound||!text)return;who=who||speaker();try{speechSynthesis.cancel();
-  const v=voiceFor(who),vp=VP[who]||VP.nar,natural=v&&vscore(v)>=50;
-  const parts=text.replace(/o'clock/g,'oh clock').match(/[^.!?]+[.!?]*/g)||[text];
-  parts.forEach(t=>{t=t.trim();if(!t)return;const u=new SpeechSynthesisUtterance(t);if(v){u.voice=v;u.lang=v.lang}
-    u.pitch=natural?1+(vp.p-1)*.6:vp.p;u.rate=/!/.test(t)?vp.r*1.06:vp.r;u.volume=1;speechSynthesis.speak(u)})}catch(e){}}
+function say(o,who){if(S.voice)speak(o,who)}
+function speak(o,who){if(!S.sound||!o)return;who=who||speaker();if(typeof o==='string')o=tr(o,o);
+  const items=S.lang==='en'?[['en',o.en]]:S.lang==='ja'?[['ja',o.ja]]:[['en',o.en],['ja',o.ja]];
+  try{speechSynthesis.cancel();
+  items.forEach(([lg,text])=>{if(!text)return;const v=voiceFor(who,lg),vp=VP[who]||VP.nar,natural=v&&vscore(v)>=50;
+    const tx=lg==='ja'?jaSpeech(text):text.replace(/<[^>]+>/g,'').replace(/o'clock/g,'oh clock');
+    const parts=(lg==='ja'?tx.match(/[^。！？!?]+[。！？!?]*/g):tx.match(/[^.!?]+[.!?]*/g))||[tx];
+    parts.forEach(t=>{t=t.trim();if(!t)return;const u=new SpeechSynthesisUtterance(t);if(v){u.voice=v;u.lang=v.lang}else u.lang=lg==='ja'?'ja-JP':'en-US';
+      u.pitch=natural?1+(vp.p-1)*.6:vp.p;u.rate=/[!！]/.test(t)?vp.r*1.06:vp.r;u.volume=1;speechSynthesis.speak(u)})})}catch(e){}}
 
 /* ---------- levels + badges ---------- */
 const range=(a,b,s=1)=>{const r=[];for(let i=a;i<=b;i+=s)r.push(i);return r};
 const LV=[
-  {name:"O'clock",pal:'doz',mins:[0],snap:15,n:3,help:0,tip:"When the long hand points straight up at 12, it's o'clock! The short hand shows the hour."},
-  {name:'Half past',pal:'hal',mins:[0,30],snap:15,n:3,help:0,tip:"Long hand pointing down at 6? That's half past. The short hand sits halfway between two numbers."},
-  {name:'Quarter past & to',pal:'quad',mins:[0,15,30,45],snap:15,n:4,help:1,tip:'Long hand on 3 is quarter past. Long hand on 9 is quarter to the next hour.'},
-  {name:'Five minutes',pal:'fifi',mins:range(0,55,5),snap:5,n:4,help:3,tip:'Count by fives as the long hand goes round: 5, 10, 15, 20, 25, 30...'},
-  {name:'Every minute',pal:'pip',mins:range(0,59),snap:1,n:4,help:2,tip:'Each little tick is one minute. Count by fives, then add the extra ticks!'}
+  {name:tr("O'clock",'〜じ ちょうど'),pal:'doz',mins:[0],snap:15,n:3,help:0,tip:tr("When the long hand points straight up at 12, it's o'clock! The short hand shows the hour.",'ながい はりが まうえの 12 を さしたら「〜じ」ちょうど！ みじかい はりが なんじか おしえてくれるよ。')},
+  {name:tr('Half past','〜じはん'),pal:'hal',mins:[0,30],snap:15,n:3,help:0,tip:tr("Long hand pointing down at 6? That's half past. The short hand sits halfway between two numbers.",'ながい はりが したの 6 を さしたら「はん」だよ。みじかい はりは すうじと すうじの まんなかに いるよ。')},
+  {name:tr('Quarter past & to','15ふん と 45ふん'),pal:'quad',mins:[0,15,30,45],snap:15,n:4,help:1,tip:tr('Long hand on 3 is quarter past. Long hand on 9 is quarter to the next hour.','ながい はりが 3 なら 15ふん、9 なら 45ふん だよ。')},
+  {name:tr('Five minutes','5ふん ごと'),pal:'fifi',mins:range(0,55,5),snap:5,n:4,help:3,tip:tr('Count by fives as the long hand goes round: 5, 10, 15, 20, 25, 30...','ながい はりが すすむたびに 5、10、15、20… と 5ずつ かぞえよう。')},
+  {name:tr('Every minute','1ぷん ごと'),pal:'pip',mins:range(0,59),snap:1,n:4,help:2,tip:tr('Each little tick is one minute. Count by fives, then add the extra ticks!','ちいさい めもり 1つが 1ぷん。5ずつ かぞえて、のこりの めもりを たそう！')}
 ];
 const BADGES=[
-  {id:'first',name:'First tick',d:'Get your first answer right',c:'#5cc93b',g:'1',ok:s=>s.total>=1},
-  {id:'l1',name:"O'clock star",d:"Pass the O'clock level",c:'#14a3a3',g:'12',ok:s=>s.stars[0]>=1},
-  {id:'l2',name:'Half past hero',d:'Pass the Half past level',c:'#ff8a3d',g:'½',ok:s=>s.stars[1]>=1},
-  {id:'l3',name:'Quarter champ',d:'Pass the Quarters level',c:'#e84393',g:'¼',ok:s=>s.stars[2]>=1},
-  {id:'l4',name:'High five',d:'Pass the Five minutes level',c:'#7b5cff',g:'5',ok:s=>s.stars[3]>=1},
-  {id:'l5',name:'Minute master',d:'Pass the Every minute level',c:'#2f6bff',g:'60',ok:s=>s.stars[4]>=1},
-  {id:'perfect',name:'Perfect ten',d:'Get 10 out of 10 in a round',c:'#ffb400',g:'10',ok:(s,r)=>s.perfect>=1},
-  {id:'s5',name:'On a roll',d:'Get 5 right in a row',c:'#ff5a5f',g:'5×',ok:s=>s.best>=5},
-  {id:'s15',name:'Unstoppable',d:'Get 15 right in a row',c:'#d62a6a',g:'15×',ok:s=>s.best>=15},
-  {id:'set',name:'Hand mover',d:'Set the hands right 10 times',c:'#0fa36b',g:'⟳',ok:s=>s.sets>=10},
-  {id:'fast',name:'Quick tick',d:'Answer 10 questions in under 4 seconds',c:'#00a2d6',g:'⚡',ok:s=>s.fast>=10},
-  {id:'jar',name:'Star jar',d:'Collect 50 stars',c:'#f59f00',g:'50',ok:s=>s.total>=50},
-  {id:'tower',name:'Star tower',d:'Collect 200 stars',c:'#c77700',g:'200',ok:s=>s.total>=200},
-  {id:'explore',name:'Clock explorer',d:'Play with the practice clock',c:'#8a5a44',g:'?',ok:s=>s.explored},
-  {id:'captain',name:'Clock captain',d:'Get 3 stars on every level',c:'#1d1a3a',g:'★',ok:s=>s.stars.every(x=>x>=3)}
+  {id:'first',name:tr('First tick','はじめての チクタク'),d:tr('Get your first answer right','はじめて せいかいする'),c:'#5cc93b',g:'1',ok:s=>s.total>=1},
+  {id:'l1',name:tr("O'clock star",'ちょうど スター'),d:tr("Pass the O'clock level",'「〜じ ちょうど」を クリア'),c:'#14a3a3',g:'12',ok:s=>s.stars[0]>=1},
+  {id:'l2',name:tr('Half past hero','はん ヒーロー'),d:tr('Pass the Half past level','「〜じはん」を クリア'),c:'#ff8a3d',g:'½',ok:s=>s.stars[1]>=1},
+  {id:'l3',name:tr('Quarter champ','15ふん チャンピオン'),d:tr('Pass the Quarters level','「15ふん と 45ふん」を クリア'),c:'#e84393',g:'¼',ok:s=>s.stars[2]>=1},
+  {id:'l4',name:tr('High five','ハイタッチ'),d:tr('Pass the Five minutes level','「5ふん ごと」を クリア'),c:'#7b5cff',g:'5',ok:s=>s.stars[3]>=1},
+  {id:'l5',name:tr('Minute master','1ぷん マスター'),d:tr('Pass the Every minute level','「1ぷん ごと」を クリア'),c:'#2f6bff',g:'60',ok:s=>s.stars[4]>=1},
+  {id:'perfect',name:tr('Perfect ten','パーフェクト 10'),d:tr('Get 10 out of 10 in a round','10もん ぜんぶ せいかい'),c:'#ffb400',g:'10',ok:s=>s.perfect>=1},
+  {id:'s5',name:tr('On a roll','ノリノリ'),d:tr('Get 5 right in a row','5もん れんぞく せいかい'),c:'#ff5a5f',g:'5×',ok:s=>s.best>=5},
+  {id:'s15',name:tr('Unstoppable','とまらない！'),d:tr('Get 15 right in a row','15もん れんぞく せいかい'),c:'#d62a6a',g:'15×',ok:s=>s.best>=15},
+  {id:'set',name:tr('Hand mover','はり うごかし めいじん'),d:tr('Set the hands right 10 times','はりを 10かい ただしく あわせる'),c:'#0fa36b',g:'⟳',ok:s=>s.sets>=10},
+  {id:'fast',name:tr('Quick tick','すばやい チクタク'),d:tr('Answer 10 questions in under 4 seconds','4びょう いないに 10かい せいかい'),c:'#00a2d6',g:'⚡',ok:s=>s.fast>=10},
+  {id:'jar',name:tr('Star jar','ほしの びん'),d:tr('Collect 50 stars','ほしを 50こ あつめる'),c:'#f59f00',g:'50',ok:s=>s.total>=50},
+  {id:'tower',name:tr('Star tower','ほしの タワー'),d:tr('Collect 200 stars','ほしを 200こ あつめる'),c:'#c77700',g:'200',ok:s=>s.total>=200},
+  {id:'explore',name:tr('Clock explorer','とけい たんけんか'),d:tr('Play with the practice clock','れんしゅう どけいで あそぶ'),c:'#8a5a44',g:'?',ok:s=>s.explored},
+  {id:'captain',name:tr('Clock captain','とけい キャプテン'),d:tr('Get 3 stars on every level','ぜんぶの レベルで ほし 3つ'),c:'#1d1a3a',g:'★',ok:s=>s.stars.every(x=>x>=3)}
 ];
 function medal(b,got){const c=got?b.c:'#9a96ad',fs=b.g.length>2?24:b.g.length>1?30:38;
   return `<svg viewBox="0 0 100 112" aria-hidden="true"><path d="M30 60l-10 48 16-8 10 12 8-46z" fill="${got?'#ff5a5f':'#bbb'}"/><path d="M70 60l10 48-16-8-10 12-8-46z" fill="${got?'#2f6bff':'#ccc'}"/><circle cx="50" cy="46" r="42" fill="${c}" stroke="#1d1a3a" stroke-width="4"/><circle cx="50" cy="46" r="33" fill="none" stroke="#fff" stroke-width="3" stroke-dasharray="4 5" opacity=".7"/><text x="50" y="${46+fs*.36}" font-size="${fs}" font-weight="700" fill="#fff" text-anchor="middle" font-family="Fredoka,sans-serif">${got?b.g:'?'}</text></svg>`}
 
 /* ---------- state ---------- */
-const def=()=>({stars:[0,0,0,0,0],unlocked:1,total:0,badges:{},best:0,streak:0,sets:0,fast:0,perfect:0,explored:false,sound:true,voice:true,hm:true,hp:false});
+const def=()=>({stars:[0,0,0,0,0],unlocked:1,total:0,badges:{},best:0,streak:0,sets:0,fast:0,perfect:0,explored:false,sound:true,voice:true,hm:true,hp:false,lang:'en'});
 let S=def(),R=null,LT=180,view='home';
 function save(){try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}}
 
@@ -442,163 +479,185 @@ function save(){try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}}
 function go(v){view=v;$$('.view').forEach(s=>s.hidden=s.id!==v);window.scrollTo(0,0);
   if(v==='home')renderHome();if(v==='badges')renderBadges();if(v==='learn')openLearn();
   if(v!=='play')R=null;try{speechSynthesis.cancel()}catch(e){}}
-function header(){$('#sc').textContent=S.total;$('#bc').textContent=Object.keys(S.badges).length+'/'+BADGES.length;$('#snd').innerHTML=spk(S.sound)+(S.sound?'Sound on':'Sound off');$('#voice').innerHTML=VOICE+(S.voice?'Read aloud on':'Read aloud off');$('#voice').style.opacity=S.sound?1:.5;$$('.hear').forEach(b=>b.hidden=!S.voice)}
+function header(){$('#sc').textContent=S.total;$('#bc').textContent=Object.keys(S.badges).length+'/'+BADGES.length;
+  $('#snd').innerHTML=spk(S.sound)+show(S.sound?tr('Sound on','おと オン'):tr('Sound off','おと オフ'));
+  $('#voice').innerHTML=VOICE+show(S.voice?tr('Read aloud on','よみあげ オン'):tr('Read aloud off','よみあげ オフ'));
+  $('#voice').style.opacity=S.sound?1:.5;$$('.hear').forEach(b=>b.hidden=!S.voice)}
+function applyLang(){document.documentElement.lang=S.lang==='ja'?'ja':'en';
+  $$('[data-t]').forEach(e=>e.innerHTML=show(T[e.dataset.t]));$$('[data-lang]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.lang===S.lang)));
+  $('#hhear').innerHTML=spk(1)+show(T.listen);header();renderPals();renderMeet();renderHome();
+  if(view==='badges')renderBadges();if(view==='learn')drawLearn();
+  if(view==='play'&&R&&R.q&&!R.q.done&&R.i<10)next()}
 
 let hsvg;
 function renderHome(){header();
   $('#levels').innerHTML=LV.map((l,i)=>{const lock=i>=S.unlocked,p=PALS[l.pal];
-    return `<button class="lv${lock?' locked':''}" data-lv="${i}" ${lock?'aria-disabled="true"':''} aria-label="Level ${i+1}, ${l.name}${lock?', locked':''}">
+    return `<button class="lv${lock?' locked':''}" data-lv="${i}" ${lock?'aria-disabled="true"':''} aria-label="Level ${i+1}, ${l.name.en}${lock?', locked':''}">
       <div class="top-c" style="background:${col(l.pal)}33">${pal(l.pal,'happy',i===0?.95:1.1)}</div>
-      <small>Level ${i+1} · with ${p.name}</small><h3>${l.name}</h3>
+      <small>${show(tr(`Level ${i+1} · with ${p.name}`,`レベル ${i+1} ・ ${p.name}と いっしょ`))}</small><h3>${show(l.name)}</h3>
       <div class="stars">${[0,1,2].map(k=>star(k<S.stars[i])).join('')}</div>
       ${lock?`<span class="lock">${lockI}</span>`:''}</button>`}).join('');
   $('#unlock').hidden=S.unlocked>=LV.length}
 
 /* ---------- play ---------- */
-const CHEER=['Brilliant!','Tick-tock, top job!','You got it!','Super time-teller!','Block-tastic!','Spot on!','Clever clogs!','Yes! Nailed it!'];
+const CHEER=[tr('Brilliant!','すごい！'),tr('Tick-tock, top job!','チクタク、ばっちり！'),tr('You got it!','せいかい！'),tr('Super time-teller!','とけい はかせ！'),tr('Block-tastic!','ブロック さいこう！'),tr('Spot on!','ぴったり！'),tr('Clever clogs!','かしこい！'),tr('Yes! Nailed it!','やったね！')];
 const TYPES=['read','words','match','set'];
 function randT(l){return rnd(12)*60+l.mins[rnd(l.mins.length)]}
 function choices(t,l){const n=l.n,m=t%60,h=Math.floor(t/60)%12,valid=x=>l.mins.includes(x%60),out=[t];
   const swap=(m%5===0)?((m/5)%12)*60+(h*5)%60:null;
   const step=l.mins.length>1?(l.mins[1]-l.mins[0]):60;
   const tricky=shuffle([swap,t+60,t-60,t+step,t-step,t+2*step]).filter(x=>x!==null).map(x=>mod(x,720));
-  for(const x of tricky){if(out.length>=n)break;if(valid(x)&&!out.includes(x)&&!(digital(x)===digital(t)))out.push(x)}
+  for(const x of tricky){if(out.length>=n)break;if(valid(x)&&!out.includes(x))out.push(x)}
   let g=0;while(out.length<n&&g++<200){const x=randT(l);if(!out.includes(x))out.push(x)}
   return shuffle(out)}
-function startRound(i){R={lv:i,i:0,ok:0,start:S.unlocked,types:shuffle([...TYPES,...TYPES,...TYPES]).slice(0,10),newB:[]};go('play');R={...R};next()}
-function guide(mood,text,anim){const l=LV[R.lv];$('#gpal').innerHTML=pal(l.pal,mood,1.7);$('#bub').textContent=text;
+function startRound(i){R={lv:i,i:0,ok:0,start:S.unlocked,types:shuffle([...TYPES,...TYPES,...TYPES]).slice(0,10),newB:[]};go('play');next()}
+function guide(mood,text,anim){const l=LV[R.lv];$('#gpal').innerHTML=pal(l.pal,mood,1.7);$('#bub').innerHTML=show(text);
   const g=$('#gpal svg');if(anim&&g){g.classList.remove('cheer','sad');void g.getBoundingClientRect();g.classList.add(anim)}}
-function bar(){$('#pf').style.width=(R.i/10*100)+'%';$('#pn').textContent=Math.min(R.i+1,10)+' / 10';$('#stk').innerHTML=S.streak>=2?flame+S.streak+' in a row':''}
+function bar(){$('#pf').style.width=(R.i/10*100)+'%';$('#pn').textContent=Math.min(R.i+1,10)+' / 10';$('#stk').innerHTML=S.streak>=2?flame+show(tr(S.streak+' in a row',S.streak+' れんぞく')):''}
 function next(){if(R.i>=10)return finish();const l=LV[R.lv],type=R.types[R.i];let t=randT(l);
   if(R.prev!=null)for(let g=0;g<20&&t===R.prev;g++)t=randT(l);R.prev=t;
   R.q={t,type,done:false,t0:performance.now()};bar();
-  const st=$('#stage'),help=l.help;
+  const st=$('#stage'),help=l.help,w=TW(t);
   const sayBtn=`<button class="say" id="qsay" aria-label="Hear the instructions">${spk(1)}</button>`;
-  const INS={read:'Look at the clock. What time is it? Tap the right time.',words:'Look at the clock. Which words match it? Tap a speaker to hear each one, then tap your answer.',match:'Find the clock that shows '+words(t)+'. Tap the right clock.',set:'Move the clock hands to show '+words(t)+'. Then press the blue Check button.'};R.q.ins=INS[type];
+  const INS={read:tr('Look at the clock. What time is it? Tap the right time.','とけいを みてね。なんじ かな？ ただしい じかんを タップしてね。'),
+    words:tr('Look at the clock. Which words match it? Tap a speaker to hear each one, then tap your answer.','とけいを みてね。どれが あうかな？ スピーカーで きいてから、こたえを タップしてね。'),
+    match:tr('Find the clock that shows '+w.en+'. Tap the right clock.',w.ja+' の とけいを さがしてね。ただしい とけいを タップしてね。'),
+    set:tr('Move the clock hands to show '+w.en+'. Then press the blue Check button.','はりを うごかして '+w.ja+' に してね。できたら あおい「できた！」ボタンを おしてね。')};R.q.ins=INS[type];
+  const target=`<div class="target"><div class="dig">${digital(t)}</div><div class="words">${show(w)}</div>`;
   if(type==='read'||type==='words'){const opts=choices(t,l);
-    st.innerHTML=`<div class="q"><h2>${type==='read'?'What time does the clock show?':'Which words match the clock?'}</h2>${sayBtn}</div>
-      <div class="qrow"><div class="qclock" id="qc"></div><div class="opts">${opts.map(x=>`<div class="ow"><button class="opt${type==='words'?' w':''}" data-t="${x}">${type==='read'?digital(x):words(x)}</button>${type==='words'?`<button class="hear" data-say="${x}" aria-label="Hear this answer" ${S.voice?'':'hidden'}>${spk(1)}</button>`:''}</div>`).join('')}</div></div><div id="fb"></div>`;
-    mountClock($('#qc'),t,{help});guide('happy',R.i===0?l.tip:type==='read'?'Look at the long hand first, then the short hand.':'Say it out loud with me!')}
+    st.innerHTML=`<div class="q"><h2>${show(type==='read'?tr('What time does the clock show?','なんじ かな？'):tr('Which words match the clock?','どれが あうかな？'))}</h2>${sayBtn}</div>
+      <div class="qrow"><div class="qclock" id="qc"></div><div class="opts">${opts.map(x=>`<div class="ow"><button class="opt${type==='words'?' w':''}" data-t="${x}">${type==='read'?digital(x):show(TW(x))}</button>${type==='words'?`<button class="hear" data-say="${x}" aria-label="Hear this answer" ${S.voice?'':'hidden'}>${spk(1)}</button>`:''}</div>`).join('')}</div></div><div id="fb"></div>`;
+    mountClock($('#qc'),t,{help});guide('happy',R.i===0?l.tip:type==='read'?tr('Look at the long hand first, then the short hand.','さきに ながい はり、つぎに みじかい はりを みてね。'):tr('Say it out loud with me!','いっしょに こえに だして いおう！'))}
   else if(type==='match'){const opts=choices(t,l);
-    st.innerHTML=`<div class="q"><h2>Find the clock that shows</h2>${sayBtn}</div>
-      <div class="qrow" style="flex-direction:column"><div class="target"><div class="dig">${digital(t)}</div><div class="words">${words(t)}</div></div>
+    st.innerHTML=`<div class="q"><h2>${show(tr('Find the clock that shows','この じかんの とけいは どれ？'))}</h2>${sayBtn}</div>
+      <div class="qrow" style="flex-direction:column">${target}</div>
       <div class="copts">${opts.map(x=>`<button class="opt clk" data-t="${x}" aria-label="Clock option">${clockSVG(x,{help:help&1})}</button>`).join('')}</div></div><div id="fb"></div>`;
     $$('.copts svg').forEach((s,k)=>setHands(s,opts[k]));
-    guide('happy',R.i===0?l.tip:'Which clock matches? Check both hands!')}
+    guide('happy',R.i===0?l.tip:tr('Which clock matches? Check both hands!','どの とけいかな？ りょうほうの はりを みてね！'))}
   else{let cur=randT(l);for(let g=0;g<20&&cur===t;g++)cur=randT(l);R.q.cur=cur;
-    st.innerHTML=`<div class="q"><h2>Move the hands to show</h2>${sayBtn}</div>
-      <div class="qrow"><div class="target"><div class="dig">${digital(t)}</div><div class="words">${words(t)}</div><div class="next"><button class="btn blue" id="chk">Check!</button></div></div><div class="qclock" id="qc"></div></div><div id="fb"></div>`;
+    st.innerHTML=`<div class="q"><h2>${show(tr('Move the hands to show','はりを うごかして この じかんに しよう'))}</h2>${sayBtn}</div>
+      <div class="qrow">${target}<div class="next"><button class="btn blue" id="chk">${show(tr('Check!','できた！'))}</button></div></div><div class="qclock" id="qc"></div></div><div id="fb"></div>`;
     const svg=mountClock($('#qc'),cur,{help});draggable(svg,()=>R.q.cur,v=>{if(!R.q.done)R.q.cur=v},l.snap);
-    $('#chk').onclick=()=>{if(R.q.done)return;const c=R.q.cur,ok=c%60===t%60&&Math.floor(c/60)%12===Math.floor(t/60)%12;if(ok)S.sets++;answer(ok,null);if(!ok){R.q.cur=t;setHands(svg,t)}};
-    guide('happy',R.i===0?l.tip:'Drag the long blue hand for minutes and the short red hand for hours.')}
-  $('#qsay').addEventListener('click',()=>speak(R.q.ins));$$('#stage [data-say]').forEach(b=>b.onclick=()=>speak(words(+b.dataset.say)));setTimeout(()=>{if(R&&R.q&&R.q.t===t&&!R.q.done)say(R.q.ins)},R.i===0?300:150);
+    $('#chk').onclick=()=>{if(R.q.done)return;const c=R.q.cur,ok=c%60===t%60&&Math.floor(c/60)%12===Math.floor(t/60)%12;if(ok)S.sets++;answer(ok);if(!ok){R.q.cur=t;setHands(svg,t)}};
+    guide('happy',R.i===0?l.tip:tr('Drag the long blue hand for minutes and the short red hand for hours.','あおい ながい はりで ふん、あかい みじかい はりで じ を あわせてね。'))}
+  $('#qsay').addEventListener('click',()=>speak(R.q.ins));$$('#stage [data-say]').forEach(b=>b.onclick=()=>speak(TW(+b.dataset.say)));setTimeout(()=>{if(R&&R.q&&R.q.t===t&&!R.q.done)say(R.q.ins)},R.i===0?300:150);
   $$('#stage .opt[data-t]').forEach(b=>b.onclick=()=>{if(R.q.done)return;const ok=+b.dataset.t===t;b.classList.add(ok?'yes':'no');
-    if(!ok){$$('#stage .opt[data-t]').forEach(o=>{if(+o.dataset.t===t)o.classList.add('yes');else if(o!==b)o.classList.add('dim')})}else $$('#stage .opt[data-t]').forEach(o=>{if(o!==b)o.classList.add('dim')});answer(ok,b)})}
-function answer(ok){const q=R.q;q.done=true;
+    if(!ok){$$('#stage .opt[data-t]').forEach(o=>{if(+o.dataset.t===t)o.classList.add('yes');else if(o!==b)o.classList.add('dim')})}else $$('#stage .opt[data-t]').forEach(o=>{if(o!==b)o.classList.add('dim')});answer(ok)})}
+function answer(ok){const q=R.q;q.done=true;const w=TW(q.t);
   if(ok){R.ok++;S.total++;S.streak++;S.best=Math.max(S.best,S.streak);if(performance.now()-q.t0<4000)S.fast++;
-    happy();confetti(18);const ch=CHEER[rnd(CHEER.length)];guide('wow',ch+' It\'s '+words(q.t)+'.','cheer');S.voice?speak(ch+' It is '+words(q.t)):speak(words(q.t));
-    $('#fb').innerHTML='';award();save();header();R.i++;bar();setTimeout(()=>{if(R&&R.q===q)next()},S.voice&&S.sound?2600:1700)}
-  else{S.streak=0;oops();guide('hmm','Nearly! Let\'s look together.','sad');
-    $('#fb').innerHTML=`<div class="hint">${explain(q.t)}</div><div class="next"><button class="btn" id="nx">Next</button></div>`;
-    $('#nx').onclick=()=>{R.i++;next()};say('Nearly! '+explain(q.t).replace(/\(.*?\)/,'')+' Press Next to keep going.');$('#nx').focus({preventScroll:true});save();bar()}}
+    happy();confetti(18);const ch=CHEER[rnd(CHEER.length)];guide('wow',cat(ch,tr(" It's "+w.en+'.',' '+w.ja+' だね。')),'cheer');S.voice?speak(cat(ch,tr(' It is '+w.en+'.',' '+w.ja+' だね。'))):speak(w);
+    $('#fb').innerHTML='';award();save();header();R.i++;bar();setTimeout(()=>{if(R&&R.q===q)next()},S.voice&&S.sound?(S.lang==='mix'?4200:2600):1700)}
+  else{S.streak=0;oops();guide('hmm',tr("Nearly! Let's look together.",'おしい！ いっしょに みてみよう。'),'sad');const ex=explain(q.t);
+    $('#fb').innerHTML=`<div class="hint">${show(ex)}</div><div class="next"><button class="btn" id="nx">${show(tr('Next','つぎへ'))}</button></div>`;
+    $('#nx').onclick=()=>{R.i++;next()};say(cat(tr('Nearly! ','おしい！ '),ex,tr(' Press Next to keep going.',' 「つぎへ」を おしてね。')));$('#nx').focus({preventScroll:true});save();bar()}}
 function award(){const got=[];for(const b of BADGES)if(!S.badges[b.id]&&b.ok(S,R)){S.badges[b.id]=Date.now();got.push(b)}
   if(got.length){if(R)R.newB.push(...got);got.forEach((b,k)=>setTimeout(()=>toast(b),k*2600));save();header()}}
-function finish(){const l=LV[R.lv],ok=R.ok,stars=ok>=10?3:ok>=8?2:ok>=5?1:0;
+function finish(){const ok=R.ok,stars=ok>=10?3:ok>=8?2:ok>=5?1:0;
   S.stars[R.lv]=Math.max(S.stars[R.lv],stars);if(ok===10)S.perfect++;
   const unlockedNew=stars>=1&&R.lv+1<LV.length&&S.unlocked<=R.lv+1;if(stars>=1)S.unlocked=Math.max(S.unlocked,Math.min(LV.length,R.lv+2));
-  award();save();header();bar();$('#pn').textContent='Done!';
+  award();save();header();bar();$('#pn').innerHTML=show(tr('Done!','おわり！'));
   if(stars)fanfare(),confetti(60);else oops();
-  const msg=stars===3?'A perfect round! You are a time-telling superstar!':stars===2?'Fantastic! So close to perfect.':stars===1?'Well done! You passed the level.':'Good try! Practise a bit more and play again.';
-  guide(stars?'wow':'hmm',msg,stars?'cheer':'sad');setTimeout(()=>say('You got '+ok+' out of 10. '+msg),900);
-  $('#stage').innerHTML=`<div class="res"><h2>${stars?'Round complete!':'Keep going!'}</h2>
+  const msg=stars===3?tr('A perfect round! You are a time-telling superstar!','パーフェクト！ きみは とけいの スーパースター！'):stars===2?tr('Fantastic! So close to perfect.','すごい！ パーフェクトまで あと すこし！'):stars===1?tr('Well done! You passed the level.','よく できました！ レベル クリア！'):tr('Good try! Practise a bit more and play again.','よく がんばったね！ もう すこし れんしゅうして、また あそぼう。');
+  guide(stars?'wow':'hmm',msg,stars?'cheer':'sad');setTimeout(()=>say(cat(tr('You got '+ok+' out of 10. ','10もん中 '+ok+'もん せいかい。'),msg)),900);
+  const nl=LV[R.lv+1];
+  $('#stage').innerHTML=`<div class="res"><h2>${show(stars?tr('Round complete!','クリア！'):tr('Keep going!','がんばろう！'))}</h2>
     <div class="rs">${[0,1,2].map(k=>star(k<stars,1)).join('')}</div>
-    <p style="font-size:22px">You got <b>${ok}</b> out of 10 right.</p>
-    ${unlockedNew?`<p style="font-size:20px"><b>New level unlocked:</b> ${LV[R.lv+1].name} with ${PALS[LV[R.lv+1].pal].name}!</p>`:''}
-    ${R.newB.length?`<h3>New badges</h3><div class="newb">${R.newB.map(b=>`<div class="bd" style="width:150px">${medal(b,1)}<h3>${b.name}</h3></div>`).join('')}</div>`:''}
-    <div class="next"><button class="btn alt" id="again">Play again</button>${R.lv+1<LV.length&&S.unlocked>R.lv+1?'<button class="btn" id="nlv">Next level</button>':''}<button class="btn alt" data-go="home">Home</button></div></div>`;
+    <p style="font-size:22px">${show(tr(`You got <b>${ok}</b> out of 10 right.`,`10もん中 <b>${ok}</b>もん せいかい！`))}</p>
+    ${unlockedNew?`<p style="font-size:20px">${show(tr(`<b>New level unlocked:</b> ${nl.name.en} with ${PALS[nl.pal].name}!`,`<b>あたらしい レベル：</b>${PALS[nl.pal].name}と「${nl.name.ja}」！`))}</p>`:''}
+    ${R.newB.length?`<h3>${show(tr('New badges','あたらしい バッジ'))}</h3><div class="newb">${R.newB.map(b=>`<div class="bd" style="width:150px">${medal(b,1)}<h3>${show(b.name)}</h3></div>`).join('')}</div>`:''}
+    <div class="next"><button class="btn alt" id="again">${show(tr('Play again','もういちど'))}</button>${R.lv+1<LV.length&&S.unlocked>R.lv+1?`<button class="btn" id="nlv">${show(tr('Next level','つぎの レベル'))}</button>`:''}<button class="btn alt" data-go="home">${show(tr('Home','ホーム'))}</button></div></div>`;
   const lv=R.lv;$('#again').onclick=()=>startRound(lv);$('#nlv')?.addEventListener('click',()=>startRound(lv+1))}
 
 /* ---------- learn ---------- */
 let lsvg;
-function tipFor(t){const m=t%60;
-  if(m===0)return['doz',"The long hand is on 12, so it's o'clock! The short hand points to "+hr(t)+'.'];
-  if(m===30)return['hal','The long hand is on 6. Half way round means half past '+hr(t)+'.'];
-  if(m===15||m===45)return['quad',m===15?'Long hand on 3: a quarter of the way round. Quarter past '+hr(t)+'!':'Long hand on 9: a quarter left to go. Quarter to '+nx(t)+'!'];
-  if(m%5===0){const c=range(5,m,5).join(', ');return['fifi','Count by fives to the long hand: '+c+'. That\'s '+m+' minutes past '+hr(t)+'.']}
-  return['pip','Count by fives, then add the little ticks: '+m+' minutes past '+hr(t)+'.']}
-function updLearn(){$('#ldig').textContent=digital(LT);$('#lwords').textContent=words(LT);const[k,tx]=tipFor(LT);if($('#lpal').dataset.k!==k){$('#lpal').innerHTML=pal(k,'happy',1.2);$('#lpal').dataset.k=k}$('#ltip').textContent=tx}
+function tipFor(t){const m=t%60,h=hr(t),n=nx(t),j=jaW(t);
+  if(m===0)return['doz',tr("The long hand is on 12, so it's o'clock! The short hand points to "+h+'.',`ながい はりが 12 だから ${h}じ ちょうど！ みじかい はりは ${h} を さしているよ。`)];
+  if(m===30)return['hal',tr('The long hand is on 6. Half way round means half past '+h+'.',`ながい はりが 6。はんぶん まわったから ${h}じはん！`)];
+  if(m===15)return['quad',tr('Long hand on 3: a quarter of the way round. Quarter past '+h+'!',`ながい はりが 3。${h}じ 15ふん！`)];
+  if(m===45)return['quad',tr('Long hand on 9: a quarter left to go. Quarter to '+n+'!',`ながい はりが 9。${h}じ 45ふん。あと 15ふんで ${n}じ！`)];
+  if(m%5===0){const c=range(5,m,5).join(', ');return['fifi',tr('Count by fives to the long hand: '+c+". That's "+m+' minutes past '+h+'.',`5ずつ かぞえよう：${range(5,m,5).join('、')}。${j} だね。`)]}
+  return['pip',tr('Count by fives, then add the little ticks: '+m+' minutes past '+h+'.',`5ずつ かぞえて、ちいさい めもりを たそう：${j}。`)]}
+function updLearn(){$('#ldig').textContent=digital(LT);$('#lwords').innerHTML=show(TW(LT));const[k,tx]=tipFor(LT);if($('#lpal').dataset.k!==k||$('#lpal').dataset.v!==String(PICS.pics[k]?1:0)+col(k)){$('#lpal').innerHTML=pal(k,'happy',1.2);$('#lpal').dataset.k=k;$('#lpal').dataset.v=String(PICS.pics[k]?1:0)+col(k)}$('#ltip').innerHTML=show(tx)}
 function drawLearn(){lsvg=mountClock($('#lclock'),LT,{help:(S.hp?1:0)|(S.hm?2:0)});draggable(lsvg,()=>LT,v=>{LT=v;updLearn()},1);updLearn()}
 function openLearn(){header();$('#hm').checked=S.hm;$('#hp').checked=S.hp;drawLearn();if(!S.explored){S.explored=true;save();award()}}
 
 /* ---------- badges ---------- */
-function renderBadges(){header();const n=Object.keys(S.badges).length;$('#bsum').textContent=`You have ${n} of ${BADGES.length} badges and ${S.total} stars.`+(n<BADGES.length?' Keep playing to win them all!':' You collected them all!');
-  $('#bm').style.width=(n/BADGES.length*100)+'%';
-  $('#bgrid').innerHTML=BADGES.map(b=>{const g=!!S.badges[b.id];return `<div class="bd${g?'':' off'}">${medal(b,g)}<h3>${b.name}</h3><p>${b.d}</p></div>`}).join('')}
+function renderBadges(){header();const n=Object.keys(S.badges).length,N=BADGES.length;
+  $('#bsum').innerHTML=show(tr(`You have ${n} of ${N} badges and ${S.total} stars.`+(n<N?' Keep playing to win them all!':' You collected them all!'),`バッジ ${n}/${N}こ、ほし ${S.total}こ。`+(n<N?'ぜんぶ あつめよう！':'ぜんぶ あつめたね！')));
+  $('#bm').style.width=(n/N*100)+'%';
+  $('#bgrid').innerHTML=BADGES.map(b=>{const g=!!S.badges[b.id];return `<div class="bd${g?'':' off'}">${medal(b,g)}<h3>${show(b.name)}</h3><p>${show(b.d)}</p></div>`}).join('')}
 
 /* ---------- fx ---------- */
 let tt;
-function toast(b){const t=$('#toast');t.innerHTML=`${medal(b,1)}<div><b>New badge!</b>${b.name}</div>`;t.classList.add('on');fanfare();confetti(30);clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),2400)}
+function toast(b){const t=$('#toast');t.innerHTML=`${medal(b,1)}<div><b>${show(tr('New badge!','あたらしい バッジ！'))}</b>${show(b.name)}</div>`;t.classList.add('on');fanfare();confetti(30);clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),2400)}
 function confetti(n){if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;const cs=['#ff5a5f','#2f6bff','#ffc93c','#5cc93b','#7b5cff','#e84393','#14a3a3'];
   for(let i=0;i<n;i++){const s=document.createElement('i');s.className='cf';s.style.left=rnd(100)+'vw';s.style.background=cs[rnd(cs.length)];s.style.animationDelay=(Math.random()*.4)+'s';s.style.animationDuration=(1.3+Math.random()*1)+'s';document.body.appendChild(s);setTimeout(()=>s.remove(),2800)}}
 
 /* ---------- pictures ---------- */
 function renderPals(){$('#hpals').innerHTML=['doz','hal','quad','fifi','pip'].map(k=>`<button class="bob" data-pal="${k}" aria-label="${PALS[k].name} says hello">${pal(k,'happy',1.25)}</button>`).join('')}
+function vsel(k,lg){const L=VOL[lg];if(!L.length)return '';const cur=(lg==='ja'?PICS.vja:PICS.voices)[k];
+  return `<label class="nm">${show(lg==='ja'?tr('Voice (Japanese)','こえ（にほんご）'):tr('Voice (English)','こえ（えいご）'))} <select data-voice="${k}" data-vl="${lg}"><option value="">${show(tr('Automatic','じどう')).replace(/<[^>]+>/g,' ')}</option>${L.map(v=>`<option value="${esc(v.voiceURI)}"${cur===v.voiceURI?' selected':''}>${esc(v.name)}</option>`).join('')}</select></label>`}
 function renderMeet(){$('#meet').innerHTML=Object.keys(PALS).map(k=>{const p=PALS[k],has=!!PICS.pics[k];return `<div class="mp"><div class="mpic">${pal(k,'happy',1)}</div><div>
-  <h3>${p.name}</h3><p><b>${p.role}.</b> ${p.blurb.replace('{n}',p.name)}</p>
-  <div class="mpb"><label class="btn sm">${has?'Change picture':'Add picture'}<input class="vh" type="file" accept="image/png,image/jpeg,image/webp,image/gif" data-up="${k}"></label>${has?`<button class="btn sm alt" data-rm="${k}">Remove</button>`:''}</div>
-  ${has?'':`<div class="sw" role="group" aria-label="Colour for ${p.name}">${SW.map(([n,c])=>`<button class="swb${col(k)===c?' on':''}" style="background:${c}" data-col="${k}" data-c="${c}" aria-label="${n}" title="${n}"></button>`).join('')}<label class="swb cust" title="Any colour"><input class="vh" type="color" data-colin="${k}" value="${col(k)}" aria-label="Pick any colour"></label>${PICS.colors[k]?`<button class="link" data-colreset="${k}">Reset colour</button>`:''}</div>`}
-  <label class="nm">Name <input data-nm="${k}" value="${p.name}" maxlength="16" placeholder="${esc(p.def)}" autocomplete="off"></label>
-  <div class="vc"><button class="btn sm alt" data-hello="${k}">${spk(1)}Hear me</button>${VO.length?`<label class="nm">Voice <select data-voice="${k}"><option value="">Automatic</option>${VO.map(v=>`<option value="${esc(v.voiceURI)}"${PICS.voices[k]===v.voiceURI?' selected':''}>${esc(v.name)}</option>`).join('')}</select></label>`:''}</div></div></div>`}).join('')}
+  <h3>${p.name}</h3><p><b>${show(p.role)}.</b> ${show(blurb(k))}</p>
+  <div class="mpb"><label class="btn sm">${show(has?tr('Change picture','しゃしんを かえる'):tr('Add picture','しゃしんを いれる'))}<input class="vh" type="file" accept="image/png,image/jpeg,image/webp,image/gif" data-up="${k}"></label>${has?`<button class="btn sm alt" data-rm="${k}">${show(tr('Remove','けす'))}</button>`:''}</div>
+  ${has?'':`<div class="sw" role="group" aria-label="Colour for ${p.name}">${SW.map(([n,c],i)=>`<button class="swb${col(k)===c?' on':''}" style="background:${c}" data-col="${k}" data-ci="${i}" aria-label="${n.en}" title="${S.lang==='ja'?n.ja:n.en}"></button>`).join('')}<label class="swb cust" title="Any colour"><input class="vh" type="color" data-colin="${k}" value="${col(k)}" aria-label="Pick any colour"></label>${PICS.colors[k]?`<button class="link" data-colreset="${k}">${show(tr('Reset colour','いろを もどす'))}</button>`:''}</div>`}
+  <label class="nm">${show(tr('Name','なまえ'))} <input data-nm="${k}" value="${p.name}" maxlength="16" placeholder="${esc(p.def)}" autocomplete="off"></label>
+  <div class="vc"><button class="btn sm alt" data-hello="${k}">${spk(1)}${show(tr('Hear me','こえを きく'))}</button>${S.lang!=='ja'?vsel(k,'en'):''}${S.lang!=='en'?vsel(k,'ja'):''}</div></div></div>`}).join('')}
 function shrink(file){return new Promise((ok,no)=>{const u=URL.createObjectURL(file),im=new Image();
   im.onload=()=>{const M=360,r=Math.min(1,M/Math.max(im.naturalWidth,im.naturalHeight)),w=Math.max(1,Math.round(im.naturalWidth*r)),h=Math.max(1,Math.round(im.naturalHeight*r)),c=document.createElement('canvas');c.width=w;c.height=h;c.getContext('2d').drawImage(im,0,0,w,h);URL.revokeObjectURL(u);
     ok(/png|gif|webp/.test(file.type)?c.toDataURL('image/png'):c.toDataURL('image/jpeg',.85))};
   im.onerror=()=>{URL.revokeObjectURL(u);no(new Error('bad image'))};im.src=u})}
 
-function hello(k){const p=PALS[k];speak('Hi! I am '+p.raw+'! '+p.blurb.replace('{n}',p.raw).split('.')[0]+'.',k)}
-function setCol(k,c,name){if(c)PICS.colors[k]=c;else delete PICS.colors[k];savePics();
+function hello(k){const p=PALS[k],b=blurb(k);speak(tr('Hi! I am '+p.name+'! '+b.en.split('.')[0]+'.','こんにちは！ '+p.name+' だよ！ '+b.ja.split('。')[0]+'。'),k)}
+function msg(o){$('#pmsg').innerHTML=show(o)}
+function setCol(k,c,n){if(c)PICS.colors[k]=c;else delete PICS.colors[k];savePics();
   renderPals();renderMeet();renderHome();$('#logo').innerHTML=pal('pip','happy',1.1);
-  $('#pmsg').textContent=c?PALS[k].raw+' is '+(name||'a new colour')+' now!':PALS[k].raw+' is back to the first colour.';happy();if(name)say(PALS[k].raw+' is '+name+' now!');
+  const nm=PALS[k].name,m=c?(n?tr(nm+' is '+n.en+' now!',nm+' は '+n.ja+' に なったよ！'):tr(nm+' has a new colour!',nm+' は あたらしい いろに なったよ！')):tr(nm+' is back to the first colour.',nm+' は もとの いろに もどったよ。');
+  msg(m);happy();if(n)say(m,k);
   const f=document.querySelector(`#meet [data-col="${k}"].on`);if(f)f.focus({preventScroll:true})}
 
 /* ---------- boot ---------- */
 function start(d){let ls=null;try{ls=JSON.parse(localStorage.getItem(K))}catch(e){}
-  S=Object.assign(def(),ls||{},(d&&d.S)||{});if(!Array.isArray(S.stars)||S.stars.length!==5)S.stars=[0,0,0,0,0];
+  S=Object.assign(def(),ls||{},(d&&d.S)||{});if(!Array.isArray(S.stars)||S.stars.length!==5)S.stars=[0,0,0,0,0];if(!['en','ja','mix'].includes(S.lang))S.lang='en';
   if(d&&typeof d.LT==='number')LT=d.LT;
   window.claude?.hot?.snapshot?.(()=>({S,LT}));
   $('#logo').innerHTML=pal('pip','happy',1.1);$('#sico').innerHTML=star(1);$('#bico').innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="10" r="7" fill="#ff5a5f" stroke="currentColor" stroke-width="2"/><path d="M8 16l-2 6 3-1 2 2 1-6m4-1l2 6-3-1-2 2-1-6" fill="#2f6bff"/></svg>';
-  $('#lsay').innerHTML=spk(1);
+  $('#lsay').innerHTML=spk(1);$('#lins').innerHTML=VOICE;
   hsvg=mountClock($('#hclock'),0,{help:0});
   const live=()=>{const n=new Date();setHands(hsvg,(n.getHours()%12)*60+n.getMinutes())};live();setInterval(live,5000);
-  try{const v=JSON.parse(localStorage.getItem(PK));if(v&&typeof v==='object')PICS={pics:v.pics||{},names:v.names||{},colors:v.colors||{},voices:v.voices||{}}}catch(e){}
-  applyNames();renderPals();renderMeet();
+  try{const v=JSON.parse(localStorage.getItem(PK));if(v&&typeof v==='object')PICS={pics:v.pics||{},names:v.names||{},colors:v.colors||{},voices:v.voices||{},vja:v.vja||{}}}catch(e){}
+  applyNames();
   document.addEventListener('change',async e=>{const up=e.target.closest('[data-up]'),nm=e.target.closest('[data-nm]');
-    if(up&&up.files[0]){const k=up.dataset.up,msg=$('#pmsg');msg.textContent='Adding picture...';
-      try{PICS.pics[k]=await shrink(up.files[0]);if(!savePics()){delete PICS.pics[k];savePics();msg.textContent='That picture is too big to save. Try a smaller one, or remove another picture first.'}else{msg.textContent='Picture added for '+PALS[k].raw+'!';happy()}}
-      catch(err){msg.textContent='Sorry, that file could not be read as a picture. Try a JPG or PNG.'}
+    if(up&&up.files[0]){const k=up.dataset.up;msg(tr('Adding picture...','しゃしんを いれているよ…'));
+      try{PICS.pics[k]=await shrink(up.files[0]);if(!savePics()){delete PICS.pics[k];savePics();msg(tr('That picture is too big to save. Try a smaller one, or remove another picture first.','しゃしんが おおきすぎて ほぞん できません。ちいさい しゃしんに するか、ほかの しゃしんを けしてね。'))}else{msg(tr('Picture added for '+PALS[k].name+'!',PALS[k].name+' の しゃしんを いれたよ！'));happy()}}
+      catch(err){msg(tr('Sorry, that file could not be read as a picture. Try a JPG or PNG.','ごめんね、その ファイルは よめませんでした。JPG か PNG で ためしてね。'))}
       up.value='';renderPals();renderMeet();renderHome();$('#logo').innerHTML=pal('pip','happy',1.1)}
     const ci=e.target.closest('[data-colin]');if(ci&&okHex(ci.value))setCol(ci.dataset.colin,ci.value);
-    const vs=e.target.closest('[data-voice]');if(vs){PICS.voices[vs.dataset.voice]=vs.value;if(!vs.value)delete PICS.voices[vs.dataset.voice];savePics();hello(vs.dataset.voice)}
+    const vs=e.target.closest('[data-voice]');if(vs){const box=vs.dataset.vl==='ja'?PICS.vja:PICS.voices,k=vs.dataset.voice;if(vs.value)box[k]=vs.value;else delete box[k];savePics();
+      const keep=S.lang;if(keep==='mix')S.lang=vs.dataset.vl;hello(k);S.lang=keep}
     if(nm){PICS.names[nm.dataset.nm]=nm.value.slice(0,16);savePics();applyNames();renderPals();renderMeet();renderHome()}});
   document.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g){go(g.dataset.go);return}
+    const lb=e.target.closest('[data-lang]');if(lb){S.lang=lb.dataset.lang;save();applyLang();say(tr('English','にほんご'));return}
     const lv=e.target.closest('[data-lv]');if(lv){const i=+lv.dataset.lv;if(i<S.unlocked)startRound(i);else{oops();lv.animate?.([{transform:'translateX(-6px)'},{transform:'translateX(6px)'},{transform:'none'}],{duration:300})}return}
-    const pp=e.target.closest('[data-pal]');if(pp){const p=PALS[pp.dataset.pal];happy();speak('Hi! I am '+p.raw+'!',pp.dataset.pal);pp.firstElementChild.classList.remove('cheer');void pp.offsetWidth;pp.firstElementChild.classList.add('cheer')}});
+    const pp=e.target.closest('[data-pal]');if(pp){const p=PALS[pp.dataset.pal];happy();speak(tr('Hi! I am '+p.name+'!','こんにちは！ '+p.name+' だよ！'),pp.dataset.pal);pp.firstElementChild.classList.remove('cheer');void pp.offsetWidth;pp.firstElementChild.classList.add('cheer')}});
   $('#meet').addEventListener('click',e=>{const hb=e.target.closest('[data-hello]');if(hb){hello(hb.dataset.hello);return}
-const sb=e.target.closest('[data-col]');if(sb){setCol(sb.dataset.col,sb.dataset.c,sb.getAttribute('aria-label'));return}
+    const sb=e.target.closest('[data-col]');if(sb){const [n,c]=SW[+sb.dataset.ci];setCol(sb.dataset.col,c,n);return}
     const cr=e.target.closest('[data-colreset]');if(cr){setCol(cr.dataset.colreset,null);return}
-const rm=e.target.closest('[data-rm]');if(rm){delete PICS.pics[rm.dataset.rm];savePics();$('#pmsg').textContent='Picture removed. '+PALS[rm.dataset.rm].raw+' is back to blocks.';renderPals();renderMeet();renderHome();$('#logo').innerHTML=pal('pip','happy',1.1)}});
+    const rm=e.target.closest('[data-rm]');if(rm){const k=rm.dataset.rm;delete PICS.pics[k];savePics();msg(tr('Picture removed. '+PALS[k].name+' is back to blocks.','しゃしんを けしたよ。'+PALS[k].name+' は ブロックに もどったよ。'));renderPals();renderMeet();renderHome();$('#logo').innerHTML=pal('pip','happy',1.1)}});
   $('#go').onclick=()=>{let i=0;for(let k=0;k<S.unlocked;k++)if(S.stars[k]<3){i=k;break}else i=k;startRound(i)};
   $('#unlock').onclick=()=>{S.unlocked=LV.length;save();renderHome()};
   $('#snd').onclick=()=>{S.sound=!S.sound;save();header();if(S.sound)happy()};
   $$('[data-add]').forEach(b=>b.onclick=()=>{LT=mod(LT+(+b.dataset.add),720);setHands(lsvg,LT);updLearn();tick()});
-  $('#now').onclick=()=>{const n=new Date();LT=(n.getHours()%12)*60+n.getMinutes();setHands(lsvg,LT);updLearn();speak('It is '+words(LT))};
-  $('#lsay').onclick=()=>speak(words(LT));
-  const HOME='Hello! Let\'s learn to tell the time. Press the red Let\'s play button to start a game. Or press Practice clock to play with a clock.',LEARN='This is the practice clock. Drag the long blue hand to change the minutes. Drag the short red hand to change the hour. Press the speaker to hear the time.';
-  $('#hhear').innerHTML=spk(1)+'Listen';$('#hhear').onclick=()=>speak(HOME);$('#lins').innerHTML=VOICE;$('#lins').onclick=()=>speak(LEARN);
-  $('#voice').onclick=()=>{S.voice=!S.voice;if(!S.sound&&S.voice)S.sound=true;save();header();say(S.voice?'Read aloud is on. I will read the questions to you.':'')};
+  $('#now').onclick=()=>{const n=new Date();LT=(n.getHours()%12)*60+n.getMinutes();setHands(lsvg,LT);updLearn();const w=TW(LT);speak(tr('It is '+w.en,'いまは '+w.ja+' だよ'))};
+  $('#lsay').onclick=()=>speak(TW(LT));
+  const HOME=tr("Hello! Let's learn to tell the time. Press the red Let's play button to start a game. Or press Practice clock to play with a clock.",'こんにちは！ とけいの よみかたを おぼえよう。あかい「あそぼう！」ボタンを おすと ゲームが はじまるよ。「れんしゅう どけい」を おすと とけいで あそべるよ。'),
+    LEARN=tr('This is the practice clock. Drag the long blue hand to change the minutes. Drag the short red hand to change the hour. Press the speaker to hear the time.','これは れんしゅう どけいだよ。あおい ながい はりで ふんを、あかい みじかい はりで じを かえてね。スピーカーを おすと じかんを よむよ。');
+  $('#hhear').onclick=()=>speak(HOME);$('#lins').onclick=()=>speak(LEARN);
+  $('#voice').onclick=()=>{S.voice=!S.voice;if(!S.sound&&S.voice)S.sound=true;save();header();if(S.voice)say(tr('Read aloud is on. I will read the questions to you.','よみあげ オン。もんだいを よむね。'))};
   document.addEventListener('click',e=>{const lv=e.target.closest('[data-go=learn]');if(lv)setTimeout(()=>say(LEARN),200)});
   $('#hm').onchange=e=>{S.hm=e.target.checked;save();drawLearn()};
   $('#hp').onchange=e=>{S.hp=e.target.checked;save();drawLearn()};
-  go('home')}
+  go('home');applyLang()}
 const h=window.claude?.hot;h?.ready?h.ready(start):start(h?.data??{});
 })();
 </script>
