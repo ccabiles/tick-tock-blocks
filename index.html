@@ -186,6 +186,7 @@ footer{padding:22px 18px 40px;text-align:center;color:var(--soft);font-size:14px
 .view{padding-bottom:40px}
 .mb{background:#14a3a3;color:#fff}
 .slb{background:#e8458b;color:#fff}.slb h2{color:#fff}
+label.qwopt{display:flex;gap:8px;align-items:center;justify-content:center;font-weight:600;margin:14px 0 4px;color:var(--soft)}
 #slart{display:flex;justify-content:center;gap:24px}#slart .bub2{width:150px;height:150px;border-radius:50%;background:#fff;border:3px solid var(--line);box-shadow:0 7px 0 var(--line);display:grid;place-items:center;color:#e8458b}#slart .bub2 svg{width:90px;height:90px}#slart .bub2:last-child{color:#2f6bff}
 .sl-ear{display:flex;justify-content:center;margin:8px 0 16px}.sl-ear .btn{display:inline-flex;align-items:center;gap:10px;font-size:22px;padding:14px 26px}.sl-ear svg{width:40px;height:40px}
 .sl-dig{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px;max-width:640px;margin:0 auto}.sl-dig .opt{font-size:34px;width:100%}
@@ -274,6 +275,7 @@ footer{padding:22px 18px 40px;text-align:center;color:var(--soft);font-size:14px
       <h2 data-t="adv">Your clock adventure</h2>
       <p style="color:var(--soft)" data-t="advp">Get 5 right in a round to unlock the next level. Get all 10 for three stars.</p>
       <div class="levels" id="levels"></div>
+      <label class="qwopt"><input type="checkbox" class="qwt"> <span data-t="qwt">Grown-ups: use “half past”, “quarter past” and “quarter to”</span></label>
       <button class="link" id="unlock" data-t="unlock">Grown-ups: unlock all levels</button>
     </div>
   </div>
@@ -333,6 +335,7 @@ footer{padding:22px 18px 40px;text-align:center;color:var(--soft);font-size:14px
         <div class="tog">
           <label><input type="checkbox" id="hm"> <span data-t="hm">Minute numbers</span></label>
           <label><input type="checkbox" id="hp"> <span data-t="hpt">Past and to</span></label>
+          <label><input type="checkbox" class="qwt"> <span data-t="qwts">Half past and quarter words</span></label>
         </div>
         <div class="ltip"><div id="lpal"></div><div class="bubble" id="ltip"></div></div>
       </div>
@@ -385,7 +388,7 @@ const tr=(en,ja,ko)=>({en,ja,ko:ko??KO[en]??en});
 const LANGS={en:['en'],ja:['ja'],ko:['ko'],mix:['en','ja'],mixko:['en','ko']};
 function show(o){if(o==null)return '';if(typeof o==='string')return o;const L=LANGS[S.lang]||LANGS.en;return L.length===1?o[L[0]]:`${o.en}<span class="jp" lang="${L[1]}">${o[L[1]]}</span>`}
 const cat=(...a)=>{const j=l=>a.map(x=>typeof x==='string'?x:x[l]).join('');return tr(j('en'),j('ja'),j('ko'))};
-const T={
+const T={qwt:tr('Grown-ups: use “half past”, “quarter past” and “quarter to”','おとなの かたへ：「〜じはん」を つかう','어른용: "반"이라는 말 쓰기'),qwts:tr('“Half past” and “quarter” words','「はん」を つかう','"반"이라는 말 쓰기'),
   learn:tr('Practice clock','れんしゅう どけい'),badges:tr('Badges','バッジ'),
   h1:tr('Learn to tell the time with the Block Pals','ブロックの なかまと とけいを よもう'),
   hp:tr('Read the clock, move the hands, match analog to digital. Every right answer earns a star, and stars unlock badges.','とけいを よんだり、はりを うごかしたり、アナログと デジタルを くらべたり しよう。せいかいすると ほしが もらえて、ほしを あつめると バッジが もらえるよ。'),
@@ -408,16 +411,20 @@ for(let i=21;i<=29;i++)NW[i]='twenty-'+NW[i-20];NW[30]='thirty';
 const hr=t=>Math.floor(t/60)%12||12;
 const nx=t=>(Math.floor(t/60)+1)%12||12;
 const digital=t=>hr(t)+':'+pad(t%60);
+const TENS={2:'twenty',3:'thirty',4:'forty',5:'fifty'};
+const mw=m=>m<10?'oh '+NW[m]:m<=20?NW[m]:TENS[Math.floor(m/10)]+(m%10?'-'+NW[m%10]:'');
+const qw=(on,off)=>({get en(){return (S.qw?on:off).en},get ja(){return (S.qw?on:off).ja},get ko(){return (S.qw?on:off).ko}});
 function words(t){const m=t%60,h=hr(t),n=nx(t);
   if(m===0)return h+" o'clock";
+  if(!S.qw)return NW[h]+' '+mw(m);
   if(m===30)return 'half past '+h;
   if(m===15)return 'quarter past '+h;
   if(m===45)return 'quarter to '+n;
   if(m<30)return m%5?NW[m]+(m===1?' minute':' minutes')+' past '+h:NW[m]+' past '+h;
   const r=60-m;return r%5?NW[r]+(r===1?' minute':' minutes')+' to '+n:NW[r]+' to '+n}
 const fun=m=>m+([2,5,7,9].includes(m%10)?'ふん':'ぷん');
-function jaW(t){const m=t%60,h=hr(t);return m===0?h+'じ':m===30?h+'じはん':h+'じ '+fun(m)}
-function koW(t){const m=t%60,h=hr(t);return m===0?h+'시':m===30?h+'시 반':h+'시 '+m+'분'}
+function jaW(t){const m=t%60,h=hr(t);return m===0?h+'じ':m===30&&S.qw?h+'じはん':h+'じ '+fun(m)}
+function koW(t){const m=t%60,h=hr(t);return m===0?h+'시':m===30&&S.qw?h+'시 반':h+'시 '+m+'분'}
 const TW=t=>tr(words(t),jaW(t),koW(t));
 function explain(t){const m=t%60,h=hr(t),n=nx(t);
   const sh=m===0?'The short hand points right at '+h:'The short hand is between '+h+' and '+n;
@@ -430,8 +437,8 @@ function jaSpeech(x){return x.replace(/<[^>]+>/g,'').replace(/（[^）]*）/g,''
 /* ---------- characters ---------- */
 const PALS={
   doz:{name:'Doz',cols:3,rows:4,c:'#14a3a3',l:'#2fc2c0',d:'#0a6b6b',crown:1,role:tr("O'clock",'ちょうど'),blurb:tr("Twelve blocks, one for every hour. {n} rules the top of the clock and loves o'clock.",'12この ブロック、1じかんに 1つずつ。{n}は とけいの てっぺんが だいすき。')},
-  hal:{name:'Hal',cols:1,rows:2,c:'#ff8a3d',l:'#ffb26b',d:'#bf5612',role:tr('Half past','はん'),blurb:tr('Two blocks, two halves. When the long hand drops to 6, {n} shouts "half past!"','2この ブロックで はんぶんこ。ながい はりが 6に きたら、{n}が「はん！」って いうよ。')},
-  quad:{name:'Quad',cols:2,rows:2,c:'#e84393',l:'#ff6fb1',d:'#9c1d60',role:tr('Quarters','15ふん と 45ふん'),blurb:tr('Four blocks make four quarters. {n} knows quarter past and quarter to.','4この ブロックで とけいを 4つに わけるよ。{n}は 15ふんと 45ふんが とくい。')},
+  hal:{name:'Hal',cols:1,rows:2,c:'#ff8a3d',l:'#ffb26b',d:'#bf5612',role:qw(tr('Half past','はん'),tr('Thirty','30ぷん','30분')),blurb:qw(tr('Two blocks, two halves. When the long hand drops to 6, {n} shouts "half past!"','2この ブロックで はんぶんこ。ながい はりが 6に きたら、{n}が「はん！」って いうよ。'),tr('Two blocks, two halves. When the long hand drops to 6, {n} shouts "thirty!"','2この ブロックで はんぶんこ。ながい はりが 6に きたら、{n}が「30ぷん！」って いうよ。','블록 2개, 반씩 둘. 긴바늘이 6으로 내려오면 {n}이(가) "30분!" 하고 외쳐요.'))},
+  quad:{name:'Quad',cols:2,rows:2,c:'#e84393',l:'#ff6fb1',d:'#9c1d60',role:qw(tr('Quarters','15ふん と 45ふん'),tr('Fifteens','15ふん と 45ふん','15분과 45분')),blurb:qw(tr('Four blocks make four quarters. {n} knows quarter past and quarter to.','4この ブロックで とけいを 4つに わけるよ。{n}は 15ふんと 45ふんが とくい。'),tr('Four blocks split the clock into four parts. {n} knows 15, 30 and 45 minutes.','4この ブロックで とけいを 4つに わけるよ。{n}は 15ふんと 45ふんが とくい。','블록 4개가 시계를 네 부분으로 나눠요. {n}은(는) 15분, 30분, 45분을 잘 알아요.'))},
   fifi:{name:'Fifi',cols:1,rows:5,c:'#7b5cff',l:'#9f88ff',d:'#4a2fc4',role:tr('Fives','5ずつ'),blurb:tr('A tower of five who counts round the clock in fives: 5, 10, 15, 20...','5この ブロックの タワー。5、10、15、20… と 5ずつ かぞえるよ。')},
   pip:{name:'Pip',cols:1,rows:1,c:'#5cc93b',l:'#7fe05f',d:'#337f1c',role:tr('Minutes','1ぷん'),blurb:tr('One small block, one minute at a time. {n} spots every single tick.','ちいさな 1この ブロック。{n}は めもりを 1つずつ みつけるよ。')}
 };
@@ -531,16 +538,16 @@ function speak(o,who){if(!S.sound||!o)return;who=who||speaker();if(typeof o==='s
 const range=(a,b,s=1)=>{const r=[];for(let i=a;i<=b;i+=s)r.push(i);return r};
 const LV=[
   {name:tr("O'clock",'〜じ ちょうど'),pal:'doz',mins:[0],snap:15,n:3,help:0,tip:tr("When the long hand points straight up at 12, it's o'clock! The short hand shows the hour.",'ながい はりが まうえの 12 を さしたら「〜じ」ちょうど！ みじかい はりが なんじか おしえてくれるよ。')},
-  {name:tr('Half past','〜じはん'),pal:'hal',mins:[0,30],snap:15,n:3,help:0,tip:tr("Long hand pointing down at 6? That's half past. The short hand sits halfway between two numbers.",'ながい はりが したの 6 を さしたら「はん」だよ。みじかい はりは すうじと すうじの まんなかに いるよ。')},
-  {name:tr('Quarter past & to','15ふん と 45ふん'),pal:'quad',mins:[0,15,30,45],snap:15,n:4,help:1,tip:tr('Long hand on 3 is quarter past. Long hand on 9 is quarter to the next hour.','ながい はりが 3 なら 15ふん、9 なら 45ふん だよ。')},
+  {name:qw(tr('Half past','〜じはん'),tr('Thirty minutes','30ぷん','30분')),pal:'hal',mins:[0,30],snap:15,n:3,help:0,tip:qw(tr("Long hand pointing down at 6? That's half past. The short hand sits halfway between two numbers.",'ながい はりが したの 6 を さしたら「はん」だよ。みじかい はりは すうじと すうじの まんなかに いるよ。'),tr("Long hand pointing down at 6? That's 30 minutes. The short hand sits halfway between two numbers.",'ながい はりが したの 6 を さしたら「30ぷん」だよ。みじかい はりは すうじと すうじの まんなかに いるよ。','긴바늘이 아래 6을 가리키면 30분이에요. 짧은바늘은 두 숫자 사이 가운데에 있어요.'))},
+  {name:qw(tr('Quarter past & to','15ふん と 45ふん'),tr('15, 30 and 45','15ふん と 45ふん','15분과 45분')),pal:'quad',mins:[0,15,30,45],snap:15,n:4,help:1,tip:qw(tr('Long hand on 3 is quarter past. Long hand on 9 is quarter to the next hour.','ながい はりが 3 なら 15ふん、9 なら 45ふん だよ。'),tr('Long hand on 3 is 15 minutes. On 6 it is 30 minutes. On 9 it is 45 minutes.','ながい はりが 3 なら 15ふん、6 なら 30ぷん、9 なら 45ふん だよ。','긴바늘이 3이면 15분, 6이면 30분, 9면 45분이에요.'))},
   {name:tr('Five minutes','5ふん ごと'),pal:'fifi',mins:range(0,55,5),snap:5,n:4,help:3,tip:tr('Count by fives as the long hand goes round: 5, 10, 15, 20, 25, 30...','ながい はりが すすむたびに 5、10、15、20… と 5ずつ かぞえよう。')},
   {name:tr('Every minute','1ぷん ごと'),pal:'pip',mins:range(0,59),snap:1,n:4,help:2,tip:tr('Each little tick is one minute. Count by fives, then add the extra ticks!','ちいさい めもり 1つが 1ぷん。5ずつ かぞえて、のこりの めもりを たそう！')}
 ];
 const BADGES=[
   {id:'first',name:tr('First tick','はじめての チクタク'),d:tr('Get your first answer right','はじめて せいかいする'),c:'#5cc93b',g:'1',ok:s=>s.total>=1},
   {id:'l1',name:tr("O'clock star",'ちょうど スター'),d:tr("Pass the O'clock level",'「〜じ ちょうど」を クリア'),c:'#14a3a3',g:'12',ok:s=>s.stars[0]>=1},
-  {id:'l2',name:tr('Half past hero','はん ヒーロー'),d:tr('Pass the Half past level','「〜じはん」を クリア'),c:'#ff8a3d',g:'½',ok:s=>s.stars[1]>=1},
-  {id:'l3',name:tr('Quarter champ','15ふん チャンピオン'),d:tr('Pass the Quarters level','「15ふん と 45ふん」を クリア'),c:'#e84393',g:'¼',ok:s=>s.stars[2]>=1},
+  {id:'l2',name:qw(tr('Half past hero','はん ヒーロー'),tr('Thirty hero','30ぷん ヒーロー','30분 히어로')),d:qw(tr('Pass the Half past level','「〜じはん」を クリア'),tr('Pass the Thirty minutes level','「30ぷん」を クリア','"30분" 단계 통과')),c:'#ff8a3d',get g(){return S.qw?'½':'30'},ok:s=>s.stars[1]>=1},
+  {id:'l3',name:qw(tr('Quarter champ','15ふん チャンピオン'),tr('Fifteen champ','15ふん チャンピオン','15분 챔피언')),d:qw(tr('Pass the Quarters level','「15ふん と 45ふん」を クリア'),tr('Pass the 15, 30 and 45 level','「15ふん と 45ふん」を クリア','"15분과 45분" 단계 통과')),c:'#e84393',get g(){return S.qw?'¼':'15'},ok:s=>s.stars[2]>=1},
   {id:'l4',name:tr('High five','ハイタッチ'),d:tr('Pass the Five minutes level','「5ふん ごと」を クリア'),c:'#7b5cff',g:'5',ok:s=>s.stars[3]>=1},
   {id:'l5',name:tr('Minute master','1ぷん マスター'),d:tr('Pass the Every minute level','「1ぷん ごと」を クリア'),c:'#2f6bff',g:'60',ok:s=>s.stars[4]>=1},
   {id:'perfect',name:tr('Perfect ten','パーフェクト 10'),d:tr('Get 10 out of 10 in a round','10もん ぜんぶ せいかい'),c:'#ffb400',g:'10',ok:s=>s.perfect>=1},
@@ -559,7 +566,7 @@ function medal(b,got){const c=got?b.c:'#9a96ad',fs=b.g.length>2?24:b.g.length>1?
   return `<svg viewBox="0 0 100 112" aria-hidden="true"><path d="M30 60l-10 48 16-8 10 12 8-46z" fill="${got?'#ff5a5f':'#bbb'}"/><path d="M70 60l10 48-16-8-10 12-8-46z" fill="${got?'#2f6bff':'#ccc'}"/><circle cx="50" cy="46" r="42" fill="${c}" stroke="#1d1a3a" stroke-width="4"/><circle cx="50" cy="46" r="33" fill="none" stroke="#fff" stroke-width="3" stroke-dasharray="4 5" opacity=".7"/><text x="50" y="${46+fs*.36}" font-size="${fs}" font-weight="700" fill="#fff" text-anchor="middle" font-family="Fredoka,sans-serif">${got?b.g:'?'}</text></svg>`}
 
 /* ---------- state ---------- */
-const def=()=>({stars:[0,0,0,0,0],unlocked:1,total:0,badges:{},best:0,streak:0,sets:0,fast:0,perfect:0,explored:false,sound:true,voice:true,hm:true,hp:false,lang:'en',marble:false,mUnl:1,sl:false,slUnl:1,slStars:[0,0,0,0,0],heard:0,said:0,mDone:[],skin:'red',skins:['red'],mSeen:[]});
+const def=()=>({stars:[0,0,0,0,0],unlocked:1,total:0,badges:{},best:0,streak:0,sets:0,fast:0,perfect:0,explored:false,sound:true,voice:true,hm:true,hp:false,lang:'en',qw:false,marble:false,mUnl:1,sl:false,slUnl:1,slStars:[0,0,0,0,0],heard:0,said:0,mDone:[],skin:'red',skins:['red'],mSeen:[]});
 let S=def(),R=null,LT=180,view='home';
 function save(){try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}}
 
@@ -571,7 +578,7 @@ function header(){$('#sc').textContent=S.total;$('#bc').textContent=Object.keys(
   $('#snd').innerHTML=spk(S.sound)+show(S.sound?tr('Sound on','おと オン'):tr('Sound off','おと オフ'));
   $('#voice').innerHTML=VOICE+show(S.voice?tr('Read aloud on','よみあげ オン'):tr('Read aloud off','よみあげ オフ'));
   $('#voice').style.opacity=S.sound?1:.5;$('#mchip').hidden=!S.marble;$('#schip').hidden=!S.sl;$$('.hear').forEach(b=>b.hidden=!S.voice)}
-function applyLang(){document.documentElement.lang=LANGS[S.lang].length===1?LANGS[S.lang][0]:'en';
+function applyLang(){$$('.qwt').forEach(c=>c.checked=!!S.qw);document.documentElement.lang=LANGS[S.lang].length===1?LANGS[S.lang][0]:'en';
   $$('[data-t]').forEach(e=>e.innerHTML=show(T[e.dataset.t]));$$('[data-lang]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.lang===S.lang)));
   $('#hhear').innerHTML=spk(1)+show(T.listen);header();renderPals();renderMeet();renderHome();
   if(view==='badges')renderBadges();if(view==='learn')drawLearn();mBand();slBand();if(view==='marble')mRelang();if(view==='speak')slMap();
@@ -660,11 +667,14 @@ function finish(){const ok=R.ok,stars=ok>=10?3:ok>=8?2:ok>=5?1:0;
 let lsvg;
 function tipFor(t){const m=t%60,h=hr(t),n=nx(t),j=jaW(t),kw=koW(t);
   if(m===0)return['doz',tr("The long hand is on 12, so it's o'clock! The short hand points to "+h+'.',`ながい はりが 12 だから ${h}じ ちょうど！ みじかい はりは ${h} を さしているよ。`,`긴바늘이 12에 있으니까 ${h}시 정각! 짧은바늘은 숫자 ${h}에 있어요.`)];
+  if(m===30&&!S.qw)return['hal',tr('The long hand is on 6. Half way round is 30 minutes: '+words(t)+'.',`ながい はりが 6。はんぶん まわったから ${j}！`,`긴바늘이 6에 있어요. 반 바퀴 돌았으니까 ${kw}!`)];
+  if(m===15&&!S.qw)return['quad',tr('Long hand on 3: that is 15 minutes. '+words(t)+'!',`ながい はりが 3。${j}！`,`긴바늘이 3에 있어요. ${kw}!`)];
+  if(m===45&&!S.qw)return['quad',tr('Long hand on 9: that is 45 minutes. '+words(t)+'!',`ながい はりが 9。${j}。あと 15ふんで ${n}じ！`,`긴바늘이 9에 있어요. ${kw}. 15분 뒤면 ${n}시!`)];
   if(m===30)return['hal',tr('The long hand is on 6. Half way round means half past '+h+'.',`ながい はりが 6。はんぶん まわったから ${h}じはん！`,`긴바늘이 6에 있어요. 반 바퀴 돌았으니까 ${h}시 반!`)];
   if(m===15)return['quad',tr('Long hand on 3: a quarter of the way round. Quarter past '+h+'!',`ながい はりが 3。${h}じ 15ふん！`,`긴바늘이 3에 있어요. ${h}시 15분!`)];
   if(m===45)return['quad',tr('Long hand on 9: a quarter left to go. Quarter to '+n+'!',`ながい はりが 9。${h}じ 45ふん。あと 15ふんで ${n}じ！`,`긴바늘이 9에 있어요. ${h}시 45분. 15분 뒤면 ${n}시!`)];
-  if(m%5===0){const c=range(5,m,5).join(', ');return['fifi',tr('Count by fives to the long hand: '+c+". That's "+m+' minutes past '+h+'.',`5ずつ かぞえよう：${range(5,m,5).join('、')}。${j} だね。`,`5씩 세어 봐요: ${c}. ${kw}!`)]}
-  return['pip',tr('Count by fives, then add the little ticks: '+m+' minutes past '+h+'.',`5ずつ かぞえて、ちいさい めもりを たそう：${j}。`,`5씩 세고 작은 눈금을 더해요: ${kw}.`)]}
+  if(m%5===0){const c=range(5,m,5).join(', ');return['fifi',tr('Count by fives to the long hand: '+c+". That's "+(S.qw?m+' minutes past '+h:words(t))+'.',`5ずつ かぞえよう：${range(5,m,5).join('、')}。${j} だね。`,`5씩 세어 봐요: ${c}. ${kw}!`)]}
+  return['pip',tr('Count by fives, then add the little ticks: '+(S.qw?m+' minutes past '+h:words(t))+'.',`5ずつ かぞえて、ちいさい めもりを たそう：${j}。`,`5씩 세고 작은 눈금을 더해요: ${kw}.`)]}
 function updLearn(){$('#ldig').textContent=digital(LT);$('#lwords').innerHTML=show(TW(LT));const[k,tx]=tipFor(LT);if($('#lpal').dataset.k!==k||$('#lpal').dataset.v!==String(PICS.pics[k]?1:0)+col(k)){$('#lpal').innerHTML=pal(k,'happy',1.2);$('#lpal').dataset.k=k;$('#lpal').dataset.v=String(PICS.pics[k]?1:0)+col(k)}$('#ltip').innerHTML=show(tx)}
 function drawLearn(){lsvg=mountClock($('#lclock'),LT,{help:(S.hp?1:0)|(S.hm?2:0)});draggable(lsvg,()=>LT,v=>{LT=v;updLearn()},1);updLearn()}
 function openLearn(){header();$('#hm').checked=S.hm;$('#hp').checked=S.hp;drawLearn();if(!S.explored){S.explored=true;save();award()}}
@@ -1057,7 +1067,7 @@ const SLX={
   quiet:tr("I didn't hear anything. Press the microphone and speak a little louder.",'なにも きこえなかったよ。マイクを おして、すこし おおきな こえで いってね。','아무것도 안 들렸어요. 마이크를 누르고 조금 더 크게 말해요.'),
   blocked:tr("The microphone isn't available here, so let's listen instead.",'ここでは マイクが つかえないので、きく もんだいに するね。','여기서는 마이크를 쓸 수 없어서 듣기 문제로 바꿀게요.'),
   sayIn:tr('Say it in:','いう ことば：','말할 언어:'),
-  tip:tr('Listen carefully, and say the time like a grown-up would: "half past 3" or "3:30".','よく きいてね。じかんは「3じはん」や「3じ 15ふん」の ように いってね。','잘 들어요. 시간은 "3시 반"이나 "3시 15분"처럼 말해요.')
+  tip:qw(tr('Listen carefully, and say the time like a grown-up would: "half past 3" or "3:30".','よく きいてね。じかんは「3じはん」や「3じ 15ふん」の ように いってね。','잘 들어요. 시간은 "3시 반"이나 "3시 15분"처럼 말해요.'),tr('Listen carefully, and say the time out loud, like "3 o\'clock" or "3:30".','よく きいてね。じかんは「3じ」や「3じ 30ぷん」の ように いってね。','잘 들어요. 시간은 "3시"나 "3시 30분"처럼 말해요.'))
 };
 T.slrun=SLX.run;T.slp=SLX.p;
 
@@ -1206,6 +1216,7 @@ function start(d){let ls=null;try{ls=JSON.parse(localStorage.getItem(K))}catch(e
   document.addEventListener('click',e=>{const lv=e.target.closest('[data-go=learn]');if(lv)setTimeout(()=>say(LEARN),200)});
   $('#hm').onchange=e=>{S.hm=e.target.checked;save();drawLearn()};
   $('#hp').onchange=e=>{S.hp=e.target.checked;save();drawLearn()};
+  $$('.qwt').forEach(c=>c.onchange=e=>{S.qw=e.target.checked;save();applyLang();if(view==='learn')updLearn()});
   $('#sllevels').addEventListener('click',e=>{const b=e.target.closest('[data-sl]');if(!b)return;const i=+b.dataset.sl;if(i<S.slUnl)startRound(i,true);else oops()});
   $('#stog').onclick=()=>{S.sl=!S.sl;save();slBand();header();if(S.sl){happy();say(SLX.p,'nar')}};
   $('#splayb').onclick=()=>go('speak');
