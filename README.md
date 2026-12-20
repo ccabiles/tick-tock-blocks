@@ -8,7 +8,7 @@ A colourful game that helps young children learn to tell the time, on analog and
 - Four kinds of question: read the clock, match the words, find the right clock, and drag the hands to set the time
 - Stars, streaks and 15 achievement badges
 - A practice clock with draggable hands that reads the time aloud
-- Play in English, Japanese (日本語), or both at once
+- Play in English, Japanese (日本語), Korean (한국어), or English mixed with Japanese or Korean
 - Read-aloud mode for children who can't read yet, with a different voice for each character
 - Paint each character a colour of your choice, or add your own picture and name (saved in your browser)
 
@@ -32,4 +32,4 @@ ones it can find and gives each character its own pitch and pace. For the best v
 
 You can pick a voice for each character under "Meet the Block Pals".
 
-For Japanese, the game uses a Japanese voice on the device (for example Kyoko or O-Ren on Apple devices, or Nanami in Microsoft Edge).
+For Japanese, the game uses a Japanese voice on the device (for example Kyoko or O-Ren on Apple devices, or Nanami in Microsoft Edge). For Korean, it uses a Korean voice (for example Yuna on Apple devices, or SunHi in Microsoft Edge).

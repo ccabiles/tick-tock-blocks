@@ -4,15 +4,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Tick Tock Blocks</title>
-<meta name="claude:search" content="A colourful learn-to-tell-the-time game for young children, starring friendly stacked block characters. Kids read analog clocks, match digital times, drag clock hands to set the time, earn stars and unlock achievement badges across five levels from o'clock to every minute. Questions and instructions can be read aloud for children who can't read yet. Can be played in English, Japanese or both. Includes a free-play practice clock that reads the time aloud, and lets families swap in their own photos or drawings for each character. Similar to a clock-reading teaching app or time-telling quiz.">
+<meta name="claude:search" content="A colourful learn-to-tell-the-time game for young children, starring friendly stacked block characters. Kids read analog clocks, match digital times, drag clock hands to set the time, earn stars and unlock achievement badges across five levels from o'clock to every minute. Questions and instructions can be read aloud for children who can't read yet. Can be played in English, Japanese, Korean, or English mixed with Japanese or Korean. Includes a free-play practice clock that reads the time aloud, and lets families swap in their own photos or drawings for each character. Similar to a clock-reading teaching app or time-telling quiz.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=M+PLUS+Rounded+1c:wght@500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=M+PLUS+Rounded+1c:wght@500;700&family=Gowun+Dodum&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#ffd23f,#1b1840);--bg2:light-dark(#ffe17a,#231f52);--card:light-dark(#fff,#2d2862);--ink:light-dark(#1d1a3a,#fff4d1);--soft:light-dark(#4f4970,#cfc8ee);--line:light-dark(#1d1a3a,#0c0a24);--blue:#2f6bff;--coral:#ff5a5f;--yes:#22b862}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:500 17px/1.5 Fredoka,"M PLUS Rounded 1c","Hiragino Maru Gothic ProN","Baloo 2","Trebuchet MS",system-ui,sans-serif;overflow-x:clip;min-height:100vh}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 17px/1.5 Fredoka,"M PLUS Rounded 1c","Gowun Dodum","Hiragino Maru Gothic ProN","Apple SD Gothic Neo","Baloo 2","Trebuchet MS",system-ui,sans-serif;overflow-x:clip;min-height:100vh}
 h1,h2,h3{line-height:1.05;margin:0 0 .4em;font-weight:700}
 h1{font-size:clamp(34px,6vw,54px)}h2{font-size:clamp(26px,4vw,36px)}
 p{margin:0 0 1em}
@@ -187,7 +187,7 @@ footer{padding:22px 18px 40px;text-align:center;color:var(--soft);font-size:14px
 .jp{display:block;font-size:.72em;font-weight:600;opacity:.88;line-height:1.3;margin-top:3px}
 .chip .jp,.btn .jp,.ctrl .jp,.tog .jp,.nm .jp,.link .jp,small .jp,.streak .jp,#pn .jp{display:inline;margin:0 0 0 6px;font-size:.82em}
 .opt .jp{display:block;margin:2px 0 0}
-.langs{display:inline-flex;border:3px solid var(--line);border-radius:999px;overflow:hidden;background:var(--card)}
+.langs{display:inline-flex;flex-wrap:wrap;border:3px solid var(--line);border-radius:999px;overflow:hidden;background:var(--card)}
 .langs button{border:0;background:none;min-height:38px;padding:4px 12px;font-weight:700;font-size:15px}
 .langs button[aria-pressed=true]{background:var(--blue);color:#fff}
 </style>
@@ -196,7 +196,7 @@ footer{padding:22px 18px 40px;text-align:center;color:var(--soft);font-size:14px
 <header class="top">
   <button class="logo" data-go="home" aria-label="Tick Tock Blocks home"><span id="logo"></span>Tick Tock Blocks</button>
   <nav class="nav">
-    <div class="langs" role="group" aria-label="Language / ことば"><button data-lang="en">EN</button><button data-lang="ja" lang="ja">日本語</button><button data-lang="mix">EN + 日本語</button></div>
+    <div class="langs" role="group" aria-label="Language / ことば / 언어"><button data-lang="en">EN</button><button data-lang="ja" lang="ja">日本語</button><button data-lang="ko" lang="ko">한국어</button><button data-lang="mix">EN + 日本語</button><button data-lang="mixko">EN + 한국어</button></div>
     <button class="chip" data-go="learn" data-t="learn">Practice clock</button>
     <button class="chip" data-go="badges"><span id="bico"></span><span data-t="badges">Badges</span> <b id="bc">0</b></button>
     <span class="chip" title="Stars collected"><span id="sico"></span><b id="sc">0</b></span>
@@ -299,9 +299,11 @@ const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=rnd(i+1);[a[
 const mod=(a,n)=>((a%n)+n)%n;
 
 /* ---------- language ---------- */
-const tr=(en,ja)=>({en,ja});
-function show(o){if(o==null)return '';if(typeof o==='string')return o;return S.lang==='ja'?o.ja:S.lang==='mix'?`${o.en}<span class="jp" lang="ja">${o.ja}</span>`:o.en}
-const cat=(...a)=>tr(a.map(x=>typeof x==='string'?x:x.en).join(''),a.map(x=>typeof x==='string'?x:x.ja).join(''));
+const KO={"Practice clock": "연습 시계", "Badges": "배지", "Learn to tell the time with the Block Pals": "블록 친구들과 시계 보는 법을 배워요", "Read the clock, move the hands, match analog to digital. Every right answer earns a star, and stars unlock badges.": "시계를 읽고, 바늘을 움직이고, 아날로그와 디지털 시계를 맞춰 봐요. 맞히면 별을 받고, 별을 모으면 배지를 받아요.", "Let's play!": "같이 놀아요!", "Listen": "들어 봐요", "Your clock adventure": "시계 모험", "Get 5 right in a round to unlock the next level. Get all 10 for three stars.": "한 판에 5문제를 맞히면 다음 단계가 열려요. 10문제를 모두 맞히면 별 3개!", "Grown-ups: unlock all levels": "어른용: 모든 단계 열기", "Meet the Block Pals": "블록 친구들을 만나요", "Tap a colour to paint a character. Want different characters? Tap <b>Add picture</b> to use a photo of a favourite toy or your own drawing, and type a new name. Tap <b>Hear me</b> to meet each voice, and choose a different one if you like. Pictures stay in this browser on this device.": "색을 눌러 캐릭터를 칠해 보세요. 다른 캐릭터를 원하나요? <b>사진 넣기</b>를 눌러 좋아하는 장난감 사진이나 직접 그린 그림을 넣고, 새 이름도 지어 주세요. <b>목소리 듣기</b>를 눌러 목소리를 들어 보고, 원하면 다른 목소리를 고르세요. 사진은 이 기기의 이 브라우저에만 저장돼요.", "Progress is saved in this browser. Tick Tock Blocks and its Block Pals are original characters made for this page. Pictures you add stay on this device.": "진행 기록은 이 브라우저에 저장돼요. Tick Tock Blocks와 블록 친구들은 이 페이지를 위해 만든 오리지널 캐릭터예요. 넣은 사진은 이 기기에만 남아요.", "Exit": "나가기", "Drag the hands round the clock. Watch the digital time change, and tap the speaker to hear it.": "시계 바늘을 돌려 보세요. 디지털 시간이 바뀌는 걸 보고, 스피커를 누르면 시간을 읽어 줘요.", "Hour": "시간", "5 minutes": "5분", "1 minute": "1분", "Time now": "지금 시간", "Minute numbers": "분 숫자", "Past and to": "지남과 전", "Badge collection": "배지 모음", "O'clock": "정각", "Half past": "반 (30분)", "Quarters": "15분과 45분", "Fives": "5씩", "Minutes": "1분", "Twelve blocks, one for every hour. {n} rules the top of the clock and loves o'clock.": "블록 12개, 한 시간에 하나씩. {n}은(는) 시계 꼭대기를 지키고 정각을 제일 좋아해요.", "Two blocks, two halves. When the long hand drops to 6, {n} shouts \"half past!\"": "블록 2개, 반씩 둘. 긴바늘이 6으로 내려오면 {n}이(가) \"반!\" 하고 외쳐요.", "Four blocks make four quarters. {n} knows quarter past and quarter to.": "블록 4개로 시계를 4조각으로 나눠요. {n}은(는) 15분과 45분을 잘 알아요.", "A tower of five who counts round the clock in fives: 5, 10, 15, 20...": "블록 5개짜리 탑. 5, 10, 15, 20… 5씩 세면서 시계를 돌아요.", "One small block, one minute at a time. {n} spots every single tick.": "작은 블록 1개, 한 번에 1분씩. {n}은(는) 눈금 하나하나를 다 찾아요.", "red": "빨간색", "orange": "주황색", "yellow": "노란색", "green": "초록색", "blue": "파란색", "purple": "보라색", "pink": "분홍색", "brown": "갈색", "grey": "회색", "white": "하얀색", "Quarter past & to": "15분과 45분", "Five minutes": "5분씩", "Every minute": "1분씩", "When the long hand points straight up at 12, it's o'clock! The short hand shows the hour.": "긴바늘이 위쪽 12를 가리키면 정각이에요! 짧은바늘이 몇 시인지 알려 줘요.", "Long hand pointing down at 6? That's half past. The short hand sits halfway between two numbers.": "긴바늘이 아래쪽 6을 가리키면 \"반\"이에요. 짧은바늘은 두 숫자 사이 가운데에 있어요.", "Long hand on 3 is quarter past. Long hand on 9 is quarter to the next hour.": "긴바늘이 3에 있으면 15분, 9에 있으면 45분이에요.", "Count by fives as the long hand goes round: 5, 10, 15, 20, 25, 30...": "긴바늘이 돌 때마다 5, 10, 15, 20… 5씩 세어 봐요.", "Each little tick is one minute. Count by fives, then add the extra ticks!": "작은 눈금 하나가 1분이에요. 5씩 세고, 남은 눈금을 더해요!", "First tick": "첫 째깍", "Get your first answer right": "처음으로 정답 맞히기", "O'clock star": "정각 스타", "Pass the O'clock level": "\"정각\" 단계 통과", "Half past hero": "반 히어로", "Pass the Half past level": "\"반\" 단계 통과", "Quarter champ": "15분 챔피언", "Pass the Quarters level": "\"15분과 45분\" 단계 통과", "High five": "하이파이브", "Pass the Five minutes level": "\"5분씩\" 단계 통과", "Minute master": "1분 마스터", "Pass the Every minute level": "\"1분씩\" 단계 통과", "Perfect ten": "퍼펙트 10", "Get 10 out of 10 in a round": "한 판에 10문제 모두 맞히기", "On a roll": "신난다", "Get 5 right in a row": "5문제 연속 정답", "Unstoppable": "멈출 수 없어!", "Get 15 right in a row": "15문제 연속 정답", "Hand mover": "바늘 돌리기 달인", "Set the hands right 10 times": "바늘을 10번 바르게 맞추기", "Quick tick": "빠른 째깍", "Answer 10 questions in under 4 seconds": "4초 안에 10번 정답", "Star jar": "별 항아리", "Collect 50 stars": "별 50개 모으기", "Star tower": "별 탑", "Collect 200 stars": "별 200개 모으기", "Clock explorer": "시계 탐험가", "Play with the practice clock": "연습 시계로 놀기", "Clock captain": "시계 대장", "Get 3 stars on every level": "모든 단계에서 별 3개", "Sound on": "소리 켬", "Sound off": "소리 끔", "Read aloud on": "읽어 주기 켬", "Read aloud off": "읽어 주기 끔", "Brilliant!": "대단해요!", "Tick-tock, top job!": "째깍째깍, 최고예요!", "You got it!": "맞았어요!", "Super time-teller!": "시계 박사!", "Block-tastic!": "블록 최고!", "Spot on!": "딱 맞아요!", "Clever clogs!": "똑똑해요!", "Yes! Nailed it!": "해냈어요!", "Look at the clock. What time is it? Tap the right time.": "시계를 보세요. 몇 시일까요? 맞는 시간을 눌러요.", "Look at the clock. Which words match it? Tap a speaker to hear each one, then tap your answer.": "시계를 보세요. 어떤 말이 맞을까요? 스피커를 눌러 하나씩 들어 보고, 답을 눌러요.", "What time does the clock show?": "시계가 몇 시를 가리킬까요?", "Which words match the clock?": "시계에 맞는 말은 무엇일까요?", "Find the clock that shows": "이 시간을 가리키는 시계를 찾아요", "Move the hands to show": "바늘을 움직여 이 시간을 만들어요", "Check!": "다 했어요!", "Look at the long hand first, then the short hand.": "긴바늘을 먼저 보고, 그다음 짧은바늘을 봐요.", "Say it out loud with me!": "같이 소리 내어 말해 봐요!", "Which clock matches? Check both hands!": "어떤 시계가 맞을까요? 두 바늘을 다 봐요!", "Drag the long blue hand for minutes and the short red hand for hours.": "파란 긴바늘로 분을, 빨간 짧은바늘로 시를 맞춰요.", "Nearly! Let's look together.": "아깝다! 같이 살펴봐요.", "Next": "다음", "Nearly! ": "아깝다! ", " Press Next to keep going.": " \"다음\"을 눌러 계속해요.", "Done!": "끝!", "A perfect round! You are a time-telling superstar!": "퍼펙트! 시계 보기 슈퍼스타예요!", "Fantastic! So close to perfect.": "멋져요! 퍼펙트까지 조금만 더!", "Well done! You passed the level.": "잘했어요! 단계 통과!", "Good try! Practise a bit more and play again.": "잘했어요! 조금 더 연습하고 다시 해 봐요.", "Round complete!": "성공!", "Keep going!": "힘내요!", "New badges": "새 배지", "Play again": "다시 하기", "Next level": "다음 단계", "Home": "처음으로", "New badge!": "새 배지!", "Voice (Japanese)": "목소리 (일본어)", "Voice (English)": "목소리 (영어)", "Automatic": "자동", "Change picture": "사진 바꾸기", "Add picture": "사진 넣기", "Remove": "지우기", "Reset colour": "원래 색으로", "Name": "이름", "Hear me": "목소리 듣기", "Adding picture...": "사진을 넣는 중…", "That picture is too big to save. Try a smaller one, or remove another picture first.": "사진이 너무 커서 저장할 수 없어요. 더 작은 사진을 쓰거나 다른 사진을 먼저 지워 주세요.", "Sorry, that file could not be read as a picture. Try a JPG or PNG.": "미안해요, 그 파일은 사진으로 읽을 수 없어요. JPG나 PNG로 해 보세요.", "Hello! Let's learn to tell the time. Press the red Let's play button to start a game. Or press Practice clock to play with a clock.": "안녕! 시계 보는 법을 배워 봐요. 빨간 \"같이 놀아요!\" 버튼을 누르면 게임이 시작돼요. \"연습 시계\"를 누르면 시계를 가지고 놀 수 있어요.", "This is the practice clock. Drag the long blue hand to change the minutes. Drag the short red hand to change the hour. Press the speaker to hear the time.": "여기는 연습 시계예요. 파란 긴바늘을 돌려 분을 바꾸고, 빨간 짧은바늘을 돌려 시를 바꿔요. 스피커를 누르면 시간을 읽어 줘요.", "Read aloud is on. I will read the questions to you.": "읽어 주기를 켰어요. 문제를 읽어 줄게요."};
+const tr=(en,ja,ko)=>({en,ja,ko:ko??KO[en]??en});
+const LANGS={en:['en'],ja:['ja'],ko:['ko'],mix:['en','ja'],mixko:['en','ko']};
+function show(o){if(o==null)return '';if(typeof o==='string')return o;const L=LANGS[S.lang]||LANGS.en;return L.length===1?o[L[0]]:`${o.en}<span class="jp" lang="${L[1]}">${o[L[1]]}</span>`}
+const cat=(...a)=>{const j=l=>a.map(x=>typeof x==='string'?x:x[l]).join('');return tr(j('en'),j('ja'),j('ko'))};
 const T={
   learn:tr('Practice clock','れんしゅう どけい'),badges:tr('Badges','バッジ'),
   h1:tr('Learn to tell the time with the Block Pals','ブロックの なかまと とけいを よもう'),
@@ -334,12 +336,14 @@ function words(t){const m=t%60,h=hr(t),n=nx(t);
   const r=60-m;return r%5?NW[r]+(r===1?' minute':' minutes')+' to '+n:NW[r]+' to '+n}
 const fun=m=>m+([2,5,7,9].includes(m%10)?'ふん':'ぷん');
 function jaW(t){const m=t%60,h=hr(t);return m===0?h+'じ':m===30?h+'じはん':h+'じ '+fun(m)}
-const TW=t=>tr(words(t),jaW(t));
+function koW(t){const m=t%60,h=hr(t);return m===0?h+'시':m===30?h+'시 반':h+'시 '+m+'분'}
+const TW=t=>tr(words(t),jaW(t),koW(t));
 function explain(t){const m=t%60,h=hr(t),n=nx(t);
   const sh=m===0?'The short hand points right at '+h:'The short hand is between '+h+' and '+n;
   const lh=m===0?'the long hand points up at 12':m%5===0?'the long hand points at '+(m/5)+', which means '+m+' minutes':'the long hand is '+m+' little ticks round';
   const js=m===0?`みじかい はりは ${h}、ながい はりは 12 を さしているよ。`:`みじかい はりは ${h} と ${n} の あいだ。`+(m%5===0?`ながい はりは ${m/5} を さしているから ${fun(m)}。`:`ながい はりは ${m}めもり すすんでいるよ。`);
-  return tr(sh+', and '+lh+'. So it is '+words(t)+' ('+digital(t)+').',js+`だから ${jaW(t)}（${digital(t)}）だね。`)}
+  const ks=m===0?`짧은바늘은 ${h}, 긴바늘은 12를 가리켜요. `:`짧은바늘은 ${h}와(과) ${n} 사이에 있어요. `+(m%5===0?`긴바늘이 ${m/5}을(를) 가리키니까 ${m}분이에요. `:`긴바늘은 눈금 ${m}칸을 지났어요. `);
+  return tr(sh+', and '+lh+'. So it is '+words(t)+' ('+digital(t)+').',js+`だから ${jaW(t)}（${digital(t)}）だね。`,ks+`그래서 정답은 ${koW(t)} (${digital(t)})!`)}
 function jaSpeech(x){return x.replace(/<[^>]+>/g,'').replace(/（[^）]*）/g,'').replace(/(\d+)じはん/g,'$1時半').replace(/(\d+)じ (\d+)(ふん|ぷん)/g,'$1時$2分').replace(/(\d+)じ(?![か])/g,'$1時').replace(/(\d+)(ふん|ぷん)/g,'$1分')}
 
 /* ---------- characters ---------- */
@@ -351,7 +355,7 @@ const PALS={
   pip:{name:'Pip',cols:1,rows:1,c:'#5cc93b',l:'#7fe05f',d:'#337f1c',role:tr('Minutes','1ぷん'),blurb:tr('One small block, one minute at a time. {n} spots every single tick.','ちいさな 1この ブロック。{n}は めもりを 1つずつ みつけるよ。')}
 };
 const PK='ttb-pictures-v1',esc=v=>String(v).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
-let PICS={pics:{},names:{},colors:{},voices:{},vja:{}};
+let PICS={pics:{},names:{},colors:{},voices:{},vja:{},vko:{}};
 const SW=[[tr('red','あか'),'#e8302a'],[tr('orange','オレンジ'),'#ff8a1f'],[tr('yellow','きいろ'),'#ffd21f'],[tr('green','みどり'),'#3fbf3f'],[tr('blue','あお'),'#2f7bff'],[tr('purple','むらさき'),'#8a4fe0'],[tr('pink','ピンク'),'#ff5fa8'],[tr('brown','ちゃいろ'),'#9b6a3c'],[tr('grey','はいいろ'),'#9a9aa8'],[tr('white','しろ'),'#f4f4f4']];
 const okHex=v=>/^#[0-9a-f]{6}$/i.test(v||'');
 function mix(h,t,a){const n=parseInt(h.slice(1),16),r=n>>16,g=n>>8&255,b=n&255,x=parseInt(t.slice(1),16);return '#'+[r,g,b].map((c,i)=>{const o=(x>>(16-8*i))&255;return Math.round(c+(o-c)*a).toString(16).padStart(2,'0')}).join('')}
@@ -359,7 +363,7 @@ function tint(k){const h=PICS.colors[k];return okHex(h)?{c:h,l:mix(h,'#ffffff',.
 const col=k=>okHex(PICS.colors[k])?PICS.colors[k]:PALS[k].c;
 function applyNames(){for(const k in PALS){const p=PALS[k];p.def=p.def||p.name;const raw=(PICS.names[k]||'').trim()||p.def;p.raw=raw;p.name=esc(raw)}}
 function savePics(){try{localStorage.setItem(PK,JSON.stringify(PICS));return true}catch(e){return false}}
-const blurb=k=>{const p=PALS[k];return tr(p.blurb.en.replace('{n}',p.name),p.blurb.ja.replace('{n}',p.name))};
+const blurb=k=>{const p=PALS[k];return tr(p.blurb.en.replace('{n}',p.name),p.blurb.ja.replace('{n}',p.name),p.blurb.ko.replace('{n}',p.name))};
 function pal(k,mood='happy',s=1){const ph=PICS.pics[k];
   if(ph&&/^data:image\/(png|jpeg|webp);base64,/.test(ph)){const w=100,h=120;return `<svg viewBox="0 0 ${w} ${h}" width="${w*s}" height="${h*s}" role="img" aria-label="${PALS[k].name}"><image href="${ph}" x="0" y="0" width="${w}" height="${h}" preserveAspectRatio="xMidYMax meet"/></svg>`}
   const p={...PALS[k],...tint(k)},C=26,ox=18,oy=p.crown?22:10,W=p.cols*C,H=p.rows*C,vw=W+ox*2,vh=oy+H+12;
@@ -384,9 +388,9 @@ const VOICE='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 0 
 const lockI='<svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2" fill="#fff"/><path d="M8 11V8a4 4 0 0 1 8 0v3" stroke="#fff" stroke-width="2.5" fill="none"/></svg>';
 
 /* ---------- clock ---------- */
-function clockSVG(t,o={}){const help=o.help||0,ja=S.lang==='ja';let s=`<svg class="clock" viewBox="-24 -24 248 248" role="img" aria-label="Clock showing ${words(t)}" style="display:block;width:100%;height:auto;color:inherit">`;
+function clockSVG(t,o={}){const help=o.help||0,pl={en:['past','to'],ja:['すぎ','まえ'],ko:['지남','전']}[LANGS[S.lang][0]];let s=`<svg class="clock" viewBox="-24 -24 248 248" role="img" aria-label="Clock showing ${words(t)}" style="display:block;width:100%;height:auto;color:inherit">`;
   s+='<circle cx="100" cy="106" r="101" fill="rgba(0,0,0,.18)"/><circle cx="100" cy="100" r="101" fill="#1d1a3a"/><circle cx="100" cy="100" r="92" fill="#fffaf0"/>';
-  if(help&1)s+=`<path d="M100 100V8a92 92 0 0 1 0 184z" fill="#dcecff"/><path d="M100 100V8a92 92 0 0 0 0 184z" fill="#ffe2e2"/><text x="146" y="182" font-size="12" font-weight="700" fill="#2f6bff" text-anchor="middle" font-family="Fredoka,'M PLUS Rounded 1c',sans-serif">${ja?'すぎ':'past'}</text><text x="54" y="182" font-size="12" font-weight="700" fill="#e0353b" text-anchor="middle" font-family="Fredoka,'M PLUS Rounded 1c',sans-serif">${ja?'まえ':'to'}</text>`;
+  if(help&1)s+=`<path d="M100 100V8a92 92 0 0 1 0 184z" fill="#dcecff"/><path d="M100 100V8a92 92 0 0 0 0 184z" fill="#ffe2e2"/><text x="146" y="182" font-size="12" font-weight="700" fill="#2f6bff" text-anchor="middle" font-family="Fredoka,'M PLUS Rounded 1c',sans-serif">${pl[0]}</text><text x="54" y="182" font-size="12" font-weight="700" fill="#e0353b" text-anchor="middle" font-family="Fredoka,'M PLUS Rounded 1c',sans-serif">${pl[1]}</text>`;
   for(let i=0;i<60;i++){const a=i*Math.PI/30,f=i%5===0,r1=92,r2=f?80:86;s+=`<line x1="${100+r1*Math.sin(a)}" y1="${100-r1*Math.cos(a)}" x2="${100+r2*Math.sin(a)}" y2="${100-r2*Math.cos(a)}" stroke="#1d1a3a" stroke-width="${f?3.5:1.4}" stroke-linecap="round"/>`}
   for(let n=1;n<=12;n++){const a=n*Math.PI/6;s+=`<text x="${100+66*Math.sin(a)}" y="${100-66*Math.cos(a)+8}" font-size="23" font-weight="700" text-anchor="middle" fill="#1d1a3a" font-family="Fredoka,sans-serif">${n}</text>`}
   if(help&2)for(let k=0;k<12;k++){const a=k*Math.PI/6;s+=`<text x="${100+111*Math.sin(a)}" y="${100-111*Math.cos(a)+4}" font-size="11" font-weight="700" text-anchor="middle" fill="currentColor" font-family="Fredoka,sans-serif">${pad(k*5)}</text>`}
@@ -418,27 +422,28 @@ function tick(){const n=performance.now();if(n-lastTick>45){tone(1500,.03,'squar
 /* voices: best built-in voice per character and language, with its own pitch and pace */
 const VP={nar:{p:1.0,r:.92},doz:{p:.8,r:.86},hal:{p:1.05,r:.97},quad:{p:1.2,r:.95},fifi:{p:1.32,r:1.02},pip:{p:1.5,r:1.06}};
 const ORDER=['nar','doz','hal','quad','fifi','pip'];
-let VOL={en:[],ja:[]};
+let VOL={en:[],ja:[],ko:[]};
 function vscore(v){const n=v.name+' '+v.voiceURI;let sc=0;
   if(/natural|neural/i.test(n))sc+=60;if(/premium|enhanced/i.test(n))sc+=50;if(/online/i.test(n))sc+=25;if(/google/i.test(n))sc+=30;if(/siri/i.test(n))sc+=35;
-  if(/samantha|daniel|karen|moira|tessa|serena|aria|jenny|guy|sonia|libby|ryan|natasha|william|ava|allison|zoe|evan|nicky|kate|oliver|emma|kyoko|o-ren|otoya|hattori|nanami|keita|ayumi|haruka|ichiro|sayaka|mizuki/i.test(n))sc+=15;
-  if(/^(en-(GB|US|AU|IE|NZ|CA)|ja-JP)/i.test(v.lang))sc+=8;
+  if(/samantha|daniel|karen|moira|tessa|serena|aria|jenny|guy|sonia|libby|ryan|natasha|william|ava|allison|zoe|evan|nicky|kate|oliver|emma|kyoko|o-ren|otoya|hattori|nanami|keita|ayumi|haruka|ichiro|sayaka|mizuki|yuna|sora|sunhi|injoon|hyunsu|seoyeon|heami|jimin|bongjin|gookmin|jihun|seohyeon/i.test(n))sc+=15;
+  if(/^(en-(GB|US|AU|IE|NZ|CA)|ja-JP|ko-KR)/i.test(v.lang))sc+=8;
   if(/compact|espeak|mbrola|robot|zarvox|bad news|bells|boing|bubbles|cellos|whisper|wobble|jester|organ|superstar|trinoids|albert|fred|junior|ralph|grandma|grandpa|eddy|flo|reed|rocko|sandy|shelley/i.test(n))sc-=80;
   return sc}
-function loadVoices(){try{const all=speechSynthesis.getVoices();for(const lg of ['en','ja'])VOL[lg]=all.filter(v=>new RegExp('^'+lg,'i').test(v.lang)).sort((a,b)=>vscore(b)-vscore(a))}catch(e){VOL={en:[],ja:[]}}}
+function loadVoices(){try{const all=speechSynthesis.getVoices();for(const lg of ['en','ja','ko'])VOL[lg]=all.filter(v=>new RegExp('^'+lg,'i').test(v.lang)).sort((a,b)=>vscore(b)-vscore(a))}catch(e){VOL={en:[],ja:[],ko:[]}}}
 try{loadVoices();speechSynthesis.addEventListener('voiceschanged',()=>{loadVoices();if(view==='home')renderMeet()})}catch(e){}
-function voiceFor(k,lg){const L=VOL[lg]||[],pick=(lg==='ja'?PICS.vja:PICS.voices)?.[k];if(pick){const v=L.find(x=>x.voiceURI===pick);if(v)return v}
+function voiceFor(k,lg){const L=VOL[lg]||[],pick=vbox(lg)?.[k];if(pick){const v=L.find(x=>x.voiceURI===pick);if(v)return v}
   if(!L.length)return null;const top=L[0],good=L.filter(v=>vscore(v)>=vscore(top)-25&&vscore(v)>-20);
   return good[ORDER.indexOf(k)%good.length]||top}
+function vbox(lg){return lg==='ja'?PICS.vja:lg==='ko'?PICS.vko:PICS.voices}
 function speaker(){if(view==='play'&&R)return LV[R.lv].pal;if(view==='learn')return $('#lpal').dataset.k||'nar';return 'nar'}
 function say(o,who){if(S.voice)speak(o,who)}
 function speak(o,who){if(!S.sound||!o)return;who=who||speaker();if(typeof o==='string')o=tr(o,o);
-  const items=S.lang==='en'?[['en',o.en]]:S.lang==='ja'?[['ja',o.ja]]:[['en',o.en],['ja',o.ja]];
+  const items=(LANGS[S.lang]||LANGS.en).map(l=>[l,o[l]]);
   try{speechSynthesis.cancel();
   items.forEach(([lg,text])=>{if(!text)return;const v=voiceFor(who,lg),vp=VP[who]||VP.nar,natural=v&&vscore(v)>=50;
-    const tx=lg==='ja'?jaSpeech(text):text.replace(/<[^>]+>/g,'').replace(/o'clock/g,'oh clock');
+    const tx=lg==='ja'?jaSpeech(text):lg==='ko'?text.replace(/<[^>]+>/g,'').replace(/\([^)]*\)/g,''):text.replace(/<[^>]+>/g,'').replace(/o'clock/g,'oh clock');
     const parts=(lg==='ja'?tx.match(/[^。！？!?]+[。！？!?]*/g):tx.match(/[^.!?]+[.!?]*/g))||[tx];
-    parts.forEach(t=>{t=t.trim();if(!t)return;const u=new SpeechSynthesisUtterance(t);if(v){u.voice=v;u.lang=v.lang}else u.lang=lg==='ja'?'ja-JP':'en-US';
+    parts.forEach(t=>{t=t.trim();if(!t)return;const u=new SpeechSynthesisUtterance(t);if(v){u.voice=v;u.lang=v.lang}else u.lang={ja:'ja-JP',ko:'ko-KR'}[lg]||'en-US';
       u.pitch=natural?1+(vp.p-1)*.6:vp.p;u.rate=/[!！]/.test(t)?vp.r*1.06:vp.r;u.volume=1;speechSynthesis.speak(u)})})}catch(e){}}
 
 /* ---------- levels + badges ---------- */
@@ -483,7 +488,7 @@ function header(){$('#sc').textContent=S.total;$('#bc').textContent=Object.keys(
   $('#snd').innerHTML=spk(S.sound)+show(S.sound?tr('Sound on','おと オン'):tr('Sound off','おと オフ'));
   $('#voice').innerHTML=VOICE+show(S.voice?tr('Read aloud on','よみあげ オン'):tr('Read aloud off','よみあげ オフ'));
   $('#voice').style.opacity=S.sound?1:.5;$$('.hear').forEach(b=>b.hidden=!S.voice)}
-function applyLang(){document.documentElement.lang=S.lang==='ja'?'ja':'en';
+function applyLang(){document.documentElement.lang=LANGS[S.lang].length===1?LANGS[S.lang][0]:'en';
   $$('[data-t]').forEach(e=>e.innerHTML=show(T[e.dataset.t]));$$('[data-lang]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.lang===S.lang)));
   $('#hhear').innerHTML=spk(1)+show(T.listen);header();renderPals();renderMeet();renderHome();
   if(view==='badges')renderBadges();if(view==='learn')drawLearn();
@@ -494,7 +499,7 @@ function renderHome(){header();
   $('#levels').innerHTML=LV.map((l,i)=>{const lock=i>=S.unlocked,p=PALS[l.pal];
     return `<button class="lv${lock?' locked':''}" data-lv="${i}" ${lock?'aria-disabled="true"':''} aria-label="Level ${i+1}, ${l.name.en}${lock?', locked':''}">
       <div class="top-c" style="background:${col(l.pal)}33">${pal(l.pal,'happy',i===0?.95:1.1)}</div>
-      <small>${show(tr(`Level ${i+1} · with ${p.name}`,`レベル ${i+1} ・ ${p.name}と いっしょ`))}</small><h3>${show(l.name)}</h3>
+      <small>${show(tr(`Level ${i+1} · with ${p.name}`,`レベル ${i+1} ・ ${p.name}と いっしょ`,`${i+1}단계 · 친구: ${p.name}`))}</small><h3>${show(l.name)}</h3>
       <div class="stars">${[0,1,2].map(k=>star(k<S.stars[i])).join('')}</div>
       ${lock?`<span class="lock">${lockI}</span>`:''}</button>`}).join('');
   $('#unlock').hidden=S.unlocked>=LV.length}
@@ -513,7 +518,7 @@ function choices(t,l){const n=l.n,m=t%60,h=Math.floor(t/60)%12,valid=x=>l.mins.i
 function startRound(i){R={lv:i,i:0,ok:0,start:S.unlocked,types:shuffle([...TYPES,...TYPES,...TYPES]).slice(0,10),newB:[]};go('play');next()}
 function guide(mood,text,anim){const l=LV[R.lv];$('#gpal').innerHTML=pal(l.pal,mood,1.7);$('#bub').innerHTML=show(text);
   const g=$('#gpal svg');if(anim&&g){g.classList.remove('cheer','sad');void g.getBoundingClientRect();g.classList.add(anim)}}
-function bar(){$('#pf').style.width=(R.i/10*100)+'%';$('#pn').textContent=Math.min(R.i+1,10)+' / 10';$('#stk').innerHTML=S.streak>=2?flame+show(tr(S.streak+' in a row',S.streak+' れんぞく')):''}
+function bar(){$('#pf').style.width=(R.i/10*100)+'%';$('#pn').textContent=Math.min(R.i+1,10)+' / 10';$('#stk').innerHTML=S.streak>=2?flame+show(tr(S.streak+' in a row',S.streak+' れんぞく',S.streak+'연속!')):''}
 function next(){if(R.i>=10)return finish();const l=LV[R.lv],type=R.types[R.i];let t=randT(l);
   if(R.prev!=null)for(let g=0;g<20&&t===R.prev;g++)t=randT(l);R.prev=t;
   R.q={t,type,done:false,t0:performance.now()};bar();
@@ -521,8 +526,8 @@ function next(){if(R.i>=10)return finish();const l=LV[R.lv],type=R.types[R.i];le
   const sayBtn=`<button class="say" id="qsay" aria-label="Hear the instructions">${spk(1)}</button>`;
   const INS={read:tr('Look at the clock. What time is it? Tap the right time.','とけいを みてね。なんじ かな？ ただしい じかんを タップしてね。'),
     words:tr('Look at the clock. Which words match it? Tap a speaker to hear each one, then tap your answer.','とけいを みてね。どれが あうかな？ スピーカーで きいてから、こたえを タップしてね。'),
-    match:tr('Find the clock that shows '+w.en+'. Tap the right clock.',w.ja+' の とけいを さがしてね。ただしい とけいを タップしてね。'),
-    set:tr('Move the clock hands to show '+w.en+'. Then press the blue Check button.','はりを うごかして '+w.ja+' に してね。できたら あおい「できた！」ボタンを おしてね。')};R.q.ins=INS[type];
+    match:tr('Find the clock that shows '+w.en+'. Tap the right clock.',w.ja+' の とけいを さがしてね。ただしい とけいを タップしてね。',w.ko+'인 시계를 찾아요. 맞는 시계를 눌러요.'),
+    set:tr('Move the clock hands to show '+w.en+'. Then press the blue Check button.','はりを うごかして '+w.ja+' に してね。できたら あおい「できた！」ボタンを おしてね。','바늘을 움직여서 시계를 '+w.ko+'에 맞춰요. 다 하면 파란 "다 했어요!" 버튼을 눌러요.')};R.q.ins=INS[type];
   const target=`<div class="target"><div class="dig">${digital(t)}</div><div class="words">${show(w)}</div>`;
   if(type==='read'||type==='words'){const opts=choices(t,l);
     st.innerHTML=`<div class="q"><h2>${show(type==='read'?tr('What time does the clock show?','なんじ かな？'):tr('Which words match the clock?','どれが あうかな？'))}</h2>${sayBtn}</div>
@@ -545,8 +550,8 @@ function next(){if(R.i>=10)return finish();const l=LV[R.lv],type=R.types[R.i];le
     if(!ok){$$('#stage .opt[data-t]').forEach(o=>{if(+o.dataset.t===t)o.classList.add('yes');else if(o!==b)o.classList.add('dim')})}else $$('#stage .opt[data-t]').forEach(o=>{if(o!==b)o.classList.add('dim')});answer(ok)})}
 function answer(ok){const q=R.q;q.done=true;const w=TW(q.t);
   if(ok){R.ok++;S.total++;S.streak++;S.best=Math.max(S.best,S.streak);if(performance.now()-q.t0<4000)S.fast++;
-    happy();confetti(18);const ch=CHEER[rnd(CHEER.length)];guide('wow',cat(ch,tr(" It's "+w.en+'.',' '+w.ja+' だね。')),'cheer');S.voice?speak(cat(ch,tr(' It is '+w.en+'.',' '+w.ja+' だね。'))):speak(w);
-    $('#fb').innerHTML='';award();save();header();R.i++;bar();setTimeout(()=>{if(R&&R.q===q)next()},S.voice&&S.sound?(S.lang==='mix'?4200:2600):1700)}
+    happy();confetti(18);const ch=CHEER[rnd(CHEER.length)];guide('wow',cat(ch,tr(" It's "+w.en+'.',' '+w.ja+' だね。',' '+w.ko+'!')),'cheer');S.voice?speak(cat(ch,tr(' It is '+w.en+'.',' '+w.ja+' だね。',' '+w.ko+'!'))):speak(w);
+    $('#fb').innerHTML='';award();save();header();R.i++;bar();setTimeout(()=>{if(R&&R.q===q)next()},S.voice&&S.sound?(LANGS[S.lang].length>1?4200:2600):1700)}
   else{S.streak=0;oops();guide('hmm',tr("Nearly! Let's look together.",'おしい！ いっしょに みてみよう。'),'sad');const ex=explain(q.t);
     $('#fb').innerHTML=`<div class="hint">${show(ex)}</div><div class="next"><button class="btn" id="nx">${show(tr('Next','つぎへ'))}</button></div>`;
     $('#nx').onclick=()=>{R.i++;next()};say(cat(tr('Nearly! ','おしい！ '),ex,tr(' Press Next to keep going.',' 「つぎへ」を おしてね。')));$('#nx').focus({preventScroll:true});save();bar()}}
@@ -558,32 +563,32 @@ function finish(){const ok=R.ok,stars=ok>=10?3:ok>=8?2:ok>=5?1:0;
   award();save();header();bar();$('#pn').innerHTML=show(tr('Done!','おわり！'));
   if(stars)fanfare(),confetti(60);else oops();
   const msg=stars===3?tr('A perfect round! You are a time-telling superstar!','パーフェクト！ きみは とけいの スーパースター！'):stars===2?tr('Fantastic! So close to perfect.','すごい！ パーフェクトまで あと すこし！'):stars===1?tr('Well done! You passed the level.','よく できました！ レベル クリア！'):tr('Good try! Practise a bit more and play again.','よく がんばったね！ もう すこし れんしゅうして、また あそぼう。');
-  guide(stars?'wow':'hmm',msg,stars?'cheer':'sad');setTimeout(()=>say(cat(tr('You got '+ok+' out of 10. ','10もん中 '+ok+'もん せいかい。'),msg)),900);
+  guide(stars?'wow':'hmm',msg,stars?'cheer':'sad');setTimeout(()=>say(cat(tr('You got '+ok+' out of 10. ','10もん中 '+ok+'もん せいかい。','10문제 중 '+ok+'개 맞혔어요. '),msg)),900);
   const nl=LV[R.lv+1];
   $('#stage').innerHTML=`<div class="res"><h2>${show(stars?tr('Round complete!','クリア！'):tr('Keep going!','がんばろう！'))}</h2>
     <div class="rs">${[0,1,2].map(k=>star(k<stars,1)).join('')}</div>
-    <p style="font-size:22px">${show(tr(`You got <b>${ok}</b> out of 10 right.`,`10もん中 <b>${ok}</b>もん せいかい！`))}</p>
-    ${unlockedNew?`<p style="font-size:20px">${show(tr(`<b>New level unlocked:</b> ${nl.name.en} with ${PALS[nl.pal].name}!`,`<b>あたらしい レベル：</b>${PALS[nl.pal].name}と「${nl.name.ja}」！`))}</p>`:''}
+    <p style="font-size:22px">${show(tr(`You got <b>${ok}</b> out of 10 right.`,`10もん中 <b>${ok}</b>もん せいかい！`,`10문제 중 <b>${ok}</b>개 맞혔어요!`))}</p>
+    ${unlockedNew?`<p style="font-size:20px">${show(tr(`<b>New level unlocked:</b> ${nl.name.en} with ${PALS[nl.pal].name}!`,`<b>あたらしい レベル：</b>${PALS[nl.pal].name}と「${nl.name.ja}」！`,`<b>새 단계:</b> ${PALS[nl.pal].name} 친구와 "${nl.name.ko}"!`))}</p>`:''}
     ${R.newB.length?`<h3>${show(tr('New badges','あたらしい バッジ'))}</h3><div class="newb">${R.newB.map(b=>`<div class="bd" style="width:150px">${medal(b,1)}<h3>${show(b.name)}</h3></div>`).join('')}</div>`:''}
     <div class="next"><button class="btn alt" id="again">${show(tr('Play again','もういちど'))}</button>${R.lv+1<LV.length&&S.unlocked>R.lv+1?`<button class="btn" id="nlv">${show(tr('Next level','つぎの レベル'))}</button>`:''}<button class="btn alt" data-go="home">${show(tr('Home','ホーム'))}</button></div></div>`;
   const lv=R.lv;$('#again').onclick=()=>startRound(lv);$('#nlv')?.addEventListener('click',()=>startRound(lv+1))}
 
 /* ---------- learn ---------- */
 let lsvg;
-function tipFor(t){const m=t%60,h=hr(t),n=nx(t),j=jaW(t);
-  if(m===0)return['doz',tr("The long hand is on 12, so it's o'clock! The short hand points to "+h+'.',`ながい はりが 12 だから ${h}じ ちょうど！ みじかい はりは ${h} を さしているよ。`)];
-  if(m===30)return['hal',tr('The long hand is on 6. Half way round means half past '+h+'.',`ながい はりが 6。はんぶん まわったから ${h}じはん！`)];
-  if(m===15)return['quad',tr('Long hand on 3: a quarter of the way round. Quarter past '+h+'!',`ながい はりが 3。${h}じ 15ふん！`)];
-  if(m===45)return['quad',tr('Long hand on 9: a quarter left to go. Quarter to '+n+'!',`ながい はりが 9。${h}じ 45ふん。あと 15ふんで ${n}じ！`)];
-  if(m%5===0){const c=range(5,m,5).join(', ');return['fifi',tr('Count by fives to the long hand: '+c+". That's "+m+' minutes past '+h+'.',`5ずつ かぞえよう：${range(5,m,5).join('、')}。${j} だね。`)]}
-  return['pip',tr('Count by fives, then add the little ticks: '+m+' minutes past '+h+'.',`5ずつ かぞえて、ちいさい めもりを たそう：${j}。`)]}
+function tipFor(t){const m=t%60,h=hr(t),n=nx(t),j=jaW(t),kw=koW(t);
+  if(m===0)return['doz',tr("The long hand is on 12, so it's o'clock! The short hand points to "+h+'.',`ながい はりが 12 だから ${h}じ ちょうど！ みじかい はりは ${h} を さしているよ。`,`긴바늘이 12에 있으니까 ${h}시 정각! 짧은바늘은 숫자 ${h}에 있어요.`)];
+  if(m===30)return['hal',tr('The long hand is on 6. Half way round means half past '+h+'.',`ながい はりが 6。はんぶん まわったから ${h}じはん！`,`긴바늘이 6에 있어요. 반 바퀴 돌았으니까 ${h}시 반!`)];
+  if(m===15)return['quad',tr('Long hand on 3: a quarter of the way round. Quarter past '+h+'!',`ながい はりが 3。${h}じ 15ふん！`,`긴바늘이 3에 있어요. ${h}시 15분!`)];
+  if(m===45)return['quad',tr('Long hand on 9: a quarter left to go. Quarter to '+n+'!',`ながい はりが 9。${h}じ 45ふん。あと 15ふんで ${n}じ！`,`긴바늘이 9에 있어요. ${h}시 45분. 15분 뒤면 ${n}시!`)];
+  if(m%5===0){const c=range(5,m,5).join(', ');return['fifi',tr('Count by fives to the long hand: '+c+". That's "+m+' minutes past '+h+'.',`5ずつ かぞえよう：${range(5,m,5).join('、')}。${j} だね。`,`5씩 세어 봐요: ${c}. ${kw}!`)]}
+  return['pip',tr('Count by fives, then add the little ticks: '+m+' minutes past '+h+'.',`5ずつ かぞえて、ちいさい めもりを たそう：${j}。`,`5씩 세고 작은 눈금을 더해요: ${kw}.`)]}
 function updLearn(){$('#ldig').textContent=digital(LT);$('#lwords').innerHTML=show(TW(LT));const[k,tx]=tipFor(LT);if($('#lpal').dataset.k!==k||$('#lpal').dataset.v!==String(PICS.pics[k]?1:0)+col(k)){$('#lpal').innerHTML=pal(k,'happy',1.2);$('#lpal').dataset.k=k;$('#lpal').dataset.v=String(PICS.pics[k]?1:0)+col(k)}$('#ltip').innerHTML=show(tx)}
 function drawLearn(){lsvg=mountClock($('#lclock'),LT,{help:(S.hp?1:0)|(S.hm?2:0)});draggable(lsvg,()=>LT,v=>{LT=v;updLearn()},1);updLearn()}
 function openLearn(){header();$('#hm').checked=S.hm;$('#hp').checked=S.hp;drawLearn();if(!S.explored){S.explored=true;save();award()}}
 
 /* ---------- badges ---------- */
 function renderBadges(){header();const n=Object.keys(S.badges).length,N=BADGES.length;
-  $('#bsum').innerHTML=show(tr(`You have ${n} of ${N} badges and ${S.total} stars.`+(n<N?' Keep playing to win them all!':' You collected them all!'),`バッジ ${n}/${N}こ、ほし ${S.total}こ。`+(n<N?'ぜんぶ あつめよう！':'ぜんぶ あつめたね！')));
+  $('#bsum').innerHTML=show(tr(`You have ${n} of ${N} badges and ${S.total} stars.`+(n<N?' Keep playing to win them all!':' You collected them all!'),`バッジ ${n}/${N}こ、ほし ${S.total}こ。`+(n<N?'ぜんぶ あつめよう！':'ぜんぶ あつめたね！'),`배지 ${n}/${N}개, 별 ${S.total}개. `+(n<N?'모두 모아 봐요!':'다 모았어요!')));
   $('#bm').style.width=(n/N*100)+'%';
   $('#bgrid').innerHTML=BADGES.map(b=>{const g=!!S.badges[b.id];return `<div class="bd${g?'':' off'}">${medal(b,g)}<h3>${show(b.name)}</h3><p>${show(b.d)}</p></div>`}).join('')}
 
@@ -595,41 +600,41 @@ function confetti(n){if(matchMedia('(prefers-reduced-motion: reduce)').matches)r
 
 /* ---------- pictures ---------- */
 function renderPals(){$('#hpals').innerHTML=['doz','hal','quad','fifi','pip'].map(k=>`<button class="bob" data-pal="${k}" aria-label="${PALS[k].name} says hello">${pal(k,'happy',1.25)}</button>`).join('')}
-function vsel(k,lg){const L=VOL[lg];if(!L.length)return '';const cur=(lg==='ja'?PICS.vja:PICS.voices)[k];
-  return `<label class="nm">${show(lg==='ja'?tr('Voice (Japanese)','こえ（にほんご）'):tr('Voice (English)','こえ（えいご）'))} <select data-voice="${k}" data-vl="${lg}"><option value="">${show(tr('Automatic','じどう')).replace(/<[^>]+>/g,' ')}</option>${L.map(v=>`<option value="${esc(v.voiceURI)}"${cur===v.voiceURI?' selected':''}>${esc(v.name)}</option>`).join('')}</select></label>`}
+function vsel(k,lg){const L=VOL[lg];if(!L.length)return '';const cur=vbox(lg)[k];
+  return `<label class="nm">${show(lg==='ja'?tr('Voice (Japanese)','こえ（にほんご）'):lg==='ko'?tr('Voice (Korean)','こえ（かんこくご）','목소리 (한국어)'):tr('Voice (English)','こえ（えいご）'))} <select data-voice="${k}" data-vl="${lg}"><option value="">${show(tr('Automatic','じどう')).replace(/<[^>]+>/g,' ')}</option>${L.map(v=>`<option value="${esc(v.voiceURI)}"${cur===v.voiceURI?' selected':''}>${esc(v.name)}</option>`).join('')}</select></label>`}
 function renderMeet(){$('#meet').innerHTML=Object.keys(PALS).map(k=>{const p=PALS[k],has=!!PICS.pics[k];return `<div class="mp"><div class="mpic">${pal(k,'happy',1)}</div><div>
   <h3>${p.name}</h3><p><b>${show(p.role)}.</b> ${show(blurb(k))}</p>
   <div class="mpb"><label class="btn sm">${show(has?tr('Change picture','しゃしんを かえる'):tr('Add picture','しゃしんを いれる'))}<input class="vh" type="file" accept="image/png,image/jpeg,image/webp,image/gif" data-up="${k}"></label>${has?`<button class="btn sm alt" data-rm="${k}">${show(tr('Remove','けす'))}</button>`:''}</div>
-  ${has?'':`<div class="sw" role="group" aria-label="Colour for ${p.name}">${SW.map(([n,c],i)=>`<button class="swb${col(k)===c?' on':''}" style="background:${c}" data-col="${k}" data-ci="${i}" aria-label="${n.en}" title="${S.lang==='ja'?n.ja:n.en}"></button>`).join('')}<label class="swb cust" title="Any colour"><input class="vh" type="color" data-colin="${k}" value="${col(k)}" aria-label="Pick any colour"></label>${PICS.colors[k]?`<button class="link" data-colreset="${k}">${show(tr('Reset colour','いろを もどす'))}</button>`:''}</div>`}
+  ${has?'':`<div class="sw" role="group" aria-label="Colour for ${p.name}">${SW.map(([n,c],i)=>`<button class="swb${col(k)===c?' on':''}" style="background:${c}" data-col="${k}" data-ci="${i}" aria-label="${n.en}" title="${n[LANGS[S.lang][0]]}"></button>`).join('')}<label class="swb cust" title="Any colour"><input class="vh" type="color" data-colin="${k}" value="${col(k)}" aria-label="Pick any colour"></label>${PICS.colors[k]?`<button class="link" data-colreset="${k}">${show(tr('Reset colour','いろを もどす'))}</button>`:''}</div>`}
   <label class="nm">${show(tr('Name','なまえ'))} <input data-nm="${k}" value="${p.name}" maxlength="16" placeholder="${esc(p.def)}" autocomplete="off"></label>
-  <div class="vc"><button class="btn sm alt" data-hello="${k}">${spk(1)}${show(tr('Hear me','こえを きく'))}</button>${S.lang!=='ja'?vsel(k,'en'):''}${S.lang!=='en'?vsel(k,'ja'):''}</div></div></div>`}).join('')}
+  <div class="vc"><button class="btn sm alt" data-hello="${k}">${spk(1)}${show(tr('Hear me','こえを きく'))}</button>${LANGS[S.lang].map(l=>vsel(k,l)).join('')}</div></div></div>`}).join('')}
 function shrink(file){return new Promise((ok,no)=>{const u=URL.createObjectURL(file),im=new Image();
   im.onload=()=>{const M=360,r=Math.min(1,M/Math.max(im.naturalWidth,im.naturalHeight)),w=Math.max(1,Math.round(im.naturalWidth*r)),h=Math.max(1,Math.round(im.naturalHeight*r)),c=document.createElement('canvas');c.width=w;c.height=h;c.getContext('2d').drawImage(im,0,0,w,h);URL.revokeObjectURL(u);
     ok(/png|gif|webp/.test(file.type)?c.toDataURL('image/png'):c.toDataURL('image/jpeg',.85))};
   im.onerror=()=>{URL.revokeObjectURL(u);no(new Error('bad image'))};im.src=u})}
 
-function hello(k){const p=PALS[k],b=blurb(k);speak(tr('Hi! I am '+p.name+'! '+b.en.split('.')[0]+'.','こんにちは！ '+p.name+' だよ！ '+b.ja.split('。')[0]+'。'),k)}
+function hello(k){const p=PALS[k],b=blurb(k);speak(tr('Hi! I am '+p.name+'! '+b.en.split('.')[0]+'.','こんにちは！ '+p.name+' だよ！ '+b.ja.split('。')[0]+'。','안녕! 나는 '+p.name+'! '+b.ko.split('.')[0]+'.'),k)}
 function msg(o){$('#pmsg').innerHTML=show(o)}
 function setCol(k,c,n){if(c)PICS.colors[k]=c;else delete PICS.colors[k];savePics();
   renderPals();renderMeet();renderHome();$('#logo').innerHTML=pal('pip','happy',1.1);
-  const nm=PALS[k].name,m=c?(n?tr(nm+' is '+n.en+' now!',nm+' は '+n.ja+' に なったよ！'):tr(nm+' has a new colour!',nm+' は あたらしい いろに なったよ！')):tr(nm+' is back to the first colour.',nm+' は もとの いろに もどったよ。');
+  const nm=PALS[k].name,m=c?(n?tr(nm+' is '+n.en+' now!',nm+' は '+n.ja+' に なったよ！',nm+' → '+n.ko+'! 멋져요!'):tr(nm+' has a new colour!',nm+' は あたらしい いろに なったよ！',nm+'에게 새 색을 칠했어요!')):tr(nm+' is back to the first colour.',nm+' は もとの いろに もどったよ。',nm+': 원래 색으로 돌아왔어요.');
   msg(m);happy();if(n)say(m,k);
   const f=document.querySelector(`#meet [data-col="${k}"].on`);if(f)f.focus({preventScroll:true})}
 
 /* ---------- boot ---------- */
 function start(d){let ls=null;try{ls=JSON.parse(localStorage.getItem(K))}catch(e){}
-  S=Object.assign(def(),ls||{},(d&&d.S)||{});if(!Array.isArray(S.stars)||S.stars.length!==5)S.stars=[0,0,0,0,0];if(!['en','ja','mix'].includes(S.lang))S.lang='en';
+  S=Object.assign(def(),ls||{},(d&&d.S)||{});if(!Array.isArray(S.stars)||S.stars.length!==5)S.stars=[0,0,0,0,0];if(!LANGS[S.lang])S.lang='en';
   if(d&&typeof d.LT==='number')LT=d.LT;
   window.claude?.hot?.snapshot?.(()=>({S,LT}));
   $('#logo').innerHTML=pal('pip','happy',1.1);$('#sico').innerHTML=star(1);$('#bico').innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="10" r="7" fill="#ff5a5f" stroke="currentColor" stroke-width="2"/><path d="M8 16l-2 6 3-1 2 2 1-6m4-1l2 6-3-1-2 2-1-6" fill="#2f6bff"/></svg>';
   $('#lsay').innerHTML=spk(1);$('#lins').innerHTML=VOICE;
   hsvg=mountClock($('#hclock'),0,{help:0});
   const live=()=>{const n=new Date();setHands(hsvg,(n.getHours()%12)*60+n.getMinutes())};live();setInterval(live,5000);
-  try{const v=JSON.parse(localStorage.getItem(PK));if(v&&typeof v==='object')PICS={pics:v.pics||{},names:v.names||{},colors:v.colors||{},voices:v.voices||{},vja:v.vja||{}}}catch(e){}
+  try{const v=JSON.parse(localStorage.getItem(PK));if(v&&typeof v==='object')PICS={pics:v.pics||{},names:v.names||{},colors:v.colors||{},voices:v.voices||{},vja:v.vja||{},vko:v.vko||{}}}catch(e){}
   applyNames();
   document.addEventListener('change',async e=>{const up=e.target.closest('[data-up]'),nm=e.target.closest('[data-nm]');
     if(up&&up.files[0]){const k=up.dataset.up;msg(tr('Adding picture...','しゃしんを いれているよ…'));
-      try{PICS.pics[k]=await shrink(up.files[0]);if(!savePics()){delete PICS.pics[k];savePics();msg(tr('That picture is too big to save. Try a smaller one, or remove another picture first.','しゃしんが おおきすぎて ほぞん できません。ちいさい しゃしんに するか、ほかの しゃしんを けしてね。'))}else{msg(tr('Picture added for '+PALS[k].name+'!',PALS[k].name+' の しゃしんを いれたよ！'));happy()}}
+      try{PICS.pics[k]=await shrink(up.files[0]);if(!savePics()){delete PICS.pics[k];savePics();msg(tr('That picture is too big to save. Try a smaller one, or remove another picture first.','しゃしんが おおきすぎて ほぞん できません。ちいさい しゃしんに するか、ほかの しゃしんを けしてね。'))}else{msg(tr('Picture added for '+PALS[k].name+'!',PALS[k].name+' の しゃしんを いれたよ！',PALS[k].name+'의 사진을 넣었어요!'));happy()}}
       catch(err){msg(tr('Sorry, that file could not be read as a picture. Try a JPG or PNG.','ごめんね、その ファイルは よめませんでした。JPG か PNG で ためしてね。'))}
       up.value='';renderPals();renderMeet();renderHome();$('#logo').innerHTML=pal('pip','happy',1.1)}
     const ci=e.target.closest('[data-colin]');if(ci&&okHex(ci.value))setCol(ci.dataset.colin,ci.value);
@@ -637,18 +642,18 @@ function start(d){let ls=null;try{ls=JSON.parse(localStorage.getItem(K))}catch(e
       const keep=S.lang;if(keep==='mix')S.lang=vs.dataset.vl;hello(k);S.lang=keep}
     if(nm){PICS.names[nm.dataset.nm]=nm.value.slice(0,16);savePics();applyNames();renderPals();renderMeet();renderHome()}});
   document.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g){go(g.dataset.go);return}
-    const lb=e.target.closest('[data-lang]');if(lb){S.lang=lb.dataset.lang;save();applyLang();say(tr('English','にほんご'));return}
+    const lb=e.target.closest('[data-lang]');if(lb){S.lang=lb.dataset.lang;save();applyLang();say(tr('English','にほんご','한국어'));return}
     const lv=e.target.closest('[data-lv]');if(lv){const i=+lv.dataset.lv;if(i<S.unlocked)startRound(i);else{oops();lv.animate?.([{transform:'translateX(-6px)'},{transform:'translateX(6px)'},{transform:'none'}],{duration:300})}return}
-    const pp=e.target.closest('[data-pal]');if(pp){const p=PALS[pp.dataset.pal];happy();speak(tr('Hi! I am '+p.name+'!','こんにちは！ '+p.name+' だよ！'),pp.dataset.pal);pp.firstElementChild.classList.remove('cheer');void pp.offsetWidth;pp.firstElementChild.classList.add('cheer')}});
+    const pp=e.target.closest('[data-pal]');if(pp){const p=PALS[pp.dataset.pal];happy();speak(tr('Hi! I am '+p.name+'!','こんにちは！ '+p.name+' だよ！','안녕! 나는 '+p.name+'!'),pp.dataset.pal);pp.firstElementChild.classList.remove('cheer');void pp.offsetWidth;pp.firstElementChild.classList.add('cheer')}});
   $('#meet').addEventListener('click',e=>{const hb=e.target.closest('[data-hello]');if(hb){hello(hb.dataset.hello);return}
     const sb=e.target.closest('[data-col]');if(sb){const [n,c]=SW[+sb.dataset.ci];setCol(sb.dataset.col,c,n);return}
     const cr=e.target.closest('[data-colreset]');if(cr){setCol(cr.dataset.colreset,null);return}
-    const rm=e.target.closest('[data-rm]');if(rm){const k=rm.dataset.rm;delete PICS.pics[k];savePics();msg(tr('Picture removed. '+PALS[k].name+' is back to blocks.','しゃしんを けしたよ。'+PALS[k].name+' は ブロックに もどったよ。'));renderPals();renderMeet();renderHome();$('#logo').innerHTML=pal('pip','happy',1.1)}});
+    const rm=e.target.closest('[data-rm]');if(rm){const k=rm.dataset.rm;delete PICS.pics[k];savePics();msg(tr('Picture removed. '+PALS[k].name+' is back to blocks.','しゃしんを けしたよ。'+PALS[k].name+' は ブロックに もどったよ。','사진을 지웠어요. '+PALS[k].name+'은(는) 다시 블록이에요.'));renderPals();renderMeet();renderHome();$('#logo').innerHTML=pal('pip','happy',1.1)}});
   $('#go').onclick=()=>{let i=0;for(let k=0;k<S.unlocked;k++)if(S.stars[k]<3){i=k;break}else i=k;startRound(i)};
   $('#unlock').onclick=()=>{S.unlocked=LV.length;save();renderHome()};
   $('#snd').onclick=()=>{S.sound=!S.sound;save();header();if(S.sound)happy()};
   $$('[data-add]').forEach(b=>b.onclick=()=>{LT=mod(LT+(+b.dataset.add),720);setHands(lsvg,LT);updLearn();tick()});
-  $('#now').onclick=()=>{const n=new Date();LT=(n.getHours()%12)*60+n.getMinutes();setHands(lsvg,LT);updLearn();const w=TW(LT);speak(tr('It is '+w.en,'いまは '+w.ja+' だよ'))};
+  $('#now').onclick=()=>{const n=new Date();LT=(n.getHours()%12)*60+n.getMinutes();setHands(lsvg,LT);updLearn();const w=TW(LT);speak(tr('It is '+w.en,'いまは '+w.ja+' だよ','지금은 '+w.ko+'!'))};
   $('#lsay').onclick=()=>speak(TW(LT));
   const HOME=tr("Hello! Let's learn to tell the time. Press the red Let's play button to start a game. Or press Practice clock to play with a clock.",'こんにちは！ とけいの よみかたを おぼえよう。あかい「あそぼう！」ボタンを おすと ゲームが はじまるよ。「れんしゅう どけい」を おすと とけいで あそべるよ。'),
     LEARN=tr('This is the practice clock. Drag the long blue hand to change the minutes. Drag the short red hand to change the hour. Press the speaker to hear the time.','これは れんしゅう どけいだよ。あおい ながい はりで ふんを、あかい みじかい はりで じを かえてね。スピーカーを おすと じかんを よむよ。');
