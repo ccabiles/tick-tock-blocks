@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Tick Tock Blocks</title>
-<meta name="claude:search" content="A colourful learn-to-tell-the-time game for young children, starring friendly stacked block characters. Kids read analog clocks, match digital times, drag clock hands to set the time, earn stars and unlock achievement badges across five levels from o'clock to every minute. Questions and instructions can be read aloud for children who can't read yet. Can be played in English, Japanese, Korean, or English mixed with Japanese or Korean. Includes a free-play practice clock that reads the time aloud, and lets families swap in their own photos or drawings for each character. Similar to a clock-reading teaching app or time-telling quiz.">
+<meta name="claude:search" content="A colourful learn-to-tell-the-time game for young children, starring friendly stacked block characters. Kids read analog clocks, match digital times, drag clock hands to set the time, earn stars and unlock achievement badges across five levels from o'clock to every minute. Questions and instructions can be read aloud for children who can't read yet. Can be played in English, Japanese, Korean, or English mixed with Japanese or Korean. Includes an optional marble run puzzle mode where kids place track, curves, loops, dominoes, ramps, trampolines and more to roll a marble to the goal, plus a free-play practice clock that reads the time aloud, and lets families swap in their own photos or drawings for each character. Similar to a clock-reading teaching app or time-telling quiz.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=M+PLUS+Rounded+1c:wght@500;700&family=Gowun+Dodum&display=swap" rel="stylesheet">
@@ -184,6 +184,39 @@ footer{padding:22px 18px 40px;text-align:center;color:var(--soft);font-size:14px
 @keyframes fall{to{transform:translateY(105vh) rotate(720deg)}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 .view{padding-bottom:40px}
+.mb{background:#14a3a3;color:#fff}.mb h2{color:#fff}
+.mbw{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:center}
+#mbandart svg{display:block;width:100%;height:auto;background:#bfe8ff;border-radius:20px;border:3px solid var(--line)}
+@media(max-width:760px){.mbw{grid-template-columns:minmax(0,1fr)}}
+.mlv{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:14px;margin-top:8px}
+.mlc{position:relative;text-align:left;display:flex;flex-direction:column;gap:6px;padding:14px;border-radius:20px;border:3px solid var(--line);background:var(--card);box-shadow:0 6px 0 var(--line)}
+.mlc.locked{filter:grayscale(1);opacity:.6}.mlc.done{background:light-dark(#e6f9ec,#1f3b2c)}
+.mlc h3{font-size:20px;margin:0}.mlc small{color:var(--soft)}
+.mli{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
+.mi{position:relative;width:40px;height:40px;background:#bfe8ff;border-radius:10px;border:2px solid var(--line)}.mi svg{width:100%;height:100%;display:block}
+.mi em{position:absolute;top:-9px;right:-12px;background:var(--coral);color:#fff;font-style:normal;font-size:10px;font-weight:700;padding:1px 5px;border-radius:99px;border:2px solid var(--line)}
+.mpz{display:flex;align-items:center;gap:6px;font-size:14px;color:var(--soft)}.mpz svg{width:34px;height:34px;background:#bfe8ff;border-radius:8px}
+.mck{position:absolute;top:8px;right:12px;font-size:24px;color:var(--yes);font-weight:700}
+.msk{display:flex;flex-wrap:wrap;gap:10px}
+.msk button{display:flex;align-items:center;gap:8px;padding:6px 14px 6px 6px;border-radius:99px;border:3px solid var(--line);background:var(--card);min-height:48px;font-weight:600}
+.msk button.on{background:var(--blue);color:#fff}.msk svg{width:34px;height:34px}
+.mgrid2{display:grid;grid-template-columns:minmax(0,1fr) 270px;gap:20px;align-items:start}
+@media(max-width:860px){.mgrid2{grid-template-columns:minmax(0,1fr)}}
+.mboardw{border:4px solid var(--line);border-radius:20px;overflow:hidden;box-shadow:0 8px 0 var(--line);background:#bfe8ff}
+#mboard{display:block;width:100%;height:auto;touch-action:manipulation;cursor:pointer}
+.mmsg{margin-top:16px;text-align:left}.mmsg::after{display:none}
+.mside{display:flex;flex-direction:column;gap:12px;background:var(--card);border:3px solid var(--line);border-radius:22px;padding:14px}
+.mside h3{margin:0;font-size:20px}
+.mtray{display:grid;grid-template-columns:repeat(auto-fill,minmax(105px,1fr));gap:8px}
+.mpc{display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 4px;border-radius:16px;border:3px solid var(--line);background:var(--bg2);font-size:14px;font-weight:600;line-height:1.2;text-align:center}
+.mpc svg{width:50px;height:50px;background:#bfe8ff;border-radius:10px}.mpc b{font-size:18px}
+.mpc.on{background:var(--blue);color:#fff;outline:3px solid var(--blue);outline-offset:2px}.mpc:disabled,.mside .btn:disabled{opacity:.5}
+.mtools{display:flex;gap:8px;flex-wrap:wrap}#mrem.on{background:var(--coral);color:#fff}
+.mmodal{position:fixed;inset:0;background:rgba(20,16,50,.55);display:grid;place-items:center;z-index:70;padding:16px}
+.mcard{background:var(--card);border:4px solid var(--line);border-radius:26px;padding:22px;max-width:480px;width:100%;box-shadow:0 10px 0 var(--line);text-align:center;max-height:90vh;overflow:auto}
+.mprev{display:flex;gap:14px;align-items:center;text-align:left;background:var(--bg2);border-radius:18px;padding:12px;margin:10px 0}
+.mprev svg{width:90px;height:90px;flex:none;background:#bfe8ff;border-radius:14px;border:3px solid var(--line)}.mprev h3{margin:0 0 4px}.mprev p{margin:0;font-size:16px}
+.mwon{font-weight:700;font-size:20px;margin:6px 0}
 .jp{display:block;font-size:.72em;font-weight:600;opacity:.88;line-height:1.3;margin-top:3px}
 .chip .jp,.btn .jp,.ctrl .jp,.tog .jp,.nm .jp,.link .jp,small .jp,.streak .jp,#pn .jp{display:inline;margin:0 0 0 6px;font-size:.82em}
 .opt .jp{display:block;margin:2px 0 0}
@@ -198,6 +231,7 @@ footer{padding:22px 18px 40px;text-align:center;color:var(--soft);font-size:14px
   <nav class="nav">
     <div class="langs" role="group" aria-label="Language / ことば / 언어"><button data-lang="en">EN</button><button data-lang="ja" lang="ja">日本語</button><button data-lang="ko" lang="ko">한국어</button><button data-lang="mix">EN + 日本語</button><button data-lang="mixko">EN + 한국어</button></div>
     <button class="chip" data-go="learn" data-t="learn">Practice clock</button>
+    <button class="chip" data-go="marble" id="mchip" hidden><span data-t="mrun">Marble run</span></button>
     <button class="chip" data-go="badges"><span id="bico"></span><span data-t="badges">Badges</span> <b id="bc">0</b></button>
     <span class="chip" title="Stars collected"><span id="sico"></span><b id="sc">0</b></span>
     <button class="chip" id="voice" aria-label="Read instructions aloud, on or off"></button>
@@ -228,6 +262,13 @@ footer{padding:22px 18px 40px;text-align:center;color:var(--soft);font-size:14px
       <p style="color:var(--soft)" data-t="advp">Get 5 right in a round to unlock the next level. Get all 10 for three stars.</p>
       <div class="levels" id="levels"></div>
       <button class="link" id="unlock" data-t="unlock">Grown-ups: unlock all levels</button>
+    </div>
+  </div>
+  <div class="band mb">
+    <div class="wrap mbw">
+      <div><h2 data-t="mrun">Marble run</h2><p data-t="mrunp">Build a track so the marble reaches the goal.</p>
+        <div class="cta"><button class="btn blue" id="mtog"></button><button class="btn" id="mplayb" hidden></button></div></div>
+      <div id="mbandart"></div>
     </div>
   </div>
   <div class="band ink">
@@ -279,6 +320,19 @@ footer{padding:22px 18px 40px;text-align:center;color:var(--soft);font-size:14px
   </div>
 </section>
 
+<section id="marble" class="view wrap" hidden>
+  <div class="pbar"><button class="btn alt sm" id="mback" data-t="exit">Exit</button><h2 id="mtitle" style="margin:0;font-size:clamp(22px,3.5vw,30px)"></h2></div>
+  <div id="mmap"></div>
+  <div id="mplay" hidden>
+    <div class="mgrid2">
+      <div><div class="mboardw"><svg id="mboard" viewBox="0 0 512 384" role="img" aria-label="Marble run board"></svg></div><p class="bubble mmsg" id="mmsg" aria-live="polite"></p></div>
+      <div class="mside"><h3 data-t="mpcs">Your pieces</h3><div id="mtray" class="mtray"></div>
+        <div class="mtools"><button class="btn alt sm" id="mrem" data-t="mrem">Remove</button><button class="btn alt sm" id="mreset" data-t="mclr">Clear all</button></div>
+        <button class="btn" id="mgo" data-t="mgo">Go!</button></div>
+    </div>
+  </div>
+</section>
+
 <section id="badges" class="view wrap" hidden>
   <h2 style="margin-top:10px" data-t="bh">Badge collection</h2>
   <p id="bsum" style="color:var(--soft)"></p>
@@ -287,6 +341,7 @@ footer{padding:22px 18px 40px;text-align:center;color:var(--soft);font-size:14px
 </section>
 </main>
 
+<div id="mmodal" class="mmodal" hidden role="dialog" aria-modal="true"><div class="mcard"><div id="mmbody"></div><div class="next" id="mmbtns"></div></div></div>
 <div id="toast" role="status" aria-live="polite"></div>
 
 <script>
@@ -476,22 +531,22 @@ function medal(b,got){const c=got?b.c:'#9a96ad',fs=b.g.length>2?24:b.g.length>1?
   return `<svg viewBox="0 0 100 112" aria-hidden="true"><path d="M30 60l-10 48 16-8 10 12 8-46z" fill="${got?'#ff5a5f':'#bbb'}"/><path d="M70 60l10 48-16-8-10 12-8-46z" fill="${got?'#2f6bff':'#ccc'}"/><circle cx="50" cy="46" r="42" fill="${c}" stroke="#1d1a3a" stroke-width="4"/><circle cx="50" cy="46" r="33" fill="none" stroke="#fff" stroke-width="3" stroke-dasharray="4 5" opacity=".7"/><text x="50" y="${46+fs*.36}" font-size="${fs}" font-weight="700" fill="#fff" text-anchor="middle" font-family="Fredoka,sans-serif">${got?b.g:'?'}</text></svg>`}
 
 /* ---------- state ---------- */
-const def=()=>({stars:[0,0,0,0,0],unlocked:1,total:0,badges:{},best:0,streak:0,sets:0,fast:0,perfect:0,explored:false,sound:true,voice:true,hm:true,hp:false,lang:'en'});
+const def=()=>({stars:[0,0,0,0,0],unlocked:1,total:0,badges:{},best:0,streak:0,sets:0,fast:0,perfect:0,explored:false,sound:true,voice:true,hm:true,hp:false,lang:'en',marble:false,mUnl:1,mDone:[],skin:'red',skins:['red'],mSeen:[]});
 let S=def(),R=null,LT=180,view='home';
 function save(){try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}}
 
 /* ---------- views ---------- */
 function go(v){view=v;$$('.view').forEach(s=>s.hidden=s.id!==v);window.scrollTo(0,0);
-  if(v==='home')renderHome();if(v==='badges')renderBadges();if(v==='learn')openLearn();
+  if(v==='home')renderHome();if(v==='badges')renderBadges();if(v==='learn')openLearn();if(v==='marble')mMap();
   if(v!=='play')R=null;try{speechSynthesis.cancel()}catch(e){}}
 function header(){$('#sc').textContent=S.total;$('#bc').textContent=Object.keys(S.badges).length+'/'+BADGES.length;
   $('#snd').innerHTML=spk(S.sound)+show(S.sound?tr('Sound on','おと オン'):tr('Sound off','おと オフ'));
   $('#voice').innerHTML=VOICE+show(S.voice?tr('Read aloud on','よみあげ オン'):tr('Read aloud off','よみあげ オフ'));
-  $('#voice').style.opacity=S.sound?1:.5;$$('.hear').forEach(b=>b.hidden=!S.voice)}
+  $('#voice').style.opacity=S.sound?1:.5;$('#mchip').hidden=!S.marble;$$('.hear').forEach(b=>b.hidden=!S.voice)}
 function applyLang(){document.documentElement.lang=LANGS[S.lang].length===1?LANGS[S.lang][0]:'en';
   $$('[data-t]').forEach(e=>e.innerHTML=show(T[e.dataset.t]));$$('[data-lang]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.lang===S.lang)));
   $('#hhear').innerHTML=spk(1)+show(T.listen);header();renderPals();renderMeet();renderHome();
-  if(view==='badges')renderBadges();if(view==='learn')drawLearn();
+  if(view==='badges')renderBadges();if(view==='learn')drawLearn();mBand();if(view==='marble')mRelang();
   if(view==='play'&&R&&R.q&&!R.q.done&&R.i<10)next()}
 
 let hsvg;
@@ -621,6 +676,328 @@ function setCol(k,c,n){if(c)PICS.colors[k]=c;else delete PICS.colors[k];savePics
   msg(m);happy();if(n)say(m,k);
   const f=document.querySelector(`#meet [data-col="${k}"].on`);if(f)f.focus({preventScroll:true})}
 
+/* marble run core: levels + simulation (pure, shared by game and solver) */
+const MW=8,MH=6;
+const MDIR={R:[1,0],L:[-1,0],D:[0,1]};
+// piece ids: st=straight, cl=curve to left, cr=curve to right, bu=bumper, lo=loop, do=domino
+const MLEVELS=[
+ {name:['First roll','はじめての ころころ','첫 번째 굴리기'],dir:'R',inv:{st:4},rows:[
+  '........',
+  '........',
+  'S....G..',
+  '~~~~~~~~',
+  '########',
+  '########']},
+ {name:['Down and around','おちて まがって','떨어지고 돌고'],dir:'R',inv:{cu:1,st:1},rows:[
+  'S=......',
+  '........',
+  '........',
+  'G.......',
+  '~~~~~~~~',
+  '########']},
+ {name:['Boing!','ボヨーン！','통!'],dir:'R',inv:{st:3,bu:1},rows:[
+  '........',
+  '.S====..',
+  '........',
+  'G.===...',
+  '~~~~~~~~',
+  '########']},
+ {name:['Loop the loop','くるっと ループ','빙글 루프'],dir:'R',inv:{lo:1,st:2},rows:[
+  '........',
+  '........',
+  'S=.~..G.',
+  '~~~~~~~~',
+  '########',
+  '########']},
+ {name:['Domino dash','ドミノ ダッシュ','도미노 달리기'],dir:'R',inv:{do:4},rows:[
+  '........',
+  '........',
+  'S==....Q',
+  '~~~~~~~#',
+  '########',
+  '########']},
+ {name:['Zig zag','ジグザグ','지그재그'],dir:'R',inv:{cu:2,st:3},rows:[
+  'S==.....',
+  '#.......',
+  '........',
+  '.......G',
+  '~~~~~~~~',
+  '########']},
+ {name:['Back and forth','いったり きたり','왔다 갔다'],dir:'R',inv:{st:2,bu:1,lo:1},rows:[
+  'S==.....',
+  '###....#',
+  '....===.',
+  'G.~.....',
+  '~~~~~~~~',
+  '########']},
+ {name:['Grand finale','さいごの だいけっせん','대단원'],dir:'R',inv:{st:2,cu:1,lo:1,do:2},rows:[
+  'S==.....',
+  '###.....',
+  '.....~..',
+  '.......Q',
+  '~~~~~~~#',
+  '########']}
+ ,{name:['Big jump','ビッグ ジャンプ','큰 점프'],dir:'R',inv:{ra:1,st:1},rows:[
+  '........',
+  '........',
+  'S=..~~=G',
+  '~~~~~~~~',
+  '########',
+  '########']},
+ {name:['Bouncy bounce','ぴょんぴょん','통통 튀기'],dir:'R',inv:{tr:1,st:1},rows:[
+  'S==.....',
+  '###.....',
+  '........',
+  '....~~=G',
+  '~~~~~~~~',
+  '########']},
+ {name:['Tip and hop','かたむいて ぴょん','기울이고 깡충'],dir:'L',inv:{ss:1,st:1,cu:1},rows:[
+  '.....==S',
+  '.....###',
+  '........',
+  'G=.~....',
+  '~~~~~~~~',
+  '########']},
+ {name:['Catch it!','キャッチ！','잡아라!'],dir:'R',inv:{fu:1,st:2},rows:[
+  '........',
+  'S=O.....',
+  '........',
+  '...G....',
+  '~~~~~~~~',
+  '########']},
+ {name:['All aboard','しゅっぱつ しんこう','모두 타세요'],dir:'R',inv:{ca:1,st:2},rows:[
+  'S=......',
+  '##......',
+  '..~~~~~G',
+  '~~~~~~~#',
+  '########',
+  '########']},
+ {name:['Bridge builder','はし づくり','다리 만들기'],dir:'R',inv:{br:3},rows:[
+  '........',
+  '........',
+  'S=~=~=~G',
+  '~~~~~~~~',
+  '########',
+  '########']},
+ {name:['Going up','うえへ まいります','올라갑니다'],dir:'R',inv:{pu:1,st:1},rows:[
+  '......G#',
+  '........',
+  '........',
+  'S===....',
+  '~~~~~~~~',
+  '########']},
+ {name:['Swing time','ブランコ タイム','그네 타기'],dir:'R',inv:{sw:1,cu:1,st:1},rows:[
+  '.S===...',
+  '#####.##',
+  'G===~...',
+  '~~~~~~~~',
+  '########',
+  '########']},
+ {name:['Cart crash','トロッコ ドッカーン','수레 쾅'],dir:'R',inv:{ca:1,do:2,st:1},rows:[
+  'S=......',
+  '##......',
+  '..~~~..Q',
+  '~~~~~~~#',
+  '########',
+  '########']}
+];
+const MREWARD=['cu','bu','lo','do','skin:glass','skin:rainbow','skin:gold','ra','tr','ss','fu','ca','br','pu','sw','skin:galaxy','skin:star'];
+const MNEW=[['st'],['cu'],['bu'],['lo'],['do'],[],[],[],['ra'],['tr'],['ss'],['fu'],['ca'],['br'],['pu'],['sw'],[]];
+function mgrid(L){return L.rows.map(r=>r.split('').map(ch=>({'.':null,'#':{t:'wall'},'~':{t:'water'},S:{t:'start'},G:{t:'goal'},Q:{t:'goal',bell:1},'=':{t:'st',fixed:1},'<':{t:'cl',fixed:1},'>':{t:'cr',fixed:1},B:{t:'bu',fixed:1},O:{t:'lo',fixed:1},D:{t:'do',fixed:1}})[ch]))}
+function mstart(g){for(let y=0;y<MH;y++)for(let x=0;x<MW;x++)if(g[y][x]&&g[y][x].t==='start')return[x,y]}
+/* simulate: returns {res:'win'|'off'|'splash'|'bump'|'uphill'|'stopped'|'stuck', steps:[...], dominos:[[x,y,dir]...], touched:[[x,y]...]} */
+function msim(g,dir0){const [sx,sy]=mstart(g);let x=sx,y=sy,d=dir0,mom=dir0,boost=0;const steps=[{k:'start',x,y}],touched=[],touchedW=[],dom=[];
+  const at=(cx,cy)=>(cx<0||cy<0||cx>=MW||cy>=MH)?undefined:g[cy][cx];
+  const end=(res,extra)=>({res,steps,dominos:dom,touched,touchedW,...extra});
+  for(let n=0;n<200;n++){const [dx,dy]=MDIR[d],tx=x+dx,ty=y+dy,c=at(tx,ty),horiz=d!=='D';
+    if(c===undefined){steps.push({k:'off',x:tx,y:ty,d});return end('off')}
+    if(c===null){if(horiz&&boost>0){boost--;x=tx;y=ty;touched.push([x,y]);steps.push({k:'fly',x,y,d});continue}
+      x=tx;y=ty;touched.push([x,y]);steps.push({k:horiz?'roll':'fall',x,y,d});if(horiz)d='D';continue}
+    const t=c.t,entry=d==='R'?'L':d==='L'?'R':'T';
+    if(t==='goal'){if(c.bell){steps.push({k:'bump',x:tx,y:ty,d});return end('bell')}steps.push({k:'goal',x:tx,y:ty,d});return end('win')}
+    if(t==='wall'||t==='start'){if(horiz){steps.push({k:'bump',x:tx,y:ty,d});return end('bump')}steps.push({k:'land',x,y,d:mom});d=mom;boost=0;continue}
+    if(t==='water'){touchedW.push([tx,ty]);if(horiz&&boost>0){boost--;x=tx;y=ty;steps.push({k:'fly',x,y,d});continue}steps.push({k:'splash',x:tx,y:ty,d});return end('splash')}
+    if(t==='st'||t==='br'){x=tx;y=ty;if(entry==='T'){steps.push({k:'land',x,y,d:mom});d=mom}else steps.push({k:'roll',x,y,d});boost=0;continue}
+    if(t==='rR'||t==='rL'){const fd=t==='rR'?'R':'L';if(horiz&&d===fd){x=tx;y=ty;boost=2;steps.push({k:'ramp',x,y,d});continue}steps.push({k:'bump',x:tx,y:ty,d});return end('bump')}
+    if(t==='tr'){if(entry==='T'){x=tx;y=ty;d=mom;boost=2;steps.push({k:'tramp',x,y,d});continue}steps.push({k:'bump',x:tx,y:ty,d});return end('bump')}
+    if(t==='sR'||t==='sL'){x=tx;y=ty;if(entry==='T'){d=t==='sR'?'R':'L';mom=d;boost=1;steps.push({k:'seesaw',x,y,d})}else{boost=0;steps.push({k:'roll',x,y,d})}continue}
+    if(t==='fu'){x=tx;y=ty;d='D';boost=0;steps.push({k:'funnel',x,y,d});continue}
+    if(t==='ca'){const cd=horiz?d:mom,cx=MDIR[cd][0];x=tx;y=ty;steps.push({k:'cartin',x,y,d:cd});
+      while(true){const nc=at(x+cx,y);if(nc===null||(nc&&nc.t==='water')){x+=cx;if(nc===null)touched.push([x,y]);steps.push({k:'cart',x,y,d:cd});continue}break}
+      if(at(x+cx,y)===undefined){steps.push({k:'off',x:x+cx,y,d:cd});return end('off')}
+      d=cd;mom=cd;boost=0;continue}
+    if(t==='pu'){x=tx;y=ty;steps.push({k:'lift',x,y,d});while(y>0&&at(x,y-1)===null){y--;touched.push([x,y]);steps.push({k:'lift',x,y,d})}if(!horiz)d=mom;boost=0;continue}
+    if(t==='sw'){x=tx;y=ty;const base=horiz?d:mom;d=base==='R'?'L':'R';mom=d;boost=1;steps.push({k:'swing',x,y,d});continue}
+    if(t==='bu'){x=tx;y=ty;if(entry==='T'){steps.push({k:'land',x,y,d:mom});d=mom}else{d=d==='R'?'L':'R';steps.push({k:'bounce',x,y,d})}mom=d;boost=0;continue}
+    if(t==='cl'||t==='cr'){const out=t==='cl'?'L':'R';
+      if(entry==='T'){x=tx;y=ty;d=out;mom=out;steps.push({k:'curve',x,y,d});boost=0;continue}
+      if(entry===out){steps.push({k:'uphill',x:tx,y:ty,d});return end('uphill')}
+      steps.push({k:'bump',x:tx,y:ty,d});return end('bump')}
+    if(t==='lo'){if(entry==='T'){steps.push({k:'bump',x:tx,y:ty,d});return end('bump')}x=tx;y=ty;boost=1;steps.push({k:'loop',x,y,d});continue}
+    if(t==='do'){const fd=horiz?d:mom,[fx]=MDIR[fd];steps.push({k:'hit',x:tx,y:ty,d});let cx=tx;
+      while(true){dom.push([cx,ty,fd]);const nc=at(cx+fx,ty);if(nc&&nc.t==='do'){cx+=fx;continue}
+        if(nc===null)touched.push([cx+fx,ty]);
+        if(nc&&nc.t==='goal')return end('win',{byDomino:1});return end('stopped')}}
+  }
+  return end('stuck')}
+
+/* ---------- marble run ---------- */
+T.mrun=tr('Marble run','ビー玉 コロコロ','구슬 굴리기');
+T.mrunp=tr('Build a track so the marble reaches the goal. Win levels to earn new pieces and marbles.','レールを つくって ビー玉を ゴールへ はこぼう。クリアすると あたらしい パーツや ビー玉が もらえるよ。','레일을 만들어 구슬을 골까지 보내요. 단계를 깨면 새 조각과 구슬을 받아요.');
+const MP={
+  st:{n:tr('Straight track','まっすぐ レール','곧은 레일'),d:tr('The marble rolls along it. A falling marble lands on it and keeps rolling the same way.','ビー玉が ころがるよ。うえから おちてきたら、そのままの むきに ころがるよ。','구슬이 굴러가요. 위에서 떨어지면 원래 방향으로 계속 굴러가요.')},
+  cu:{n:tr('Curve','カーブ','커브'),d:tr('Catches a falling marble and sends it left or right. Tap it on the board to turn it around.','おちてくる ビー玉を うけとめて、ひだりか みぎに おくるよ。ばんの うえで タップすると むきが かわるよ。','떨어지는 구슬을 받아서 왼쪽이나 오른쪽으로 보내요. 판 위에서 누르면 방향이 바뀌어요.')},
+  bu:{n:tr('Bumper','バンパー','범퍼'),d:tr('Boing! Bounces the marble back the way it came.','ボヨーン！ ビー玉を はねかえすよ。','통! 구슬을 왔던 쪽으로 튕겨 보내요.')},
+  lo:{n:tr('Loop','ループ','루프'),d:tr('Whoosh round the loop, then fly over one gap!','くるっと まわって、すきまを 1つ とびこえるよ！','빙글 돌고 나서 빈칸 하나를 날아서 건너요!')},
+  ra:{n:tr('Jump ramp','ジャンプだい','점프대'),d:tr('Roll up the ramp and jump over two gaps! Tap it on the board to change which way it faces.','さかを のぼって すきまを 2つ とびこえるよ！ ばんの うえで タップすると むきが かわるよ。','경사를 올라가서 빈칸 두 개를 뛰어넘어요! 판 위에서 누르면 방향이 바뀌어요.')},
+  tr:{n:tr('Trampoline','トランポリン','트램펄린'),d:tr('A falling marble bounces and flies over two gaps.','おちてきた ビー玉が はねて、すきまを 2つ とびこえるよ。','떨어진 구슬이 튀어 올라 빈칸 두 개를 날아가요.')},
+  ss:{n:tr('See-saw','シーソー','시소'),d:tr('A falling marble tips it and hops over one gap the way the arrow points. Tap it to tip it the other way.','おちてきた ビー玉で かたむいて、やじるしの ほうへ すきまを 1つ とぶよ。タップで むきを かえてね。','떨어진 구슬이 시소를 기울이고, 화살표 쪽으로 빈칸 하나를 뛰어요. 눌러서 방향을 바꿔요.')},
+  fu:{n:tr('Funnel','じょうご','깔때기'),d:tr('Catches a rolling or flying marble and drops it straight down.','ころがる ビー玉や とんでいる ビー玉を うけとめて、まっすぐ したに おとすよ。','굴러오거나 날아오는 구슬을 받아서 곧장 아래로 떨어뜨려요.')},
+  ca:{n:tr('Cart','トロッコ','수레'),d:tr('The marble hops in and rides across gaps and water until the cart bumps into something. Carts can crash into dominoes too!','ビー玉を のせて、すきまや みずの うえを はしるよ。なにかに ぶつかるまで すすむよ。ドミノにも ぶつかれるよ！','구슬을 태우고 빈칸과 물 위를 달려요. 무언가에 부딪힐 때까지 가요. 도미노에도 부딪힐 수 있어요!')},
+  br:{n:tr('Bridge','はし','다리'),d:tr('The only track you can build on top of water.','みずの うえに おける ゆいいつの レールだよ。','물 위에 놓을 수 있는 유일한 레일이에요.')},
+  pu:{n:tr('Pulley lift','かっしゃ エレベーター','도르래 승강기'),d:tr('Pulls the marble up as high as it can go, then lets it roll on.','ビー玉を いちばん うえまで ひっぱりあげて、そこから ころがすよ。','구슬을 올라갈 수 있는 데까지 끌어올린 다음 굴려 보내요.')},
+  sw:{n:tr('Swing','ブランコ','그네'),d:tr('Swings the marble back the way it came and lets it fly over one gap.','ビー玉を ゆらして、きた ほうへ もどしながら すきまを 1つ とばすよ。','구슬을 흔들어 왔던 쪽으로 되돌리면서 빈칸 하나를 날려 보내요.')},
+  do:{n:tr('Domino','ドミノ','도미노'),d:tr('When the marble hits it, it topples and knocks over the next one. Dominoes can ring the bell!','ビー玉が ぶつかると たおれて、となりの ドミノも たおすよ。ドミノで ベルを ならせるよ！','구슬이 부딪히면 넘어지면서 옆 도미노도 넘어뜨려요. 도미노로 종을 울릴 수 있어요!')}
+};
+const MSK={red:{n:tr('Red marble','あかい ビー玉','빨간 구슬'),s:[['0','#ff9a9c'],['1','#d62a2f']]},
+  glass:{n:tr('Glass marble','ガラスの ビー玉','유리 구슬'),s:[['0','#ffffff'],['.5','#9fe0ff'],['1','#2a8fd6']]},
+  rainbow:{n:tr('Rainbow marble','にじいろ ビー玉','무지개 구슬'),s:[['0','#ff5a5f'],['.25','#ffc93c'],['.5','#5cc93b'],['.75','#2f6bff'],['1','#8a4fe0']],lin:1},
+  gold:{n:tr('Gold marble','きんの ビー玉','황금 구슬'),s:[['0','#fff3b0'],['.6','#ffc93c'],['1','#b88414']]},
+  galaxy:{n:tr('Galaxy marble','うちゅう ビー玉','우주 구슬'),s:[['0','#9f88ff'],['.6','#3b2a8a'],['1','#120c3a']],dots:1},
+  star:{n:tr('Star marble','ほしの ビー玉','별 구슬'),s:[['0','#ffffff'],['.5','#ffe27a'],['1','#ff8a3d']],dots:1}};
+const KEYOF=t=>({cl:'cu',cr:'cu',rR:'ra',rL:'ra',sR:'ss',sL:'ss'})[t]||t;
+const TURN={cl:'cr',cr:'cl',rR:'rL',rL:'rR',sR:'sL',sL:'sR'};
+const FIRSTV={cu:'cl',ra:'rR',ss:'sR'};
+const MT={go:tr('Go!','スタート！','출발!'),rem:tr('Remove','とる','빼기'),clr:tr('Clear all','ぜんぶ とる','모두 빼기'),again:tr('Try again','もういちど','다시 해요'),
+  levels:tr('Levels','レベル','단계'),next:tr('Next level','つぎの レベル','다음 단계'),newp:tr('New piece!','あたらしい パーツ！','새 조각!'),
+  wonp:tr('You won a new piece!','あたらしい パーツを ゲット！','새 조각을 얻었어요!'),wons:tr('You won a new marble!','あたらしい ビー玉を ゲット！','새 구슬을 얻었어요!'),
+  lets:tr("Let's go!",'やってみよう！','해 봐요!'),pieces:tr('Your pieces','パーツ','내 조각'),prize:tr('Prize','ごほうび','상품'),inlv:tr('Pieces','パーツ','조각'),
+  marbles:tr('Your marbles','ビー玉','내 구슬'),on:tr('Turn on marble run','ビー玉 コロコロを オンにする','구슬 굴리기 켜기'),off:tr('Turn off marble run','ビー玉 コロコロを オフにする','구슬 굴리기 끄기'),
+  play:tr('Play marble run','ビー玉 コロコロで あそぶ','구슬 굴리기 하기'),all:tr('You finished every level! Play any level again.','ぜんぶ クリアしたね！ すきな レベルで また あそぼう。','모든 단계를 깼어요! 원하는 단계를 다시 해 봐요.'),
+  tip:tr('Tap a piece, then tap a dotted square. Press Go! when you are ready.','パーツを タップして、てんてんの マスを タップしてね。できたら「スタート！」を おしてね。','조각을 누르고 점선 칸을 눌러요. 준비되면 "출발!"을 눌러요.'),
+  none:tr('No pieces left of that kind.','その パーツは もう ないよ。','그 조각은 더 없어요.'),pick:tr('Pick a piece first.','さきに パーツを えらんでね。','먼저 조각을 골라요.'),
+  fixed:tr('That piece is stuck. It is part of the puzzle.','その パーツは うごかせないよ。','그 조각은 움직일 수 없어요.'),turned:tr('Turned!','むきを かえたよ！','방향을 바꿨어요!'),water:tr('Only a bridge can go on water.','みずの うえには はししか おけないよ。','물 위에는 다리만 놓을 수 있어요.'),bronly:tr('Bridges go on water. Tap a water square.','はしは みずの うえに おいてね。みずの マスを タップしてね。','다리는 물 위에 놓아요. 물 칸을 눌러요.'),
+  lv:n=>tr('Level '+n,'レベル '+n,n+'단계')};
+const MRES={win:tr('Goal! The marble made it!','ゴール！ ビー玉が とどいたよ！','골인! 구슬이 도착했어요!'),dom:tr('Ding! The dominoes rang the bell!','チーン！ ドミノが ベルを ならしたよ！','딩! 도미노가 종을 울렸어요!'),
+  off:tr('Whoops! The marble rolled off the board.','あれれ！ ビー玉が そとに でちゃった。','앗! 구슬이 판 밖으로 나갔어요.'),
+  splash:tr('Splash! The marble fell in the water. Build a path over it.','ポチャン！ みずに おちちゃった。うえに みちを つくろう。','풍덩! 물에 빠졌어요. 위로 길을 만들어요.'),
+  bump:tr('Bonk! The marble hit something.','ゴツン！ なにかに ぶつかったよ。','쿵! 무언가에 부딪혔어요.'),
+  uphill:tr("Marbles can't roll uphill! Tap the curve to turn it.",'ビー玉は さかを のぼれないよ！ カーブを タップして むきを かえてね。','구슬은 오르막을 못 올라가요! 커브를 눌러 방향을 바꿔요.'),
+  stopped:tr("The marble stopped. The dominoes didn't reach the goal.",'ビー玉が とまったよ。ドミノが ゴールまで とどかなかった。','구슬이 멈췄어요. 도미노가 골까지 닿지 않았어요.'),
+  bell:tr('The bell needs dominoes to ring it!','ベルは ドミノで ならそう！','종은 도미노로 울려야 해요!'),stuck:tr('The marble got stuck.','ビー玉が うごかなく なったよ。','구슬이 멈춰 버렸어요.')};
+let MG=null;
+const C=64;
+function mGrad(id,k){const sk=MSK[k]||MSK.red;return `<${sk.lin?'linearGradient x1="0" y1="0" x2="1" y2="1"':'radialGradient cx=".35" cy=".3" r=".75"'} id="${id}">${sk.s.map(([o,c])=>`<stop offset="${o}" stop-color="${c}"/>`).join('')}</${sk.lin?'linearGradient':'radialGradient'}>`}
+function mBall(k,cx,cy,r,id){const sk=MSK[k]||MSK.red;return `<circle cx="${cx}" cy="${cy}" r="${r}" fill="url(#${id})" stroke="#1d1a3a" stroke-width="1.5"/>${sk.dots?`<circle cx="${cx+r*.3}" cy="${cy+r*.2}" r="${r*.12}" fill="#fff"/><circle cx="${cx-r*.25}" cy="${cy+r*.45}" r="${r*.08}" fill="#fff"/>`:''}<circle cx="${cx-r*.35}" cy="${cy-r*.35}" r="${r*.28}" fill="#fff" opacity=".75"/>`}
+function mIconSkin(k){return `<svg viewBox="0 0 40 40" aria-hidden="true"><defs>${mGrad('ig-'+k,k)}</defs>${mBall(k,20,20,15,'ig-'+k)}</svg>`}
+const WOOD='#a86a32',WD='#5d3a17';
+function mPiece(t,fixed,dir){let s='';const rail=(d,w=9)=>`<path d="${d}" stroke="${WD}" stroke-width="${w+4}" fill="none" stroke-linecap="round"/><path d="${d}" stroke="${fixed?'#8d8aa3':WOOD}" stroke-width="${w}" fill="none" stroke-linecap="round"/>`;
+  if(t==='st')s=rail('M2 45H62');
+  else if(t==='cl')s=rail('M41 2V8Q41 45 2 45');
+  else if(t==='cr')s=rail('M23 2V8Q23 45 62 45');
+  else if(t==='bu')s=rail('M2 45H62')+`<rect x="22" y="12" width="20" height="28" rx="7" fill="#ff5a5f" stroke="#1d1a3a" stroke-width="2.5"/><path d="M26 20l12 4-12 4 12 4" stroke="#fff" stroke-width="2.5" fill="none" stroke-linejoin="round"/>`;
+  else if(t==='lo')s=rail('M2 45H62')+`<circle cx="32" cy="22" r="20" stroke="${WD}" stroke-width="11" fill="none"/><circle cx="32" cy="22" r="20" stroke="${fixed?'#8d8aa3':WOOD}" stroke-width="7" fill="none"/>`;
+  else if(t==='rR'||t==='rL'){const f=t==='rL'?' transform="matrix(-1 0 0 1 64 0)"':'';s=`<g${f}><path d="M2 52H62V22Z" fill="${fixed?'#8d8aa3':WOOD}" stroke="${WD}" stroke-width="3" stroke-linejoin="round"/><path d="M8 47L56 26" stroke="#fff" stroke-width="2.5" stroke-dasharray="5 5"/></g>`}
+  else if(t==='tr')s=`<path d="M10 58l6-16M54 58l-6-16" stroke="#1d1a3a" stroke-width="4" stroke-linecap="round"/><rect x="6" y="40" width="52" height="7" rx="3.5" fill="#2f6bff" stroke="#1d1a3a" stroke-width="2.5"/><path d="M12 47v6M22 47v6M32 47v6M42 47v6M52 47v6" stroke="#8a86a3" stroke-width="2"/>`;
+  else if(t==='sR'||t==='sL'){const f=t==='sL'?' transform="matrix(-1 0 0 1 64 0)"':'';s=`<g${f}><path d="M24 58L32 44 40 58Z" fill="#8a4fe0" stroke="#1d1a3a" stroke-width="2.5" stroke-linejoin="round"/><path d="M4 52L60 36" stroke="${WD}" stroke-width="9" stroke-linecap="round"/><path d="M4 52L60 36" stroke="#ffb703" stroke-width="5" stroke-linecap="round"/><path d="M40 20h16m-6-6 6 6-6 6" stroke="#1d1a3a" stroke-width="3" fill="none" stroke-linecap="round"/></g>`}
+  else if(t==='fu')s=`<path d="M6 8H58L40 36V58H24V36Z" fill="#5cc93b" stroke="#1d1a3a" stroke-width="2.5" stroke-linejoin="round" opacity=".9"/><path d="M12 14H52" stroke="#fff" stroke-width="2.5"/>`;
+  else if(t==='ca')s=`<g class="cart"><rect x="10" y="30" width="44" height="16" rx="3" fill="#ffb703" stroke="#1d1a3a" stroke-width="2.5"/><path d="M10 36H54" stroke="#c77700" stroke-width="2"/><circle cx="20" cy="50" r="6" fill="#1d1a3a"/><circle cx="44" cy="50" r="6" fill="#1d1a3a"/><circle cx="20" cy="50" r="2" fill="#fff"/><circle cx="44" cy="50" r="2" fill="#fff"/></g>`;
+  else if(t==='br')s=`<rect width="64" height="64" fill="#3fb6e8"/><path d="M0 14q8-7 16 0t16 0 16 0 16 0" stroke="#bfeaff" stroke-width="3" fill="none"/>${rail('M2 45H62',11)}<path d="M12 40v10M24 40v10M36 40v10M48 40v10" stroke="${WD}" stroke-width="2"/><path d="M2 30Q32 42 62 30" stroke="#8a4a1c" stroke-width="2.5" fill="none"/>`;
+  else if(t==='pu')s=`<path d="M32 4V30" stroke="#1d1a3a" stroke-width="2.5"/><circle cx="32" cy="10" r="8" fill="#9a9aa8" stroke="#1d1a3a" stroke-width="2.5"/><circle cx="32" cy="10" r="2.5" fill="#1d1a3a"/><path d="M18 30H46L42 52H22Z" fill="#14a3a3" stroke="#1d1a3a" stroke-width="2.5" stroke-linejoin="round"/><path d="M48 20v28m-5-23 5-5 5 5" stroke="#1d1a3a" stroke-width="2.5" fill="none" stroke-linecap="round"/>`;
+  else if(t==='sw')s=`<path d="M6 4H58" stroke="${WD}" stroke-width="5" stroke-linecap="round"/><path d="M20 4L22 42M44 4L42 42" stroke="#1d1a3a" stroke-width="2.5"/><rect x="16" y="41" width="32" height="7" rx="3" fill="#e84393" stroke="#1d1a3a" stroke-width="2.5"/>`;
+  else if(t==='do')s=`<rect x="14" y="47" width="36" height="5" rx="2" fill="${WD}" opacity=".5"/><g class="dom"><rect x="27" y="6" width="11" height="42" rx="2.5" fill="#fffaf0" stroke="#1d1a3a" stroke-width="2.5"/><circle cx="32.5" cy="17" r="2.3" fill="#1d1a3a"/><circle cx="32.5" cy="37" r="2.3" fill="#1d1a3a"/><line x1="28" y1="27" x2="37" y2="27" stroke="#1d1a3a" stroke-width="1.5"/></g>`;
+  return s+(fixed?'<circle cx="8" cy="8" r="3.5" fill="#8d8aa3" stroke="#1d1a3a" stroke-width="1.2"/>':'')}
+function mIcon(t){return `<svg viewBox="0 0 64 64" aria-hidden="true">${mPiece(t==='cu'?'cr':FIRSTV[t]||t)}</svg>`}
+function mCell(c,x,y){const X=x*C,Y=y*C;if(!c)return '';const t=c.t;let s='';
+  if(t==='wall')s=`<rect width="64" height="64" fill="#c9773a"/><path d="M0 21H64M0 43H64M20 0V21M44 21V43M20 43V64" stroke="#8a4a1c" stroke-width="2.5"/><rect width="64" height="64" fill="none" stroke="#6b3812" stroke-width="2"/>`;
+  else if(t==='water')s=`<rect width="64" height="64" fill="#3fb6e8"/><path d="M0 14q8-7 16 0t16 0 16 0 16 0M0 38q8-7 16 0t16 0 16 0 16 0" stroke="#bfeaff" stroke-width="3" fill="none"/>`;
+  else if(t==='start')s=`<rect x="6" y="40" width="52" height="16" rx="6" fill="#2f6bff" stroke="#1d1a3a" stroke-width="2.5"/><path d="${MG&&MG.L.dir==='L'?'M40 48H22m6-6-6 6 6 6':'M24 48h18m-6-6 6 6-6 6'}" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/>`;
+  else if(t==='goal')s=c.bell?`<path d="M18 46c0-18 6-28 14-28s14 10 14 28z" fill="#ffc93c" stroke="#1d1a3a" stroke-width="2.5"/><circle cx="32" cy="50" r="5" fill="#ffc93c" stroke="#1d1a3a" stroke-width="2.5"/><rect x="29" y="11" width="6" height="8" rx="2" fill="#1d1a3a"/><rect x="12" y="44" width="40" height="5" rx="2" fill="#b88414"/>`
+    :`<path d="M14 34h36l-5 24H19z" fill="#ff5a5f" stroke="#1d1a3a" stroke-width="2.5"/><path d="M14 34h36" stroke="#fff" stroke-width="3"/><path d="M44 34V8" stroke="#1d1a3a" stroke-width="2.5"/><path d="M44 8l14 5-14 5z" fill="#5cc93b" stroke="#1d1a3a" stroke-width="2"/>`;
+  else s=mPiece(t,c.fixed);
+  return `<g transform="translate(${X} ${Y})" data-cell="${x},${y}">${s}</g>`}
+function mDraw(){const g=MG.grid,run=MG.running;let s=`<defs>${mGrad('mgb',S.skin)}<linearGradient id="msky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#bfe8ff"/><stop offset="1" stop-color="#fff6d6"/></linearGradient></defs><rect width="512" height="384" fill="url(#msky)"/>`;
+  for(let y=0;y<MH;y++)for(let x=0;x<MW;x++){const c=g[y][x];if(!c&&!run)s+=`<rect x="${x*C+5}" y="${y*C+5}" width="54" height="54" rx="10" fill="rgba(255,255,255,.55)" stroke="#7a86b8" stroke-width="2" stroke-dasharray="6 6"/>`;s+=mCell(c,x,y)}
+  const [sx,sy]=mstart(g);s+=`<g id="mball">${mBall(S.skin,sx*C+32,sy*C+31,10,'mgb')}</g>`;
+  $('#mboard').innerHTML=s}
+function mTray(){$('#mtray').innerHTML=Object.keys(MG.inv).map(k=>`<button class="mpc${MG.sel===k&&MG.mode==='place'?' on':''}" data-mp="${k}" ${MG.running?'disabled':''} aria-label="${MP[k].n.en}, ${MG.inv[k]} left">${mIcon(k)}<span>${show(MP[k].n)}</span><b>×${MG.inv[k]}</b></button>`).join('');
+  $('#mrem').classList.toggle('on',MG.mode==='remove');$$('#mrem,#mreset,#mgo').forEach(b=>b.disabled=MG.running)}
+function mMsg(o,talk){$('#mmsg').innerHTML=show(o);if(talk)say(o,'nar')}
+function mLoad(i){const L=MLEVELS[i];MG={i,L,grid:mgrid(L),inv:{...L.inv},sel:Object.keys(L.inv)[0],mode:'place',running:false};
+  $('#mmap').hidden=true;$('#mplay').hidden=false;$('#mtitle').innerHTML=show(cat(MT.lv(i+1),tr(': ',': ',': '),tr(...L.name)));mDraw();mTray();mMsg(MT.tip);
+  const nw=MNEW[i].filter(k=>!S.mSeen.includes(k));if(nw.length){S.mSeen.push(...nw);save();mModal(MT.newp,nw.map(k=>`<div class="mprev">${mIcon(k)}<div><h3>${show(MP[k].n)}</h3><p>${show(MP[k].d)}</p></div></div>`).join(''),[[MT.lets,()=>mMsg(MT.tip,1)]]);say(cat(MT.newp,tr(' ',' ',' '),MP[nw[0]].n,tr('. ','。',' '),MP[nw[0]].d),'nar')}else say(MT.tip,'nar')}
+function mModal(title,body,btns){$('#mmbody').innerHTML=`<h2>${show(title)}</h2>${body}`;$('#mmbtns').innerHTML=btns.map((b,i)=>`<button class="btn${i?' alt':''}" data-mb="${i}">${show(b[0])}</button>`).join('');
+  $('#mmodal').hidden=false;$$('#mmbtns [data-mb]').forEach(b=>b.onclick=()=>{$('#mmodal').hidden=true;btns[+b.dataset.mb][1]()});$('#mmbtns .btn')?.focus()}
+function mMap(){MG=null;$('#mmap').hidden=false;$('#mplay').hidden=true;$('#mtitle').innerHTML=show(T.mrun);
+  const done=S.mDone,allDone=MLEVELS.every((_,i)=>done[i]);
+  $('#mmap').innerHTML=`${allDone?`<p class="hint">${show(MT.all)}</p>`:''}<div class="mlv">${MLEVELS.map((L,i)=>{const lock=i>=S.mUnl,rw=MREWARD[i],isSkin=rw.startsWith('skin:');
+    return `<button class="mlc${lock?' locked':''}${done[i]?' done':''}" data-ml="${i}" aria-label="Level ${i+1}${lock?', locked':''}"><small>${show(MT.lv(i+1))}</small><h3>${show(tr(...L.name))}</h3>
+      <div class="mli">${Object.keys(L.inv).map(k=>`<span class="mi${MNEW[i].includes(k)?' nw':''}" title="${MP[k].n.en}">${mIcon(k)}${MNEW[i].includes(k)?'<em>NEW</em>':''}</span>`).join('')}</div>
+      <div class="mpz"><span>${show(MT.prize)}:</span>${isSkin?mIconSkin(rw.slice(5)):mIcon(rw)}</div>${done[i]?'<span class="mck">✓</span>':''}${lock?`<span class="lock">${lockI}</span>`:''}</button>`}).join('')}</div>
+    <h3 style="margin-top:22px">${show(MT.marbles)}</h3><div class="msk">${S.skins.map(k=>`<button class="${S.skin===k?'on':''}" data-skin="${k}" title="${MSK[k].n.en}">${mIconSkin(k)}<span>${show(MSK[k].n)}</span></button>`).join('')}</div>`}
+function mOpen(){header();if(MG)mLoad(MG.i);else mMap()}
+function mClick(e){if(!MG||MG.running)return;const r=$('#mboard').getBoundingClientRect(),x=Math.floor((e.clientX-r.left)/r.width*MW),y=Math.floor((e.clientY-r.top)/r.height*MH);
+  if(x<0||y<0||x>=MW||y>=MH)return;const c=MG.grid[y][x];
+  if(MG.mode==='remove'){if(c&&c.placed){MG.inv[KEYOF(c.t)]++;MG.grid[y][x]=c.t==='br'?{t:'water'}:null;tick();mDraw();mTray()}else if(c&&c.fixed)mMsg(MT.fixed);return}
+  const onWater=c&&c.t==='water';if(c&&!(onWater&&MG.sel==='br')){if(c.placed&&TURN[c.t]){c.t=TURN[c.t];tick();mDraw();mMsg(MT.turned)}else if(c.fixed)mMsg(MT.fixed);else if(onWater)mMsg(MT.water,1);return}
+  if(!c&&MG.sel==='br')return mMsg(MT.bronly,1);
+  if(!MG.sel)return mMsg(MT.pick,1);if(!MG.inv[MG.sel])return mMsg(MT.none,1);
+  MG.inv[MG.sel]--;MG.grid[y][x]={t:FIRSTV[MG.sel]||MG.sel,placed:1};tone(660,.06,'triangle',.1);mDraw();mTray()}
+function mPath(r){const P=[],add=(x,y)=>P.push([x,y]);const [sx,sy]=mstart(MG.grid);add(sx*C+32,sy*C+31);
+  for(const st of r.steps.slice(1)){const X=st.x*C,Y=st.y*C;
+    if(st.k==='roll'||st.k==='fall'||st.k==='land')add(X+32,Y+31);
+    else if(st.k==='fly')add(X+32,Y+18);
+    else if(st.k==='curve'){const ex=st.d==='L'?X:X+64;for(let i=1;i<=10;i++){const t=i/10,a=(1-t)*(1-t),b=2*(1-t)*t,c=t*t;add(a*(X+32)+b*(X+32)+c*ex,a*Y+b*(Y+31)+c*(Y+31))}}
+    else if(st.k==='bounce'){add(st.d==='L'?X+12:X+52,Y+31);add(X+32,Y+31)}
+    else if(st.k==='loop'){add(X+32,Y+31);const sg=st.d==='R'?1:-1;for(let i=1;i<=24;i++){const a=Math.PI/2-sg*i/24*2*Math.PI;add(X+32+11*Math.cos(a),Y+20+11*Math.sin(a))}add(X+32,Y+31)}
+    else if(st.k==='hit')add(st.d==='L'?X+46:X+18,Y+31);
+    else if(st.k==='goal'){add(X+32,Y+31);add(X+32,Y+44)}
+    else if(st.k==='bump'){const p=P[P.length-1];const bx=st.d==='R'?X-10:st.d==='L'?X+74:X+32,by=st.d==='D'?Y-10:Y+31;add(bx,by);add((bx+p[0])/2,(by+p[1])/2)}
+    else if(st.k==='uphill'){const p=P[P.length-1];add(st.d==='R'?X+22:X+42,Y+28);add(p[0],p[1])}
+    else if(st.k==='ramp'){add(X+32,Y+26);add(X+(st.d==='R'?60:4),Y+14)}
+    else if(st.k==='tramp'){add(X+32,Y+36);add(X+32+(st.d==='R'?14:-14),Y+4)}
+    else if(st.k==='seesaw'){add(X+32,Y+31);add(X+32+(st.d==='R'?16:-16),Y+12)}
+    else if(st.k==='funnel'){add(X+32,Y+16);add(X+32,Y+31)}
+    else if(st.k==='cartin'){add(X+32,Y+24);P.cart=P.cart||{s:P.length-1,x:st.x,y:st.y}}
+    else if(st.k==='cart'){add(X+32,Y+24);P.cart.e=P.length-1}
+    else if(st.k==='lift')add(X+32,Y+31);
+    else if(st.k==='swing'){add(X+32,Y+40);add(X+32+(st.d==='R'?-14:14),Y+30);add(X+32+(st.d==='R'?10:-10),Y+22)}
+    else if(st.k==='splash'){add(X+32,Y+31);add(X+32,Y+56)}
+    else if(st.k==='off'){add(X+32,Y+31);add(X+32,Y+420)}}
+  return P}
+function mGo(){if(!MG||MG.running)return;const r=msim(MG.grid,MG.L.dir);MG.running=true;mDraw();mTray();mMsg(tr('Rolling...','ころころ…','데굴데굴…'));
+  const P=mPath(r),ball=$('#mball'),len=[0];for(let i=1;i<P.length;i++)len.push(len[i-1]+Math.hypot(P[i][0]-P[i-1][0],P[i][1]-P[i-1][1]));
+  const total=len[len.length-1],sp=matchMedia('(prefers-reduced-motion: reduce)').matches?2000:240,t0=performance.now();let lastT=0;
+  const [sx,sy]=mstart(MG.grid),bx=sx*C+32,by=sy*C+31;
+  const frame=now=>{if(!MG||!MG.running)return;const dist=Math.min(total,(now-t0)/1000*sp);let i=1;while(i<len.length-1&&len[i]<dist)i++;
+    const seg=len[i]-len[i-1]||1,f=Math.max(0,Math.min(1,(dist-len[i-1])/seg)),px=P[i-1][0]+(P[i]?P[i][0]-P[i-1][0]:0)*f,py=P[i-1][1]+(P[i]?P[i][1]-P[i-1][1]:0)*f;
+    ball.setAttribute('transform',`translate(${px-bx} ${py-by})`);if(P.cart&&P.cart.e!=null){const cg=document.querySelector(`#mboard [data-cell="${P.cart.x},${P.cart.y}"]`);if(cg&&i-1>=P.cart.s){const j=Math.min(i,P.cart.e),f2=i>P.cart.e?1:f,qx=i>P.cart.e?P[P.cart.e][0]:px;cg.setAttribute('transform',`translate(${qx-32} ${P.cart.y*C})`)}}if(now-lastT>90){tone(220+Math.random()*60,.03,'sine',.03);lastT=now}
+    if(dist<total)requestAnimationFrame(frame);else mAfter(r)};
+  requestAnimationFrame(frame)}
+function mAfter(r){const fin=()=>{if(!MG)return;if(r.res==='win')mWin(r);else{MG.running=false;oops();if(r.res==='splash')ball().setAttribute('opacity','.25');mMsg(MRES[r.res]||MRES.stuck,1);mTray()}};
+  const ball=()=>$('#mball');
+  if(r.dominos.length){r.dominos.forEach(([x,y,d],k)=>setTimeout(()=>{const g=document.querySelector(`#mboard [data-cell="${x},${y}"] .dom`);if(g){g.style.transformBox='fill-box';g.style.transformOrigin=d==='R'?'right bottom':'left bottom';g.style.transition='transform .22s ease-in';g.style.transform=`rotate(${d==='R'?78:-78}deg)`}tone(500+k*60,.05,'square',.05)},k*200));
+    setTimeout(()=>{if(r.res==='win'){[880,1175,1568].forEach((f,i)=>tone(f,.5,'sine',.1,i*.05))}fin()},r.dominos.length*200+300)}else fin()}
+function mWin(r){const i=MG.i,first=!S.mDone[i];S.mDone[i]=true;S.mUnl=Math.max(S.mUnl,Math.min(MLEVELS.length,i+2));const rw=MREWARD[i];let body='',title=r.byDomino?MRES.dom:MRES.win;
+  if(first){if(rw.startsWith('skin:')){const k=rw.slice(5);if(!S.skins.includes(k))S.skins.push(k);S.skin=k;body=`<p class="mwon">${show(MT.wons)}</p><div class="mprev">${mIconSkin(k)}<div><h3>${show(MSK[k].n)}</h3></div></div>`}
+    else body=`<p class="mwon">${show(MT.wonp)}</p><div class="mprev">${mIcon(rw)}<div><h3>${show(MP[rw].n)}</h3><p>${show(MP[rw].d)}</p></div></div>`}
+  save();fanfare();confetti(50);mMsg(title,1);
+  const btns=[];if(i+1<MLEVELS.length)btns.push([MT.next,()=>mLoad(i+1)]);btns.push([MT.levels,()=>mMap()]);
+  setTimeout(()=>{if(MG&&MG.i===i){MG.running=false;mModal(title,body,btns)}},900)}
+function mBind(){$('#mboard').addEventListener('click',mClick);
+  $('#mtray').addEventListener('click',e=>{const b=e.target.closest('[data-mp]');if(!b||!MG)return;MG.sel=b.dataset.mp;MG.mode='place';mTray();say(MP[MG.sel].d,'nar');mMsg(cat(MP[MG.sel].n,tr(': ','：',': '),MP[MG.sel].d))});
+  $('#mrem').onclick=()=>{if(!MG)return;MG.mode=MG.mode==='remove'?'place':'remove';mTray()};
+  $('#mreset').onclick=()=>{if(!MG)return;for(let y=0;y<MH;y++)for(let x=0;x<MW;x++)if(MG.grid[y][x]&&MG.grid[y][x].placed)MG.grid[y][x]=null;MG.inv={...MG.L.inv};mDraw();mTray()};
+  $('#mgo').onclick=mGo;$('#mback').onclick=()=>{if(MG&&!$('#mplay').hidden){MG.running=false;mMap()}else go('home')};
+  $('#mmap').addEventListener('click',e=>{const l=e.target.closest('[data-ml]');if(l){const i=+l.dataset.ml;if(i<S.mUnl)mLoad(i);else oops();return}
+    const sk=e.target.closest('[data-skin]');if(sk){S.skin=sk.dataset.skin;save();happy();mMap()}});
+  $('#mtog').onclick=()=>{S.marble=!S.marble;save();mBand();header();if(S.marble){happy();say(T.mrunp,'nar')}};
+  $('#mplayb').onclick=()=>go('marble')}
+function mBand(){$('#mtog').innerHTML=show(S.marble?MT.off:MT.on);$('#mtog').className='btn '+(S.marble?'alt':'blue');$('#mplayb').hidden=!S.marble;$('#mplayb').innerHTML=show(MT.play);
+  $('#mbandart').innerHTML=`<svg viewBox="0 0 256 128" aria-hidden="true"><defs>${mGrad('bg1',S.skin)}</defs><g transform="scale(.5)"><g transform="translate(0 64)">${mPiece('st')}</g><g transform="translate(64 64)">${mPiece('st')}</g><g transform="translate(128 64)">${mPiece('lo')}</g><g transform="translate(192 64)">${mPiece('st')}</g><g transform="translate(256 64)">${mPiece('st')}</g><g transform="translate(320 64)">${mPiece('do')}</g><g transform="translate(384 64)">${mPiece('do')}</g><g transform="translate(448 64)"><path d="M18 46c0-18 6-28 14-28s14 10 14 28z" fill="#ffc93c" stroke="#1d1a3a" stroke-width="2.5"/></g>${mBall(S.skin,60,95,12,'bg1')}</g></svg>`}
+T.mgo=MT.go;T.mrem=MT.rem;T.mclr=MT.clr;T.mpcs=MT.pieces;
+function mRelang(){if(MG&&!$('#mplay').hidden){$('#mtitle').innerHTML=show(cat(MT.lv(MG.i+1),tr(': ',': ',': '),tr(...MG.L.name)));mTray();mMsg(MT.tip)}else mMap()}
+
 /* ---------- boot ---------- */
 function start(d){let ls=null;try{ls=JSON.parse(localStorage.getItem(K))}catch(e){}
   S=Object.assign(def(),ls||{},(d&&d.S)||{});if(!Array.isArray(S.stars)||S.stars.length!==5)S.stars=[0,0,0,0,0];if(!LANGS[S.lang])S.lang='en';
@@ -662,7 +1039,7 @@ function start(d){let ls=null;try{ls=JSON.parse(localStorage.getItem(K))}catch(e
   document.addEventListener('click',e=>{const lv=e.target.closest('[data-go=learn]');if(lv)setTimeout(()=>say(LEARN),200)});
   $('#hm').onchange=e=>{S.hm=e.target.checked;save();drawLearn()};
   $('#hp').onchange=e=>{S.hp=e.target.checked;save();drawLearn()};
-  go('home');applyLang()}
+  mBind();go('home');applyLang()}
 const h=window.claude?.hot;h?.ready?h.ready(start):start(h?.data??{});
 })();
 </script>

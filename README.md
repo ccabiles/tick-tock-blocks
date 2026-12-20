@@ -33,3 +33,10 @@ ones it can find and gives each character its own pitch and pace. For the best v
 You can pick a voice for each character under "Meet the Block Pals".
 
 For Japanese, the game uses a Japanese voice on the device (for example Kyoko or O-Ren on Apple devices, or Nanami in Microsoft Edge). For Korean, it uses a Korean voice (for example Yuna on Apple devices, or SunHi in Microsoft Edge).
+
+## Marble run (optional)
+
+Turn it on from the home page. Build a track so the marble reaches the goal across 17 puzzle levels.
+Each level previews its new piece, and winning a level unlocks a new piece or marble.
+Pieces: straight track, curves, bumpers, loops, dominoes, jump ramps, trampolines, see-saws,
+funnels, carts, bridges, pulleys and swings.
