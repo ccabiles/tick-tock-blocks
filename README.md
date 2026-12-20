@@ -6,7 +6,7 @@ A colourful game that helps young children learn to tell the time, on analog and
 
 - Five levels: o'clock, half past, quarters, five minutes and every minute
 - Four kinds of question: read the clock, match the words, find the right clock, and drag the hands to set the time
-- Stars, streaks and 15 achievement badges
+- Stars, streaks and 17 achievement badges
 - A practice clock with draggable hands that reads the time aloud
 - Play in English, Japanese (日本語), Korean (한국어), or English mixed with Japanese or Korean
 - Read-aloud mode for children who can't read yet, with a different voice for each character
@@ -33,6 +33,15 @@ ones it can find and gives each character its own pitch and pace. For the best v
 You can pick a voice for each character under "Meet the Block Pals".
 
 For Japanese, the game uses a Japanese voice on the device (for example Kyoko or O-Ren on Apple devices, or Nanami in Microsoft Edge). For Korean, it uses a Korean voice (for example Yuna on Apple devices, or SunHi in Microsoft Edge).
+
+## Speak & listen (optional)
+
+Turn it on from the home page. Each round mixes listening questions (hear a time, tap the matching
+clock or digital time) with speaking questions (look at a clock, press the microphone and say the time).
+Answers can be spoken in English, Japanese or Korean.
+
+Speaking needs a browser with speech recognition (Chrome, Edge or Safari) and the game opened from
+its own web address, such as GitHub Pages. Elsewhere, every question becomes a listening question.
 
 ## Marble run (optional)
 
