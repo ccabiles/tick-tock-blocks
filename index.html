@@ -186,6 +186,7 @@ footer{padding:22px 18px 40px;text-align:center;color:var(--soft);font-size:14px
 .view{padding-bottom:40px}
 .mb{background:#14a3a3;color:#fff}
 .slb{background:#e8458b;color:#fff}.slb h2{color:#fff}
+div.rst{text-align:center}.rstq{max-width:34em;margin:10px auto;background:var(--card);border:3px solid var(--line);border-radius:22px;padding:14px 18px;box-shadow:0 6px 0 var(--line);font-weight:600}.btn.red{background:#e8302a;color:#fff}
 label.qwopt{display:flex;gap:8px;align-items:center;justify-content:center;font-weight:600;margin:14px 0 4px;color:var(--soft)}
 #slart{display:flex;justify-content:center;gap:24px}#slart .bub2{width:150px;height:150px;border-radius:50%;background:#fff;border:3px solid var(--line);box-shadow:0 7px 0 var(--line);display:grid;place-items:center;color:#e8458b}#slart .bub2 svg{width:90px;height:90px}#slart .bub2:last-child{color:#2f6bff}
 .sl-ear{display:flex;justify-content:center;margin:8px 0 16px}.sl-ear .btn{display:inline-flex;align-items:center;gap:10px;font-size:22px;padding:14px 26px}.sl-ear svg{width:40px;height:40px}
@@ -277,6 +278,10 @@ label.qwopt{display:flex;gap:8px;align-items:center;justify-content:center;font-
       <div class="levels" id="levels"></div>
       <label class="qwopt"><input type="checkbox" class="qwt"> <span data-t="qwt">Grown-ups: use “half past”, “quarter past” and “quarter to”</span></label>
       <button class="link" id="unlock" data-t="unlock">Grown-ups: unlock all levels</button>
+      <div class="rst"><button class="link" id="rst" data-t="rst">Grown-ups: reset all progress</button>
+        <div class="rstq" id="rstq" hidden role="alertdialog" aria-labelledby="rstt"><p id="rstt" data-t="rstq">Start again from the beginning? This clears all stars, badges, levels, marble run pieces and marbles. Pictures, names, colours and settings are kept.</p>
+          <div class="next"><button class="btn red" id="rsty" data-t="rsty">Yes, reset everything</button><button class="btn alt" id="rstn" data-t="rstn">Cancel</button></div></div>
+        <p id="rstdone" role="status" aria-live="polite" style="font-weight:700;min-height:1.4em"></p></div>
     </div>
   </div>
   <div class="band slb">
@@ -388,7 +393,7 @@ const tr=(en,ja,ko)=>({en,ja,ko:ko??KO[en]??en});
 const LANGS={en:['en'],ja:['ja'],ko:['ko'],mix:['en','ja'],mixko:['en','ko']};
 function show(o){if(o==null)return '';if(typeof o==='string')return o;const L=LANGS[S.lang]||LANGS.en;return L.length===1?o[L[0]]:`${o.en}<span class="jp" lang="${L[1]}">${o[L[1]]}</span>`}
 const cat=(...a)=>{const j=l=>a.map(x=>typeof x==='string'?x:x[l]).join('');return tr(j('en'),j('ja'),j('ko'))};
-const T={qwt:tr('Grown-ups: use “half past”, “quarter past” and “quarter to”','おとなの かたへ：「〜じはん」を つかう','어른용: "반"이라는 말 쓰기'),qwts:tr('“Half past” and “quarter” words','「はん」を つかう','"반"이라는 말 쓰기'),
+const T={rst:tr('Grown-ups: reset all progress','おとなの かたへ：きろくを ぜんぶ リセット','어른용: 기록 모두 지우기'),rstq:tr('Start again from the beginning? This clears all stars, badges, levels, marble run pieces and marbles. Pictures, names, colours and settings are kept.','さいしょから やりなおしますか？ ほし、バッジ、レベル、ビー玉コロコロの パーツと ビー玉が ぜんぶ きえます。しゃしん、なまえ、いろ、せっていは そのままです。','처음부터 다시 할까요? 별, 배지, 단계, 구슬 굴리기 조각과 구슬이 모두 지워져요. 사진, 이름, 색깔, 설정은 그대로예요.'),rsty:tr('Yes, reset everything','はい、ぜんぶ リセット','네, 모두 지울게요'),rstn:tr('Cancel','やめる','취소'),qwt:tr('Grown-ups: use “half past”, “quarter past” and “quarter to”','おとなの かたへ：「〜じはん」を つかう','어른용: "반"이라는 말 쓰기'),qwts:tr('“Half past” and “quarter” words','「はん」を つかう','"반"이라는 말 쓰기'),
   learn:tr('Practice clock','れんしゅう どけい'),badges:tr('Badges','バッジ'),
   h1:tr('Learn to tell the time with the Block Pals','ブロックの なかまと とけいを よもう'),
   hp:tr('Read the clock, move the hands, match analog to digital. Every right answer earns a star, and stars unlock badges.','とけいを よんだり、はりを うごかしたり、アナログと デジタルを くらべたり しよう。せいかいすると ほしが もらえて、ほしを あつめると バッジが もらえるよ。'),
@@ -1205,6 +1210,11 @@ function start(d){let ls=null;try{ls=JSON.parse(localStorage.getItem(K))}catch(e
     const rm=e.target.closest('[data-rm]');if(rm){const k=rm.dataset.rm;delete PICS.pics[k];savePics();msg(tr('Picture removed. '+PALS[k].name+' is back to blocks.','しゃしんを けしたよ。'+PALS[k].name+' は ブロックに もどったよ。','사진을 지웠어요. '+PALS[k].name+'은(는) 다시 블록이에요.'));renderPals();renderMeet();renderHome();$('#logo').innerHTML=pal('pip','happy',1.1)}});
   $('#go').onclick=()=>{let i=0;for(let k=0;k<S.unlocked;k++)if(S.stars[k]<3){i=k;break}else i=k;startRound(i)};
   $('#unlock').onclick=()=>{S.unlocked=LV.length;save();renderHome()};
+  $('#rst').onclick=()=>{$('#rstq').hidden=!$('#rstq').hidden;$('#rstdone').textContent='';if(!$('#rstq').hidden)$('#rstn').focus()};
+  $('#rstn').onclick=()=>{$('#rstq').hidden=true};
+  $('#rsty').onclick=()=>{const keep={sound:S.sound,voice:S.voice,hm:S.hm,hp:S.hp,lang:S.lang,qw:S.qw,marble:S.marble,sl:S.sl};
+    S=Object.assign(def(),keep);MG=null;R=null;save();$('#rstq').hidden=true;applyLang();
+    $('#rstdone').innerHTML=show(tr('All progress has been reset. Ready for a fresh start!','きろくを リセットしました。さあ、さいしょから はじめよう！','기록을 모두 지웠어요. 처음부터 시작해요!'));$('#rst').focus()};
   $('#snd').onclick=()=>{S.sound=!S.sound;save();header();if(S.sound)happy()};
   $$('[data-add]').forEach(b=>b.onclick=()=>{LT=mod(LT+(+b.dataset.add),720);setHands(lsvg,LT);updLearn();tick()});
   $('#now').onclick=()=>{const n=new Date();LT=(n.getHours()%12)*60+n.getMinutes();setHands(lsvg,LT);updLearn();const w=TW(LT);speak(tr('It is '+w.en,'いまは '+w.ja+' だよ','지금은 '+w.ko+'!'))};
