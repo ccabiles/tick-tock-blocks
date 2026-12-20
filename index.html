@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tick Tock Blocks</title>
+<meta name="claude:search" content="A colourful learn-to-tell-the-time game for young children, starring friendly stacked block characters. Kids read analog clocks, match digital times, drag clock hands to set the time, earn stars and unlock achievement badges across five levels from o'clock to every minute. Questions and instructions can be read aloud for children who can't read yet. Includes a free-play practice clock that reads the time aloud, and lets families swap in their own photos or drawings for each character. Similar to a clock-reading teaching app or time-telling quiz.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffd23f,#1b1840);--bg2:light-dark(#ffe17a,#231f52);--card:light-dark(#fff,#2d2862);--ink:light-dark(#1d1a3a,#fff4d1);--soft:light-dark(#4f4970,#cfc8ee);--line:light-dark(#1d1a3a,#0c0a24);--blue:#2f6bff;--coral:#ff5a5f;--yes:#22b862}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 17px/1.5 Fredoka,"Baloo 2","Trebuchet MS",system-ui,sans-serif;overflow-x:clip;min-height:100vh}
+h1,h2,h3{line-height:1.05;margin:0 0 .4em;font-weight:700}
+h1{font-size:clamp(34px,6vw,54px)}h2{font-size:clamp(26px,4vw,36px)}
+p{margin:0 0 1em}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible{outline:4px solid var(--blue);outline-offset:3px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 18px}
+[hidden]{display:none!important}
+
+/* header */
+.top{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:12px 18px;max-width:1240px;margin:0 auto}
+.logo{display:flex;align-items:center;gap:10px;background:none;border:0;font-size:24px;font-weight:700;padding:4px;margin-right:auto}
+.logo svg{width:40px;height:40px}
+.nav{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.chip{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:6px 14px;border-radius:999px;border:3px solid var(--line);background:var(--card);font-weight:600;font-size:16px}
+.chip svg{width:22px;height:22px}
+.chip b{font-weight:700}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:10px 26px;border-radius:18px;border:3px solid var(--line);background:var(--coral);color:#fff;font-size:22px;font-weight:700;box-shadow:0 6px 0 var(--line);transition:transform .08s,box-shadow .08s}
+.btn:active{transform:translateY(4px);box-shadow:0 2px 0 var(--line)}
+.btn.alt{background:var(--card);color:var(--ink)}
+.btn.blue{background:var(--blue)}
+.btn.sm{min-height:44px;font-size:17px;padding:6px 16px;box-shadow:0 4px 0 var(--line)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.link{background:none;border:0;text-decoration:underline;color:var(--soft);font-size:15px;min-height:44px}
+
+/* hero */
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:24px;align-items:center;padding:10px 18px 40px;max-width:1240px;margin:0 auto}
+.hero p{font-size:20px;color:var(--soft);max-width:30em}
+.cta{display:flex;gap:14px;flex-wrap:wrap;margin-top:18px}
+.hp{position:relative;display:flex;flex-direction:column;align-items:center}
+#hclock{width:min(100%,380px);position:relative;z-index:1}
+.ground{display:flex;align-items:flex-end;justify-content:center;gap:clamp(4px,2vw,18px);margin-top:-46px;position:relative;z-index:2;flex-wrap:nowrap}
+.ground::after{content:"";position:absolute;left:-6%;right:-6%;bottom:-6px;height:22px;border-radius:50%;background:rgba(0,0,0,.14);z-index:-1}
+.ground button{background:none;border:0;padding:0}
+.ground svg{display:block;max-width:100%;height:auto}
+.bob{animation:bob 2.6s ease-in-out infinite}
+.bob:nth-child(2){animation-delay:.3s}.bob:nth-child(3){animation-delay:.6s}.bob:nth-child(4){animation-delay:.9s}.bob:nth-child(5){animation-delay:1.2s}
+@keyframes bob{50%{transform:translateY(-8px)}}
+@media(max-width:760px){.hero{grid-template-columns:minmax(0,1fr)}.hp{order:-1}}
+
+/* bands */
+.band{background:var(--bg2);border-top:4px solid var(--line);padding:40px 0}
+.band.ink{background:var(--blue);color:#fff}
+.band.ink h2{color:#fff}
+.levels{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:18px;margin-top:10px}
+.lv{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;padding:0 14px 18px;border-radius:24px;border:3px solid var(--line);background:var(--card);box-shadow:0 7px 0 var(--line);overflow:hidden;transition:transform .12s}
+.lv:hover{transform:translateY(-4px)}
+.lv .top-c{align-self:stretch;margin:0 -14px 4px;height:120px;display:flex;align-items:flex-end;justify-content:center;padding-bottom:6px}
+.lv .top-c svg{max-height:110px;width:auto}
+.lv h3{font-size:24px;margin:0}
+.lv small{color:var(--soft);font-size:15px}
+.lv .stars{display:flex;gap:4px}
+.lv .stars svg{width:28px;height:28px}
+.lv.locked{filter:grayscale(1);opacity:.65}
+.lv.locked:hover{transform:none}
+.lock{position:absolute;top:10px;right:10px;width:34px;height:34px;border-radius:50%;background:var(--line);display:grid;place-items:center}
+.lock svg{width:18px;height:18px}
+.meetg{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:18px}
+.mp{display:flex;gap:14px;align-items:flex-end;background:rgba(255,255,255,.12);border:3px solid rgba(255,255,255,.4);border-radius:20px;padding:14px}
+.mp svg{flex:none;max-height:130px;width:auto}
+.mpic{flex:none;display:flex;align-items:flex-end;justify-content:center;min-width:80px}
+.mp{align-items:center}
+.mpb{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 8px}
+.mpb label:focus-within{outline:4px solid #fff;outline-offset:3px}
+.vh{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden}
+.nm{display:flex;align-items:center;gap:8px;font-weight:600;font-size:15px}
+.nm input{font:inherit;font-size:16px;width:9em;min-height:40px;padding:4px 10px;border-radius:12px;border:3px solid var(--line);background:#fff;color:#1d1a3a}
+.mp h3{font-size:24px;margin:0 0 4px}
+.mp p{margin:0;font-size:16px;opacity:.92}
+footer{padding:22px 18px 40px;text-align:center;color:var(--soft);font-size:14px}
+
+/* play */
+.pbar{display:flex;align-items:center;gap:12px;padding:6px 0 14px;flex-wrap:wrap}
+.prog{flex:1 1 160px;height:22px;border-radius:99px;border:3px solid var(--line);background:var(--card);overflow:hidden}
+.prog i{display:block;height:100%;width:0;background:repeating-linear-gradient(45deg,var(--yes) 0 14px,#3fd47c 14px 28px);transition:width .4s}
+.streak{font-weight:700;color:var(--coral);display:flex;align-items:center;gap:4px}
+.streak svg{width:22px;height:22px}
+.pgrid{display:grid;grid-template-columns:220px minmax(0,1fr);gap:22px;align-items:start}
+.guide{display:flex;flex-direction:column;align-items:center;gap:10px;position:sticky;top:12px}
+.guide svg{max-height:200px;width:auto}
+.bubble{position:relative;background:var(--card);border:3px solid var(--line);border-radius:20px;padding:12px 16px;font-size:18px;font-weight:600;text-align:center;order:-1}
+.bubble::after{content:"";position:absolute;left:50%;bottom:-14px;margin-left:-10px;border:10px solid transparent;border-top-color:var(--line);border-bottom:0}
+.stage{background:var(--card);border:3px solid var(--line);border-radius:28px;box-shadow:0 8px 0 var(--line);padding:clamp(14px,3vw,28px)}
+.q{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.q h2{margin:0;font-size:clamp(24px,3.6vw,32px);flex:1 1 220px}
+.say{flex:none;width:48px;height:48px;border-radius:50%;border:3px solid var(--line);background:var(--bg);display:grid;place-items:center}
+.say svg{width:24px;height:24px}
+.ow{display:flex;gap:6px;align-items:stretch}.ow .opt{flex:1}
+.hear{flex:none;width:48px;border-radius:16px;border:3px solid var(--line);background:var(--bg);display:grid;place-items:center;padding:0}
+.hear svg{width:24px;height:24px}
+.btn.hear{width:auto;padding:10px 20px;background:var(--blue)}.btn.hear svg{width:26px;height:26px}
+.qrow{display:flex;flex-wrap:wrap;gap:22px;align-items:center;justify-content:center}
+.qclock{flex:1 1 260px;max-width:360px}
+.qclock svg{touch-action:none}
+.opts{flex:1 1 240px;display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:14px}
+.opt{min-height:76px;border-radius:20px;border:3px solid var(--line);background:var(--bg2);font-size:30px;font-weight:700;box-shadow:0 6px 0 var(--line);padding:8px;transition:transform .08s}
+.opt.w{font-size:21px}
+.opt:active{transform:translateY(3px)}
+.opt.yes{background:var(--yes);color:#fff;animation:pop .4s}
+.opt.no{background:var(--coral);color:#fff;animation:shake .4s}
+.opt.dim{opacity:.4}
+.opt.clk{padding:8px;background:var(--bg2)}
+.copts{display:flex;flex-wrap:wrap;justify-content:center;gap:16px;width:100%;margin-top:6px}
+.copts .opt{flex:1 1 140px;max-width:200px}
+.copts .opt{min-height:0}
+.target{text-align:center;flex:1 1 220px}
+.dig{display:inline-block;font-variant-numeric:tabular-nums;background:#1d1a3a;color:#7dffb0;border:4px solid var(--line);border-radius:18px;padding:6px 26px;font-size:clamp(54px,9vw,84px);font-weight:700;letter-spacing:.04em;box-shadow:inset 0 0 0 4px #2d2862,0 6px 0 var(--line);line-height:1.1}
+.words{font-size:24px;font-weight:600;margin-top:12px}
+.hint{margin-top:16px;padding:12px 16px;border-radius:16px;background:var(--bg2);border:2px dashed var(--soft);font-size:17px}
+.next{display:flex;justify-content:center;gap:12px;margin-top:18px;flex-wrap:wrap}
+@keyframes pop{40%{transform:scale(1.08)}}
+@keyframes shake{20%,60%{transform:translateX(-7px)}40%,80%{transform:translateX(7px)}}
+.cheer{animation:jump .6s}
+.sad{animation:shake .5s}
+@keyframes jump{30%{transform:translateY(-22px) rotate(-4deg)}60%{transform:translateY(0)}80%{transform:translateY(-6px)}}
+@media(max-width:760px){.pgrid{grid-template-columns:minmax(0,1fr)}.guide{position:static;flex-direction:row;align-items:flex-end}.guide svg{max-height:110px}.bubble{order:2;font-size:16px;flex:1}.bubble::after{left:-14px;top:50%;bottom:auto;margin:-10px 0 0;border:10px solid transparent;border-right-color:var(--line);border-left:0}}
+
+/* results */
+.res{text-align:center;padding:10px}
+.res .rs{display:flex;justify-content:center;gap:10px;margin:8px 0 14px}
+.res .rs svg{width:clamp(60px,14vw,96px);height:auto}
+.res .rs svg:nth-child(2){transform:translateY(-14px)}
+.newb{display:flex;justify-content:center;gap:14px;flex-wrap:wrap;margin:10px 0}
+
+/* learn */
+.lgrid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:26px;align-items:center}
+.lgrid .qclock{max-width:440px;margin:0 auto;width:100%}
+.ctrl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:16px 0}
+.ctrl div{display:flex;align-items:center;gap:8px;background:var(--bg2);border-radius:16px;padding:6px 8px;border:2px solid var(--line)}
+.ctrl span{flex:1;text-align:center;font-weight:600}
+.ctrl .btn{padding:4px 0;width:48px;font-size:24px}
+.tog{display:flex;gap:16px;flex-wrap:wrap;margin-bottom:14px}
+.tog label{display:flex;align-items:center;gap:8px;min-height:44px;font-weight:600}
+.tog input{width:24px;height:24px;accent-color:var(--blue)}
+.ltip{display:flex;gap:12px;align-items:flex-end}
+.ltip svg{flex:none;max-height:120px;width:auto}
+.ltip .bubble{order:0;text-align:left;flex:1}
+.ltip .bubble::after{left:-14px;top:auto;bottom:18px;margin:0;border:10px solid transparent;border-right-color:var(--line);border-left:0}
+@media(max-width:760px){.lgrid{grid-template-columns:minmax(0,1fr)}}
+
+/* badges */
+.bgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:18px}
+.bd{display:flex;flex-direction:column;align-items:center;text-align:center;gap:4px;padding:16px 10px;border-radius:22px;border:3px solid var(--line);background:var(--card)}
+.bd svg{width:110px;height:auto}
+.bd h3{font-size:20px;margin:4px 0 0}
+.bd p{font-size:15px;color:var(--soft);margin:0}
+.bd.off{background:transparent;border-style:dashed}
+.bd.off h3{color:var(--soft)}
+.bmeter{height:26px;border-radius:99px;border:3px solid var(--line);background:var(--card);overflow:hidden;margin:6px 0 24px;max-width:520px}
+.bmeter i{display:block;height:100%;background:var(--coral)}
+
+/* toast + confetti */
+#toast{position:fixed;left:50%;bottom:20px;transform:translate(-50%,160%);display:flex;align-items:center;gap:12px;background:var(--card);border:3px solid var(--line);border-radius:22px;padding:10px 20px 10px 10px;box-shadow:0 8px 0 var(--line);z-index:50;transition:transform .4s cubic-bezier(.3,1.6,.5,1);max-width:calc(100% - 24px)}
+#toast.on{transform:translate(-50%,0)}
+#toast svg{width:64px;height:auto;flex:none}
+#toast b{display:block;font-size:20px;white-space:nowrap}
+@media(max-width:600px){.top{padding:10px 12px}.logo{font-size:20px}.nav{gap:6px}.chip{padding:4px 10px;font-size:14px}.nav [data-go=learn]{display:none}}
+.cf{position:fixed;top:-20px;width:14px;height:14px;border-radius:3px;z-index:60;pointer-events:none;animation:fall 1.8s ease-in forwards}
+@keyframes fall{to{transform:translateY(105vh) rotate(720deg)}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.view{padding-bottom:40px}
+</style>
+</head>
+<body>
+<header class="top">
+  <button class="logo" data-go="home" aria-label="Tick Tock Blocks home"><span id="logo"></span>Tick Tock Blocks</button>
+  <nav class="nav">
+    <button class="chip" data-go="learn">Practice clock</button>
+    <button class="chip" data-go="badges"><span id="bico"></span>Badges <b id="bc">0</b></button>
+    <span class="chip" title="Stars collected"><span id="sico"></span><b id="sc">0</b></span>
+    <button class="chip" id="voice" aria-label="Read instructions aloud, on or off"></button>
+    <button class="chip" id="snd" aria-label="Sound on or off"></button>
+  </nav>
+</header>
+
+<main>
+<section id="home" class="view">
+  <div class="hero">
+    <div>
+      <h1>Learn to tell the time with the Block Pals</h1>
+      <p>Read the clock, move the hands, match analog to digital. Every right answer earns a star, and stars unlock badges.</p>
+      <div class="cta">
+        <button class="btn" id="go">Let's play!</button>
+        <button class="btn alt" data-go="learn">Practice clock</button>
+        <button class="btn blue hear" id="hhear" aria-label="Hear how to play">Listen</button>
+      </div>
+    </div>
+    <div class="hp">
+      <div id="hclock" aria-label="Clock showing the time right now"></div>
+      <div class="ground" id="hpals"></div>
+    </div>
+  </div>
+  <div class="band">
+    <div class="wrap">
+      <h2>Your clock adventure</h2>
+      <p style="color:var(--soft)">Get 5 right in a round to unlock the next level. Get all 10 for three stars.</p>
+      <div class="levels" id="levels"></div>
+      <button class="link" id="unlock">Grown-ups: unlock all levels</button>
+    </div>
+  </div>
+  <div class="band ink">
+    <div class="wrap">
+      <h2>Meet the Block Pals</h2>
+      <p style="max-width:44em">Want different characters? Tap <b>Add picture</b> to use a photo of a favourite toy or your own drawing, and type a new name. Pictures stay in this browser on this device.</p>
+      <p id="pmsg" role="status" aria-live="polite" style="font-weight:700;min-height:1.5em"></p>
+      <div class="meetg" id="meet"></div>
+    </div>
+  </div>
+  <footer>Progress is saved in this browser. Tick Tock Blocks and its Block Pals are original characters made for this page. Pictures you add stay on this device.</footer>
+</section>
+
+<section id="play" class="view wrap" hidden>
+  <div class="pbar">
+    <button class="btn alt sm" data-go="home">Exit</button>
+    <div class="prog" role="progressbar" aria-label="Round progress"><i id="pf"></i></div>
+    <span id="pn" style="font-weight:700">1 / 10</span>
+    <span class="streak" id="stk"></span>
+  </div>
+  <div class="pgrid">
+    <div class="guide"><div id="gpal"></div><div class="bubble" id="bub" aria-live="polite"></div></div>
+    <div class="stage" id="stage"></div>
+  </div>
+</section>
+
+<section id="learn" class="view wrap" hidden>
+  <h2 style="margin-top:10px">Practice clock</h2>
+  <p style="color:var(--soft)">Drag the hands round the clock. Watch the digital time change, and tap the speaker to hear it.</p>
+  <div class="stage">
+    <div class="lgrid">
+      <div class="qclock" id="lclock"></div>
+      <div>
+        <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap"><button class="say hear" id="lins" aria-label="Hear the instructions"></button><div class="dig" id="ldig">3:00</div><button class="say" id="lsay" aria-label="Say the time"></button></div>
+        <div class="words" id="lwords"></div>
+        <div class="ctrl">
+          <div><button class="btn alt sm" data-add="-60" aria-label="One hour back">−</button><span>Hour</span><button class="btn alt sm" data-add="60" aria-label="One hour on">+</button></div>
+          <div><button class="btn alt sm" data-add="-5" aria-label="Five minutes back">−</button><span>5 minutes</span><button class="btn alt sm" data-add="5" aria-label="Five minutes on">+</button></div>
+          <div><button class="btn alt sm" data-add="-1" aria-label="One minute back">−</button><span>1 minute</span><button class="btn alt sm" data-add="1" aria-label="One minute on">+</button></div>
+          <div><button class="btn blue sm" id="now" style="width:100%">Time now</button></div>
+        </div>
+        <div class="tog">
+          <label><input type="checkbox" id="hm"> Minute numbers</label>
+          <label><input type="checkbox" id="hp"> Past and to</label>
+        </div>
+        <div class="ltip"><div id="lpal"></div><div class="bubble" id="ltip"></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="badges" class="view wrap" hidden>
+  <h2 style="margin-top:10px">Badge collection</h2>
+  <p id="bsum" style="color:var(--soft)"></p>
+  <div class="bmeter"><i id="bm"></i></div>
+  <div class="bgrid" id="bgrid"></div>
+</section>
+</main>
+
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(()=>{
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const K='ttb-progress-v1';
+const pad=n=>String(n).padStart(2,'0');
+const rnd=n=>Math.floor(Math.random()*n);
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=rnd(i+1);[a[i],a[j]]=[a[j],a[i]]}return a};
+const mod=(a,n)=>((a%n)+n)%n;
+
+/* ---------- time helpers ---------- */
+const NW=['zero','one','two','three','four','five','six','seven','eight','nine','ten','eleven','twelve','thirteen','fourteen','fifteen','sixteen','seventeen','eighteen','nineteen','twenty'];
+for(let i=21;i<=29;i++)NW[i]='twenty-'+NW[i-20];NW[30]='thirty';
+const hr=t=>Math.floor(t/60)%12||12;
+const nx=t=>(Math.floor(t/60)+1)%12||12;
+const digital=t=>hr(t)+':'+pad(t%60);
+function words(t){const m=t%60,h=hr(t),n=nx(t);
+  if(m===0)return h+" o'clock";
+  if(m===30)return 'half past '+h;
+  if(m===15)return 'quarter past '+h;
+  if(m===45)return 'quarter to '+n;
+  if(m<30)return m%5?NW[m]+(m===1?' minute':' minutes')+' past '+h:NW[m]+' past '+h;
+  const r=60-m;return r%5?NW[r]+(r===1?' minute':' minutes')+' to '+n:NW[r]+' to '+n}
+function explain(t){const m=t%60,h=hr(t),n=nx(t);
+  const sh=m===0?'The short hand points right at '+h:'The short hand is between '+h+' and '+n;
+  const lh=m===0?'the long hand points up at 12':m%5===0?'the long hand points at '+(m/5)+', which means '+m+' minutes':'the long hand is '+m+' little ticks round';
+  return sh+', and '+lh+'. So it is '+words(t)+' ('+digital(t)+').'}
+
+/* ---------- characters ---------- */
+const PALS={
+  doz:{name:'Doz',cols:3,rows:4,c:'#14a3a3',l:'#2fc2c0',d:'#0a6b6b',crown:1,role:"O'clock",blurb:"Twelve blocks, one for every hour. {n} rules the top of the clock and loves o'clock."},
+  hal:{name:'Hal',cols:1,rows:2,c:'#ff8a3d',l:'#ffb26b',d:'#bf5612',role:'Half past',blurb:'Two blocks, two halves. When the long hand drops to 6, {n} shouts "half past!"'},
+  quad:{name:'Quad',cols:2,rows:2,c:'#e84393',l:'#ff6fb1',d:'#9c1d60',role:'Quarters',blurb:'Four blocks make four quarters. {n} knows quarter past and quarter to.'},
+  fifi:{name:'Fifi',cols:1,rows:5,c:'#7b5cff',l:'#9f88ff',d:'#4a2fc4',role:'Fives',blurb:'A tower of five who counts round the clock in fives: 5, 10, 15, 20...'},
+  pip:{name:'Pip',cols:1,rows:1,c:'#5cc93b',l:'#7fe05f',d:'#337f1c',role:'Minutes',blurb:'One small block, one minute at a time. {n} spots every single tick.'}
+};
+const PK='ttb-pictures-v1',esc=v=>String(v).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+let PICS={pics:{},names:{}};
+function applyNames(){for(const k in PALS){const p=PALS[k];p.def=p.def||p.name;const raw=(PICS.names[k]||'').trim()||p.def;p.raw=raw;p.name=esc(raw)}}
+function savePics(){try{localStorage.setItem(PK,JSON.stringify(PICS));return true}catch(e){return false}}
+function pal(k,mood='happy',s=1){const ph=PICS.pics[k];
+  if(ph&&/^data:image\/(png|jpeg|webp);base64,/.test(ph)){const w=100,h=120;return `<svg viewBox="0 0 ${w} ${h}" width="${w*s}" height="${h*s}" role="img" aria-label="${PALS[k].name}"><image href="${ph}" x="0" y="0" width="${w}" height="${h}" preserveAspectRatio="xMidYMax meet"/></svg>`}
+  const p=PALS[k],C=26,ox=18,oy=p.crown?22:10,W=p.cols*C,H=p.rows*C,vw=W+ox*2,vh=oy+H+12;
+  let g='';
+  const ay=oy+Math.min(1,p.rows-1)*C+C/2, up=mood==='wow'?-16:-8, lup=mood==='wow'?-16:4;
+  g+=`<path d="M${ox+2} ${ay}l-13 ${lup}" stroke="${p.d}" stroke-width="5" stroke-linecap="round"/><path d="M${ox+W-2} ${ay}l13 ${up}" stroke="${p.d}" stroke-width="5" stroke-linecap="round"/>`;
+  g+=`<rect x="${ox+W*.28-7}" y="${oy+H-3}" width="14" height="10" rx="4" fill="${p.d}"/><rect x="${ox+W*.72-7}" y="${oy+H-3}" width="14" height="10" rx="4" fill="${p.d}"/>`;
+  for(let r=0;r<p.rows;r++)for(let c=0;c<p.cols;c++)g+=`<rect x="${ox+c*C+1}" y="${oy+r*C+1}" width="${C-2}" height="${C-2}" rx="5" fill="${(r+c)%2?p.l:p.c}" stroke="${p.d}" stroke-width="2"/>`;
+  const fx=ox+W/2,fy=oy+C/2;
+  if(p.crown)g+=`<path d="M${fx-16} ${oy+1}v-14l8 7 8-11 8 11 8-7v14z" fill="#ffc93c" stroke="#b88414" stroke-width="2" stroke-linejoin="round"/>`;
+  g+=`<circle cx="${fx-6}" cy="${fy-3}" r="4.6" fill="#fff"/><circle cx="${fx+6}" cy="${fy-3}" r="4.6" fill="#fff"/><circle cx="${fx-5.4}" cy="${fy-2.6}" r="2.3" fill="#1d1a3a"/><circle cx="${fx+6.6}" cy="${fy-2.6}" r="2.3" fill="#1d1a3a"/>`;
+  g+=`<circle cx="${fx-10}" cy="${fy+4}" r="2.4" fill="#fff" opacity=".45"/><circle cx="${fx+10}" cy="${fy+4}" r="2.4" fill="#fff" opacity=".45"/>`;
+  g+=mood==='wow'?`<ellipse cx="${fx}" cy="${fy+6}" rx="3.4" ry="4" fill="#1d1a3a"/>`:mood==='hmm'?`<path d="M${fx-5} ${fy+7}q5 -3 10 0" stroke="#1d1a3a" stroke-width="2.2" fill="none" stroke-linecap="round"/>`:`<path d="M${fx-6} ${fy+4}q6 7 12 0" stroke="#1d1a3a" stroke-width="2.4" fill="none" stroke-linecap="round"/>`;
+  return `<svg viewBox="0 0 ${vw} ${vh}" width="${vw*s}" height="${vh*s}" role="img" aria-label="${p.name}">${g}</svg>`}
+
+/* ---------- icons ---------- */
+const STAR='M12 2l2.9 6.6 7.1.6-5.4 4.7 1.6 7-6.2-3.7-6.2 3.7 1.6-7L2 9.2l7.1-.6z';
+const star=(on=1,big)=>`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${STAR}" fill="${on?'#ffc93c':'rgba(128,128,128,.25)'}" stroke="${on?'#b88414':'rgba(128,128,128,.5)'}" stroke-width="${big?1.2:1.5}" stroke-linejoin="round"/></svg>`;
+const flame='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2c1 4 6 6 6 12a6 6 0 0 1-12 0c0-3 2-5 3-6 0 2 1 3 2 3 0-3-1-6 1-9z" fill="#ff5a5f"/></svg>';
+const spk=on=>`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/>${on?'<path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/>':'<path d="M16 9l6 6m0-6l-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>'}</svg>`;
+const VOICE='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 0 0-9 9v4a3 3 0 0 0 3 3h1v-7H5a7 7 0 0 1 14 0h-2v7h1a3 3 0 0 0 3-3v-4a9 9 0 0 0-9-9z" fill="currentColor"/></svg>';
+const lockI='<svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2" fill="#fff"/><path d="M8 11V8a4 4 0 0 1 8 0v3" stroke="#fff" stroke-width="2.5" fill="none"/></svg>';
+
+/* ---------- clock ---------- */
+function clockSVG(t,o={}){const help=o.help||0;let s=`<svg class="clock" viewBox="-24 -24 248 248" role="img" aria-label="Clock showing ${words(t)}" style="display:block;width:100%;height:auto;color:inherit">`;
+  s+='<circle cx="100" cy="106" r="101" fill="rgba(0,0,0,.18)"/><circle cx="100" cy="100" r="101" fill="#1d1a3a"/><circle cx="100" cy="100" r="92" fill="#fffaf0"/>';
+  if(help&1)s+='<path d="M100 100V8a92 92 0 0 1 0 184z" fill="#dcecff"/><path d="M100 100V8a92 92 0 0 0 0 184z" fill="#ffe2e2"/><text x="146" y="182" font-size="12" font-weight="700" fill="#2f6bff" text-anchor="middle" font-family="Fredoka,sans-serif">past</text><text x="54" y="182" font-size="12" font-weight="700" fill="#e0353b" text-anchor="middle" font-family="Fredoka,sans-serif">to</text>';
+  for(let i=0;i<60;i++){const a=i*Math.PI/30,f=i%5===0,r1=92,r2=f?80:86;s+=`<line x1="${100+r1*Math.sin(a)}" y1="${100-r1*Math.cos(a)}" x2="${100+r2*Math.sin(a)}" y2="${100-r2*Math.cos(a)}" stroke="#1d1a3a" stroke-width="${f?3.5:1.4}" stroke-linecap="round"/>`}
+  for(let n=1;n<=12;n++){const a=n*Math.PI/6;s+=`<text x="${100+66*Math.sin(a)}" y="${100-66*Math.cos(a)+8}" font-size="23" font-weight="700" text-anchor="middle" fill="#1d1a3a" font-family="Fredoka,sans-serif">${n}</text>`}
+  if(help&2)for(let k=0;k<12;k++){const a=k*Math.PI/6;s+=`<text x="${100+111*Math.sin(a)}" y="${100-111*Math.cos(a)+4}" font-size="11" font-weight="700" text-anchor="middle" fill="currentColor" font-family="Fredoka,sans-serif">${pad(k*5)}</text>`}
+  s+='<g class="hh" data-hand="h"><line x1="100" y1="112" x2="100" y2="52" stroke="#ff5a5f" stroke-width="11" stroke-linecap="round"/></g>';
+  s+='<g class="mh" data-hand="m"><line x1="100" y1="116" x2="100" y2="22" stroke="#2f6bff" stroke-width="7" stroke-linecap="round"/></g>';
+  s+='<circle cx="100" cy="100" r="8" fill="#1d1a3a"/><circle cx="100" cy="100" r="3.4" fill="#ffd23f"/></svg>';return s}
+function setHands(svg,t){const m=t%60,h=Math.floor(t/60)%12;svg.querySelector('.mh').setAttribute('transform',`rotate(${m*6} 100 100)`);svg.querySelector('.hh').setAttribute('transform',`rotate(${(h+m/60)*30} 100 100)`);svg.setAttribute('aria-label','Clock showing '+words(t))}
+function mountClock(el,t,o){el.innerHTML=clockSVG(t,o);const svg=el.querySelector('svg');setHands(svg,t);return svg}
+function draggable(svg,get,set,snap){let hand=null,last=-1;
+  const ang=e=>{const r=svg.getBoundingClientRect();return mod(Math.atan2(e.clientX-(r.left+r.width/2),-(e.clientY-(r.top+r.height/2)))*180/Math.PI,360)};
+  const diff=(a,b)=>{const d=Math.abs(a-b)%360;return Math.min(d,360-d)};
+  const move=e=>{const a=ang(e);let t=get();const m=t%60;let h=Math.floor(t/60);
+    if(hand==='m'){const nm=mod(Math.round(a/6/snap)*snap,60);if(m>=45&&nm<15)h++;else if(m<15&&nm>=45)h--;t=mod(h*60+nm,720)}
+    else{t=mod(Math.round((a-m*.5)/30)*60+m,720)}
+    if(t!==get()){set(t);setHands(svg,t);if(t!==last){tick();last=t}}};
+  svg.addEventListener('pointerdown',e=>{const a=ang(e),t=get(),m=t%60,ha=(Math.floor(t/60)%12+m/60)*30,el=e.target.closest('[data-hand]');
+    hand=el?el.dataset.hand:(diff(a,ha)+10<diff(a,m*6)?'h':'m');try{svg.setPointerCapture(e.pointerId)}catch(_){}e.preventDefault();move(e)});
+  svg.addEventListener('pointermove',e=>{if(hand)move(e)});
+  const up=()=>{hand=null};svg.addEventListener('pointerup',up);svg.addEventListener('pointercancel',up)}
+
+/* ---------- sound ---------- */
+let ac,lastTick=0;
+function tone(f,d=.14,type='sine',v=.14,delay=0){if(!S.sound)return;try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime+delay;o.type=type;o.frequency.value=f;g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+d+.02)}catch(e){}}
+const happy=()=>{tone(523);tone(659,.14,'sine',.14,.1);tone(784,.22,'sine',.14,.2)};
+const oops=()=>{tone(330,.18,'triangle',.12);tone(247,.26,'triangle',.12,.16)};
+const fanfare=()=>[523,659,784,1047,784,1047].forEach((f,i)=>tone(f,.2,'square',.06,i*.12));
+function tick(){const n=performance.now();if(n-lastTick>45){tone(1500,.03,'square',.03);lastTick=n}}
+function say(text){if(S.voice)speak(text)}
+function speak(text){if(!S.sound)return;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text.replace("o'clock",'o clock'));u.rate=.9;u.pitch=1.15;speechSynthesis.speak(u)}catch(e){}}
+
+/* ---------- levels + badges ---------- */
+const range=(a,b,s=1)=>{const r=[];for(let i=a;i<=b;i+=s)r.push(i);return r};
+const LV=[
+  {name:"O'clock",pal:'doz',mins:[0],snap:15,n:3,help:0,tip:"When the long hand points straight up at 12, it's o'clock! The short hand shows the hour."},
+  {name:'Half past',pal:'hal',mins:[0,30],snap:15,n:3,help:0,tip:"Long hand pointing down at 6? That's half past. The short hand sits halfway between two numbers."},
+  {name:'Quarter past & to',pal:'quad',mins:[0,15,30,45],snap:15,n:4,help:1,tip:'Long hand on 3 is quarter past. Long hand on 9 is quarter to the next hour.'},
+  {name:'Five minutes',pal:'fifi',mins:range(0,55,5),snap:5,n:4,help:3,tip:'Count by fives as the long hand goes round: 5, 10, 15, 20, 25, 30...'},
+  {name:'Every minute',pal:'pip',mins:range(0,59),snap:1,n:4,help:2,tip:'Each little tick is one minute. Count by fives, then add the extra ticks!'}
+];
+const BADGES=[
+  {id:'first',name:'First tick',d:'Get your first answer right',c:'#5cc93b',g:'1',ok:s=>s.total>=1},
+  {id:'l1',name:"O'clock star",d:"Pass the O'clock level",c:'#14a3a3',g:'12',ok:s=>s.stars[0]>=1},
+  {id:'l2',name:'Half past hero',d:'Pass the Half past level',c:'#ff8a3d',g:'½',ok:s=>s.stars[1]>=1},
+  {id:'l3',name:'Quarter champ',d:'Pass the Quarters level',c:'#e84393',g:'¼',ok:s=>s.stars[2]>=1},
+  {id:'l4',name:'High five',d:'Pass the Five minutes level',c:'#7b5cff',g:'5',ok:s=>s.stars[3]>=1},
+  {id:'l5',name:'Minute master',d:'Pass the Every minute level',c:'#2f6bff',g:'60',ok:s=>s.stars[4]>=1},
+  {id:'perfect',name:'Perfect ten',d:'Get 10 out of 10 in a round',c:'#ffb400',g:'10',ok:(s,r)=>s.perfect>=1},
+  {id:'s5',name:'On a roll',d:'Get 5 right in a row',c:'#ff5a5f',g:'5×',ok:s=>s.best>=5},
+  {id:'s15',name:'Unstoppable',d:'Get 15 right in a row',c:'#d62a6a',g:'15×',ok:s=>s.best>=15},
+  {id:'set',name:'Hand mover',d:'Set the hands right 10 times',c:'#0fa36b',g:'⟳',ok:s=>s.sets>=10},
+  {id:'fast',name:'Quick tick',d:'Answer 10 questions in under 4 seconds',c:'#00a2d6',g:'⚡',ok:s=>s.fast>=10},
+  {id:'jar',name:'Star jar',d:'Collect 50 stars',c:'#f59f00',g:'50',ok:s=>s.total>=50},
+  {id:'tower',name:'Star tower',d:'Collect 200 stars',c:'#c77700',g:'200',ok:s=>s.total>=200},
+  {id:'explore',name:'Clock explorer',d:'Play with the practice clock',c:'#8a5a44',g:'?',ok:s=>s.explored},
+  {id:'captain',name:'Clock captain',d:'Get 3 stars on every level',c:'#1d1a3a',g:'★',ok:s=>s.stars.every(x=>x>=3)}
+];
+function medal(b,got){const c=got?b.c:'#9a96ad',fs=b.g.length>2?24:b.g.length>1?30:38;
+  return `<svg viewBox="0 0 100 112" aria-hidden="true"><path d="M30 60l-10 48 16-8 10 12 8-46z" fill="${got?'#ff5a5f':'#bbb'}"/><path d="M70 60l10 48-16-8-10 12-8-46z" fill="${got?'#2f6bff':'#ccc'}"/><circle cx="50" cy="46" r="42" fill="${c}" stroke="#1d1a3a" stroke-width="4"/><circle cx="50" cy="46" r="33" fill="none" stroke="#fff" stroke-width="3" stroke-dasharray="4 5" opacity=".7"/><text x="50" y="${46+fs*.36}" font-size="${fs}" font-weight="700" fill="#fff" text-anchor="middle" font-family="Fredoka,sans-serif">${got?b.g:'?'}</text></svg>`}
+
+/* ---------- state ---------- */
+const def=()=>({stars:[0,0,0,0,0],unlocked:1,total:0,badges:{},best:0,streak:0,sets:0,fast:0,perfect:0,explored:false,sound:true,voice:true,hm:true,hp:false});
+let S=def(),R=null,LT=180,view='home';
+function save(){try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}}
+
+/* ---------- views ---------- */
+function go(v){view=v;$$('.view').forEach(s=>s.hidden=s.id!==v);window.scrollTo(0,0);
+  if(v==='home')renderHome();if(v==='badges')renderBadges();if(v==='learn')openLearn();
+  if(v!=='play')R=null;try{speechSynthesis.cancel()}catch(e){}}
+function header(){$('#sc').textContent=S.total;$('#bc').textContent=Object.keys(S.badges).length+'/'+BADGES.length;$('#snd').innerHTML=spk(S.sound)+(S.sound?'Sound on':'Sound off');$('#voice').innerHTML=VOICE+(S.voice?'Read aloud on':'Read aloud off');$('#voice').style.opacity=S.sound?1:.5;$$('.hear').forEach(b=>b.hidden=!S.voice)}
+
+let hsvg;
+function renderHome(){header();
+  $('#levels').innerHTML=LV.map((l,i)=>{const lock=i>=S.unlocked,p=PALS[l.pal];
+    return `<button class="lv${lock?' locked':''}" data-lv="${i}" ${lock?'aria-disabled="true"':''} aria-label="Level ${i+1}, ${l.name}${lock?', locked':''}">
+      <div class="top-c" style="background:${p.c}33">${pal(l.pal,'happy',i===0?.95:1.1)}</div>
+      <small>Level ${i+1} · with ${p.name}</small><h3>${l.name}</h3>
+      <div class="stars">${[0,1,2].map(k=>star(k<S.stars[i])).join('')}</div>
+      ${lock?`<span class="lock">${lockI}</span>`:''}</button>`}).join('');
+  $('#unlock').hidden=S.unlocked>=LV.length}
+
+/* ---------- play ---------- */
+const CHEER=['Brilliant!','Tick-tock, top job!','You got it!','Super time-teller!','Block-tastic!','Spot on!','Clever clogs!','Yes! Nailed it!'];
+const TYPES=['read','words','match','set'];
+function randT(l){return rnd(12)*60+l.mins[rnd(l.mins.length)]}
+function choices(t,l){const n=l.n,m=t%60,h=Math.floor(t/60)%12,valid=x=>l.mins.includes(x%60),out=[t];
+  const swap=(m%5===0)?((m/5)%12)*60+(h*5)%60:null;
+  const step=l.mins.length>1?(l.mins[1]-l.mins[0]):60;
+  const tricky=shuffle([swap,t+60,t-60,t+step,t-step,t+2*step]).filter(x=>x!==null).map(x=>mod(x,720));
+  for(const x of tricky){if(out.length>=n)break;if(valid(x)&&!out.includes(x)&&!(digital(x)===digital(t)))out.push(x)}
+  let g=0;while(out.length<n&&g++<200){const x=randT(l);if(!out.includes(x))out.push(x)}
+  return shuffle(out)}
+function startRound(i){R={lv:i,i:0,ok:0,start:S.unlocked,types:shuffle([...TYPES,...TYPES,...TYPES]).slice(0,10),newB:[]};go('play');R={...R};next()}
+function guide(mood,text,anim){const l=LV[R.lv];$('#gpal').innerHTML=pal(l.pal,mood,1.7);$('#bub').textContent=text;
+  const g=$('#gpal svg');if(anim&&g){g.classList.remove('cheer','sad');void g.getBoundingClientRect();g.classList.add(anim)}}
+function bar(){$('#pf').style.width=(R.i/10*100)+'%';$('#pn').textContent=Math.min(R.i+1,10)+' / 10';$('#stk').innerHTML=S.streak>=2?flame+S.streak+' in a row':''}
+function next(){if(R.i>=10)return finish();const l=LV[R.lv],type=R.types[R.i];let t=randT(l);
+  if(R.prev!=null)for(let g=0;g<20&&t===R.prev;g++)t=randT(l);R.prev=t;
+  R.q={t,type,done:false,t0:performance.now()};bar();
+  const st=$('#stage'),help=l.help;
+  const sayBtn=`<button class="say" id="qsay" aria-label="Hear the instructions">${spk(1)}</button>`;
+  const INS={read:'Look at the clock. What time is it? Tap the right time.',words:'Look at the clock. Which words match it? Tap a speaker to hear each one, then tap your answer.',match:'Find the clock that shows '+words(t)+'. Tap the right clock.',set:'Move the clock hands to show '+words(t)+'. Then press the blue Check button.'};R.q.ins=INS[type];
+  if(type==='read'||type==='words'){const opts=choices(t,l);
+    st.innerHTML=`<div class="q"><h2>${type==='read'?'What time does the clock show?':'Which words match the clock?'}</h2>${sayBtn}</div>
+      <div class="qrow"><div class="qclock" id="qc"></div><div class="opts">${opts.map(x=>`<div class="ow"><button class="opt${type==='words'?' w':''}" data-t="${x}">${type==='read'?digital(x):words(x)}</button>${type==='words'?`<button class="hear" data-say="${x}" aria-label="Hear this answer" ${S.voice?'':'hidden'}>${spk(1)}</button>`:''}</div>`).join('')}</div></div><div id="fb"></div>`;
+    mountClock($('#qc'),t,{help});guide('happy',R.i===0?l.tip:type==='read'?'Look at the long hand first, then the short hand.':'Say it out loud with me!')}
+  else if(type==='match'){const opts=choices(t,l);
+    st.innerHTML=`<div class="q"><h2>Find the clock that shows</h2>${sayBtn}</div>
+      <div class="qrow" style="flex-direction:column"><div class="target"><div class="dig">${digital(t)}</div><div class="words">${words(t)}</div></div>
+      <div class="copts">${opts.map(x=>`<button class="opt clk" data-t="${x}" aria-label="Clock option">${clockSVG(x,{help:help&1})}</button>`).join('')}</div></div><div id="fb"></div>`;
+    $$('.copts svg').forEach((s,k)=>setHands(s,opts[k]));
+    guide('happy',R.i===0?l.tip:'Which clock matches? Check both hands!')}
+  else{let cur=randT(l);for(let g=0;g<20&&cur===t;g++)cur=randT(l);R.q.cur=cur;
+    st.innerHTML=`<div class="q"><h2>Move the hands to show</h2>${sayBtn}</div>
+      <div class="qrow"><div class="target"><div class="dig">${digital(t)}</div><div class="words">${words(t)}</div><div class="next"><button class="btn blue" id="chk">Check!</button></div></div><div class="qclock" id="qc"></div></div><div id="fb"></div>`;
+    const svg=mountClock($('#qc'),cur,{help});draggable(svg,()=>R.q.cur,v=>{if(!R.q.done)R.q.cur=v},l.snap);
+    $('#chk').onclick=()=>{if(R.q.done)return;const c=R.q.cur,ok=c%60===t%60&&Math.floor(c/60)%12===Math.floor(t/60)%12;if(ok)S.sets++;answer(ok,null);if(!ok){R.q.cur=t;setHands(svg,t)}};
+    guide('happy',R.i===0?l.tip:'Drag the long blue hand for minutes and the short red hand for hours.')}
+  $('#qsay').addEventListener('click',()=>speak(R.q.ins));$$('#stage [data-say]').forEach(b=>b.onclick=()=>speak(words(+b.dataset.say)));setTimeout(()=>{if(R&&R.q&&R.q.t===t&&!R.q.done)say(R.q.ins)},R.i===0?300:150);
+  $$('#stage .opt[data-t]').forEach(b=>b.onclick=()=>{if(R.q.done)return;const ok=+b.dataset.t===t;b.classList.add(ok?'yes':'no');
+    if(!ok){$$('#stage .opt[data-t]').forEach(o=>{if(+o.dataset.t===t)o.classList.add('yes');else if(o!==b)o.classList.add('dim')})}else $$('#stage .opt[data-t]').forEach(o=>{if(o!==b)o.classList.add('dim')});answer(ok,b)})}
+function answer(ok){const q=R.q;q.done=true;
+  if(ok){R.ok++;S.total++;S.streak++;S.best=Math.max(S.best,S.streak);if(performance.now()-q.t0<4000)S.fast++;
+    happy();confetti(18);const ch=CHEER[rnd(CHEER.length)];guide('wow',ch+' It\'s '+words(q.t)+'.','cheer');S.voice?speak(ch+' It is '+words(q.t)):speak(words(q.t));
+    $('#fb').innerHTML='';award();save();header();R.i++;bar();setTimeout(()=>{if(R&&R.q===q)next()},S.voice&&S.sound?2600:1700)}
+  else{S.streak=0;oops();guide('hmm','Nearly! Let\'s look together.','sad');
+    $('#fb').innerHTML=`<div class="hint">${explain(q.t)}</div><div class="next"><button class="btn" id="nx">Next</button></div>`;
+    $('#nx').onclick=()=>{R.i++;next()};say('Nearly! '+explain(q.t).replace(/\(.*?\)/,'')+' Press Next to keep going.');$('#nx').focus({preventScroll:true});save();bar()}}
+function award(){const got=[];for(const b of BADGES)if(!S.badges[b.id]&&b.ok(S,R)){S.badges[b.id]=Date.now();got.push(b)}
+  if(got.length){if(R)R.newB.push(...got);got.forEach((b,k)=>setTimeout(()=>toast(b),k*2600));save();header()}}
+function finish(){const l=LV[R.lv],ok=R.ok,stars=ok>=10?3:ok>=8?2:ok>=5?1:0;
+  S.stars[R.lv]=Math.max(S.stars[R.lv],stars);if(ok===10)S.perfect++;
+  const unlockedNew=stars>=1&&R.lv+1<LV.length&&S.unlocked<=R.lv+1;if(stars>=1)S.unlocked=Math.max(S.unlocked,Math.min(LV.length,R.lv+2));
+  award();save();header();bar();$('#pn').textContent='Done!';
+  if(stars)fanfare(),confetti(60);else oops();
+  const msg=stars===3?'A perfect round! You are a time-telling superstar!':stars===2?'Fantastic! So close to perfect.':stars===1?'Well done! You passed the level.':'Good try! Practise a bit more and play again.';
+  guide(stars?'wow':'hmm',msg,stars?'cheer':'sad');setTimeout(()=>say('You got '+ok+' out of 10. '+msg),900);
+  $('#stage').innerHTML=`<div class="res"><h2>${stars?'Round complete!':'Keep going!'}</h2>
+    <div class="rs">${[0,1,2].map(k=>star(k<stars,1)).join('')}</div>
+    <p style="font-size:22px">You got <b>${ok}</b> out of 10 right.</p>
+    ${unlockedNew?`<p style="font-size:20px"><b>New level unlocked:</b> ${LV[R.lv+1].name} with ${PALS[LV[R.lv+1].pal].name}!</p>`:''}
+    ${R.newB.length?`<h3>New badges</h3><div class="newb">${R.newB.map(b=>`<div class="bd" style="width:150px">${medal(b,1)}<h3>${b.name}</h3></div>`).join('')}</div>`:''}
+    <div class="next"><button class="btn alt" id="again">Play again</button>${R.lv+1<LV.length&&S.unlocked>R.lv+1?'<button class="btn" id="nlv">Next level</button>':''}<button class="btn alt" data-go="home">Home</button></div></div>`;
+  const lv=R.lv;$('#again').onclick=()=>startRound(lv);$('#nlv')?.addEventListener('click',()=>startRound(lv+1))}
+
+/* ---------- learn ---------- */
+let lsvg;
+function tipFor(t){const m=t%60;
+  if(m===0)return['doz',"The long hand is on 12, so it's o'clock! The short hand points to "+hr(t)+'.'];
+  if(m===30)return['hal','The long hand is on 6. Half way round means half past '+hr(t)+'.'];
+  if(m===15||m===45)return['quad',m===15?'Long hand on 3: a quarter of the way round. Quarter past '+hr(t)+'!':'Long hand on 9: a quarter left to go. Quarter to '+nx(t)+'!'];
+  if(m%5===0){const c=range(5,m,5).join(', ');return['fifi','Count by fives to the long hand: '+c+'. That\'s '+m+' minutes past '+hr(t)+'.']}
+  return['pip','Count by fives, then add the little ticks: '+m+' minutes past '+hr(t)+'.']}
+function updLearn(){$('#ldig').textContent=digital(LT);$('#lwords').textContent=words(LT);const[k,tx]=tipFor(LT);if($('#lpal').dataset.k!==k){$('#lpal').innerHTML=pal(k,'happy',1.2);$('#lpal').dataset.k=k}$('#ltip').textContent=tx}
+function drawLearn(){lsvg=mountClock($('#lclock'),LT,{help:(S.hp?1:0)|(S.hm?2:0)});draggable(lsvg,()=>LT,v=>{LT=v;updLearn()},1);updLearn()}
+function openLearn(){header();$('#hm').checked=S.hm;$('#hp').checked=S.hp;drawLearn();if(!S.explored){S.explored=true;save();award()}}
+
+/* ---------- badges ---------- */
+function renderBadges(){header();const n=Object.keys(S.badges).length;$('#bsum').textContent=`You have ${n} of ${BADGES.length} badges and ${S.total} stars.`+(n<BADGES.length?' Keep playing to win them all!':' You collected them all!');
+  $('#bm').style.width=(n/BADGES.length*100)+'%';
+  $('#bgrid').innerHTML=BADGES.map(b=>{const g=!!S.badges[b.id];return `<div class="bd${g?'':' off'}">${medal(b,g)}<h3>${b.name}</h3><p>${b.d}</p></div>`}).join('')}
+
+/* ---------- fx ---------- */
+let tt;
+function toast(b){const t=$('#toast');t.innerHTML=`${medal(b,1)}<div><b>New badge!</b>${b.name}</div>`;t.classList.add('on');fanfare();confetti(30);clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),2400)}
+function confetti(n){if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;const cs=['#ff5a5f','#2f6bff','#ffc93c','#5cc93b','#7b5cff','#e84393','#14a3a3'];
+  for(let i=0;i<n;i++){const s=document.createElement('i');s.className='cf';s.style.left=rnd(100)+'vw';s.style.background=cs[rnd(cs.length)];s.style.animationDelay=(Math.random()*.4)+'s';s.style.animationDuration=(1.3+Math.random()*1)+'s';document.body.appendChild(s);setTimeout(()=>s.remove(),2800)}}
+
+/* ---------- pictures ---------- */
+function renderPals(){$('#hpals').innerHTML=['doz','hal','quad','fifi','pip'].map(k=>`<button class="bob" data-pal="${k}" aria-label="${PALS[k].name} says hello">${pal(k,'happy',1.25)}</button>`).join('')}
+function renderMeet(){$('#meet').innerHTML=Object.keys(PALS).map(k=>{const p=PALS[k],has=!!PICS.pics[k];return `<div class="mp"><div class="mpic">${pal(k,'happy',1)}</div><div>
+  <h3>${p.name}</h3><p><b>${p.role}.</b> ${p.blurb.replace('{n}',p.name)}</p>
+  <div class="mpb"><label class="btn sm">${has?'Change picture':'Add picture'}<input class="vh" type="file" accept="image/png,image/jpeg,image/webp,image/gif" data-up="${k}"></label>${has?`<button class="btn sm alt" data-rm="${k}">Remove</button>`:''}</div>
+  <label class="nm">Name <input data-nm="${k}" value="${p.name}" maxlength="16" placeholder="${esc(p.def)}" autocomplete="off"></label></div></div>`}).join('')}
+function shrink(file){return new Promise((ok,no)=>{const u=URL.createObjectURL(file),im=new Image();
+  im.onload=()=>{const M=360,r=Math.min(1,M/Math.max(im.naturalWidth,im.naturalHeight)),w=Math.max(1,Math.round(im.naturalWidth*r)),h=Math.max(1,Math.round(im.naturalHeight*r)),c=document.createElement('canvas');c.width=w;c.height=h;c.getContext('2d').drawImage(im,0,0,w,h);URL.revokeObjectURL(u);
+    ok(/png|gif|webp/.test(file.type)?c.toDataURL('image/png'):c.toDataURL('image/jpeg',.85))};
+  im.onerror=()=>{URL.revokeObjectURL(u);no(new Error('bad image'))};im.src=u})}
+
+/* ---------- boot ---------- */
+function start(d){let ls=null;try{ls=JSON.parse(localStorage.getItem(K))}catch(e){}
+  S=Object.assign(def(),ls||{},(d&&d.S)||{});if(!Array.isArray(S.stars)||S.stars.length!==5)S.stars=[0,0,0,0,0];
+  if(d&&typeof d.LT==='number')LT=d.LT;
+  window.claude?.hot?.snapshot?.(()=>({S,LT}));
+  $('#logo').innerHTML=pal('pip','happy',1.1);$('#sico').innerHTML=star(1);$('#bico').innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="10" r="7" fill="#ff5a5f" stroke="currentColor" stroke-width="2"/><path d="M8 16l-2 6 3-1 2 2 1-6m4-1l2 6-3-1-2 2-1-6" fill="#2f6bff"/></svg>';
+  $('#lsay').innerHTML=spk(1);
+  hsvg=mountClock($('#hclock'),0,{help:0});
+  const live=()=>{const n=new Date();setHands(hsvg,(n.getHours()%12)*60+n.getMinutes())};live();setInterval(live,5000);
+  try{const v=JSON.parse(localStorage.getItem(PK));if(v&&typeof v==='object')PICS={pics:v.pics||{},names:v.names||{}}}catch(e){}
+  applyNames();renderPals();renderMeet();
+  document.addEventListener('change',async e=>{const up=e.target.closest('[data-up]'),nm=e.target.closest('[data-nm]');
+    if(up&&up.files[0]){const k=up.dataset.up,msg=$('#pmsg');msg.textContent='Adding picture...';
+      try{PICS.pics[k]=await shrink(up.files[0]);if(!savePics()){delete PICS.pics[k];savePics();msg.textContent='That picture is too big to save. Try a smaller one, or remove another picture first.'}else{msg.textContent='Picture added for '+PALS[k].raw+'!';happy()}}
+      catch(err){msg.textContent='Sorry, that file could not be read as a picture. Try a JPG or PNG.'}
+      up.value='';renderPals();renderMeet();renderHome();$('#logo').innerHTML=pal('pip','happy',1.1)}
+    if(nm){PICS.names[nm.dataset.nm]=nm.value.slice(0,16);savePics();applyNames();renderPals();renderMeet();renderHome()}});
+  document.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g){go(g.dataset.go);return}
+    const lv=e.target.closest('[data-lv]');if(lv){const i=+lv.dataset.lv;if(i<S.unlocked)startRound(i);else{oops();lv.animate?.([{transform:'translateX(-6px)'},{transform:'translateX(6px)'},{transform:'none'}],{duration:300})}return}
+    const pp=e.target.closest('[data-pal]');if(pp){const p=PALS[pp.dataset.pal];happy();speak('Hi! I am '+p.raw+'!');pp.firstElementChild.classList.remove('cheer');void pp.offsetWidth;pp.firstElementChild.classList.add('cheer')}});
+  $('#meet').addEventListener('click',e=>{const rm=e.target.closest('[data-rm]');if(rm){delete PICS.pics[rm.dataset.rm];savePics();$('#pmsg').textContent='Picture removed. '+PALS[rm.dataset.rm].raw+' is back to blocks.';renderPals();renderMeet();renderHome();$('#logo').innerHTML=pal('pip','happy',1.1)}});
+  $('#go').onclick=()=>{let i=0;for(let k=0;k<S.unlocked;k++)if(S.stars[k]<3){i=k;break}else i=k;startRound(i)};
+  $('#unlock').onclick=()=>{S.unlocked=LV.length;save();renderHome()};
+  $('#snd').onclick=()=>{S.sound=!S.sound;save();header();if(S.sound)happy()};
+  $$('[data-add]').forEach(b=>b.onclick=()=>{LT=mod(LT+(+b.dataset.add),720);setHands(lsvg,LT);updLearn();tick()});
+  $('#now').onclick=()=>{const n=new Date();LT=(n.getHours()%12)*60+n.getMinutes();setHands(lsvg,LT);updLearn();speak('It is '+words(LT))};
+  $('#lsay').onclick=()=>speak(words(LT));
+  const HOME='Hello! Let\'s learn to tell the time. Press the red Let\'s play button to start a game. Or press Practice clock to play with a clock.',LEARN='This is the practice clock. Drag the long blue hand to change the minutes. Drag the short red hand to change the hour. Press the speaker to hear the time.';
+  $('#hhear').innerHTML=spk(1)+'Listen';$('#hhear').onclick=()=>speak(HOME);$('#lins').innerHTML=VOICE;$('#lins').onclick=()=>speak(LEARN);
+  $('#voice').onclick=()=>{S.voice=!S.voice;if(!S.sound&&S.voice)S.sound=true;save();header();say(S.voice?'Read aloud is on. I will read the questions to you.':'')};
+  document.addEventListener('click',e=>{const lv=e.target.closest('[data-go=learn]');if(lv)setTimeout(()=>say(LEARN),200)});
+  $('#hm').onchange=e=>{S.hm=e.target.checked;save();drawLearn()};
+  $('#hp').onchange=e=>{S.hp=e.target.checked;save();drawLearn()};
+  go('home')}
+const h=window.claude?.hot;h?.ready?h.ready(start):start(h?.data??{});
+})();
+</script>
+</body>
+</html>
