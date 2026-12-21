@@ -12,7 +12,7 @@
 :root{color-scheme:light dark;--bg:light-dark(#ffd23f,#1b1840);--bg2:light-dark(#ffe17a,#231f52);--card:light-dark(#fff,#2d2862);--ink:light-dark(#1d1a3a,#fff4d1);--soft:light-dark(#4f4970,#cfc8ee);--line:light-dark(#1d1a3a,#0c0a24);--blue:#2f6bff;--coral:#ff5a5f;--yes:#22b862}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:500 17px/1.5 Fredoka,"M PLUS Rounded 1c","Gowun Dodum","Hiragino Maru Gothic ProN","Apple SD Gothic Neo","Baloo 2","Trebuchet MS",system-ui,sans-serif;overflow-x:clip;min-height:100vh}
+body{margin:0;background:radial-gradient(circle at 20% 0%,rgba(255,255,255,.45),transparent 45%),var(--bg);color:var(--ink);font:500 17px/1.5 Fredoka,"M PLUS Rounded 1c","Gowun Dodum","Hiragino Maru Gothic ProN","Apple SD Gothic Neo","Baloo 2","Trebuchet MS",system-ui,sans-serif;overflow-x:clip;min-height:100vh}
 h1,h2,h3{line-height:1.05;margin:0 0 .4em;font-weight:700}
 h1{font-size:clamp(34px,6vw,54px)}h2{font-size:clamp(26px,4vw,36px)}
 p{margin:0 0 1em}
@@ -31,7 +31,7 @@ button:focus-visible,input:focus-visible{outline:4px solid var(--blue);outline-o
 .chip b{font-weight:700}
 
 /* buttons */
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:10px 26px;border-radius:18px;border:3px solid var(--line);background:var(--coral);color:#fff;font-size:22px;font-weight:700;box-shadow:0 6px 0 var(--line);transition:transform .08s,box-shadow .08s}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:10px 26px;border-radius:18px;border:3px solid var(--line);background:var(--coral);color:#fff;font-size:22px;font-weight:700;box-shadow:0 6px 0 var(--line),inset 0 3px 0 rgba(255,255,255,.35),inset 0 -4px 0 rgba(0,0,0,.12);transition:transform .08s,box-shadow .08s}
 .btn:active{transform:translateY(4px);box-shadow:0 2px 0 var(--line)}
 .btn.alt{background:var(--card);color:var(--ink)}
 .btn.blue{background:var(--blue)}
@@ -59,7 +59,7 @@ button:focus-visible,input:focus-visible{outline:4px solid var(--blue);outline-o
 .band.ink{background:var(--blue);color:#fff}
 .band.ink h2{color:#fff}
 .levels{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:18px;margin-top:10px}
-.lv{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;padding:0 14px 18px;border-radius:24px;border:3px solid var(--line);background:var(--card);box-shadow:0 7px 0 var(--line);overflow:hidden;transition:transform .12s}
+.lv{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;padding:0 14px 18px;border-radius:24px;border:3px solid var(--line);background:var(--card);box-shadow:0 7px 0 var(--line),0 16px 24px rgba(0,0,0,.12);overflow:hidden;transition:transform .12s}
 .lv:hover{transform:translateY(-4px)}
 .lv .top-c{align-self:stretch;margin:0 -14px 4px;height:120px;display:flex;align-items:flex-end;justify-content:center;padding-bottom:6px}
 .lv .top-c svg{max-height:110px;width:auto}
@@ -105,7 +105,7 @@ footer{padding:22px 18px 40px;text-align:center;color:var(--soft);font-size:14px
 .guide svg{max-height:200px;width:auto}
 .bubble{position:relative;background:var(--card);border:3px solid var(--line);border-radius:20px;padding:12px 16px;font-size:18px;font-weight:600;text-align:center;order:-1}
 .bubble::after{content:"";position:absolute;left:50%;bottom:-14px;margin-left:-10px;border:10px solid transparent;border-top-color:var(--line);border-bottom:0}
-.stage{background:var(--card);border:3px solid var(--line);border-radius:28px;box-shadow:0 8px 0 var(--line);padding:clamp(14px,3vw,28px)}
+.stage{background:linear-gradient(180deg,#fff,#fbf7ee);border:3px solid var(--line);border-radius:28px;box-shadow:0 8px 0 var(--line),0 18px 30px rgba(0,0,0,.12);padding:clamp(14px,3vw,28px)}
 .q{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}
 .q h2{margin:0;font-size:clamp(24px,3.6vw,32px);flex:1 1 220px}
 .say{flex:none;width:48px;height:48px;border-radius:50%;border:3px solid var(--line);background:var(--bg);display:grid;place-items:center}
@@ -118,7 +118,7 @@ footer{padding:22px 18px 40px;text-align:center;color:var(--soft);font-size:14px
 .qclock{flex:1 1 260px;max-width:360px}
 .qclock svg{touch-action:none}
 .opts{flex:1 1 240px;display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:14px}
-.opt{min-height:76px;border-radius:20px;border:3px solid var(--line);background:var(--bg2);font-size:30px;font-weight:700;box-shadow:0 6px 0 var(--line);padding:8px;transition:transform .08s}
+.opt{min-height:76px;border-radius:20px;border:3px solid var(--line);background:linear-gradient(180deg,rgba(255,255,255,.55),rgba(255,255,255,0) 45%),var(--bg2);font-size:30px;font-weight:700;box-shadow:0 6px 0 var(--line),inset 0 -5px 0 rgba(0,0,0,.08);padding:8px;transition:transform .08s}
 .opt.w{font-size:21px}
 .opt:active{transform:translateY(3px)}
 .opt.yes{background:var(--yes);color:#fff;animation:pop .4s}
@@ -463,18 +463,32 @@ const col=k=>okHex(PICS.colors[k])?PICS.colors[k]:PALS[k].c;
 function applyNames(){for(const k in PALS){const p=PALS[k];p.def=p.def||p.name;const raw=(PICS.names[k]||'').trim()||p.def;p.raw=raw;p.name=esc(raw)}}
 function savePics(){try{localStorage.setItem(PK,JSON.stringify(PICS));return true}catch(e){return false}}
 const blurb=k=>{const p=PALS[k];return tr(p.blurb.en.replace('{n}',p.name),p.blurb.ja.replace('{n}',p.name),p.blurb.ko.replace('{n}',p.name))};
+let UID=0;
 function pal(k,mood='happy',s=1){const ph=PICS.pics[k];
   if(ph&&/^data:image\/(png|jpeg|webp);base64,/.test(ph)){const w=100,h=120;return `<svg viewBox="0 0 ${w} ${h}" width="${w*s}" height="${h*s}" role="img" aria-label="${PALS[k].name}"><image href="${ph}" x="0" y="0" width="${w}" height="${h}" preserveAspectRatio="xMidYMax meet"/></svg>`}
-  const p={...PALS[k],...tint(k)},C=26,ox=18,oy=p.crown?22:10,W=p.cols*C,H=p.rows*C,vw=W+ox*2,vh=oy+H+12;
-  let g='';
+  const p={...PALS[k],...tint(k)},C=26,D=7,ox=18,oy=(p.crown?22:10)+D,W=p.cols*C,H=p.rows*C,vw=W+ox*2+D,vh=oy+H+14;
+  const id='pg'+(++UID),lite=c=>mix(c,'#ffffff',.45),dark=c=>mix(c,'#000000',.18);
+  let g=`<defs><linearGradient id="${id}a" x1="0" y1="0" x2=".35" y2="1"><stop offset="0" stop-color="${lite(p.c)}"/><stop offset=".55" stop-color="${p.c}"/><stop offset="1" stop-color="${dark(p.c)}"/></linearGradient>
+    <linearGradient id="${id}b" x1="0" y1="0" x2=".35" y2="1"><stop offset="0" stop-color="${lite(p.l)}"/><stop offset=".55" stop-color="${p.l}"/><stop offset="1" stop-color="${dark(p.l)}"/></linearGradient>
+    <linearGradient id="${id}s" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="${p.d}"/><stop offset="1" stop-color="${mix(p.d,'#000000',.3)}"/></linearGradient>
+    <radialGradient id="${id}g" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#000" stop-opacity=".32"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
+    <linearGradient id="${id}c" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe680"/><stop offset=".6" stop-color="#ffc93c"/><stop offset="1" stop-color="#d99a12"/></linearGradient></defs>`;
+  g+=`<ellipse cx="${ox+W/2+D/2}" cy="${oy+H+8}" rx="${W/2+14}" ry="6" fill="url(#${id}g)"/>`;
   const ay=oy+Math.min(1,p.rows-1)*C+C/2, up=mood==='wow'?-16:-8, lup=mood==='wow'?-16:4;
-  g+=`<path d="M${ox+2} ${ay}l-13 ${lup}" stroke="${p.d}" stroke-width="5" stroke-linecap="round"/><path d="M${ox+W-2} ${ay}l13 ${up}" stroke="${p.d}" stroke-width="5" stroke-linecap="round"/>`;
-  g+=`<rect x="${ox+W*.28-7}" y="${oy+H-3}" width="14" height="10" rx="4" fill="${p.d}"/><rect x="${ox+W*.72-7}" y="${oy+H-3}" width="14" height="10" rx="4" fill="${p.d}"/>`;
-  for(let r=0;r<p.rows;r++)for(let c=0;c<p.cols;c++)g+=`<rect x="${ox+c*C+1}" y="${oy+r*C+1}" width="${C-2}" height="${C-2}" rx="5" fill="${(r+c)%2?p.l:p.c}" stroke="${p.d}" stroke-width="2"/>`;
+  const limb=(d)=>`<path d="${d}" stroke="${mix(p.d,'#000000',.2)}" stroke-width="7" stroke-linecap="round"/><path d="${d}" stroke="${p.d}" stroke-width="4.5" stroke-linecap="round"/>`;
+  g+=limb(`M${ox+2} ${ay}l-13 ${lup}`)+limb(`M${ox+W+D-3} ${ay-D/2}l13 ${up}`);
+  g+=`<rect x="${ox+W*.28-7}" y="${oy+H-3}" width="14" height="11" rx="5" fill="${p.d}"/><rect x="${ox+W*.28-5}" y="${oy+H-2}" width="10" height="3" rx="1.5" fill="#fff" opacity=".25"/><rect x="${ox+W*.72-7}" y="${oy+H-3}" width="14" height="11" rx="5" fill="${p.d}"/><rect x="${ox+W*.72-5}" y="${oy+H-2}" width="10" height="3" rx="1.5" fill="#fff" opacity=".25"/>`;
+  // top and side faces
+  g+=`<path d="M${ox+3} ${oy+1}L${ox+D+3} ${oy-D+1}H${ox+W+D-1}L${ox+W-1} ${oy+1}Z" fill="${lite(p.l)}" stroke="${p.d}" stroke-width="2" stroke-linejoin="round"/>`;
+  for(let c=1;c<p.cols;c++)g+=`<path d="M${ox+c*C} ${oy+1}l${D} ${-D}" stroke="${p.d}" stroke-width="1.6"/>`;
+  g+=`<path d="M${ox+W-1} ${oy+1}L${ox+W+D-1} ${oy-D+1}V${oy+H-D-1}L${ox+W-1} ${oy+H-1}Z" fill="url(#${id}s)" stroke="${p.d}" stroke-width="2" stroke-linejoin="round"/>`;
+  for(let r=1;r<p.rows;r++)g+=`<path d="M${ox+W-1} ${oy+r*C}l${D} ${-D}" stroke="${mix(p.d,'#000000',.35)}" stroke-width="1.6"/>`;
+  for(let r=0;r<p.rows;r++)for(let c=0;c<p.cols;c++){const x=ox+c*C+1,y=oy+r*C+1;
+    g+=`<rect x="${x}" y="${y}" width="${C-2}" height="${C-2}" rx="5" fill="url(#${id}${(r+c)%2?'b':'a'})" stroke="${p.d}" stroke-width="2"/><rect x="${x+3.5}" y="${y+3}" width="${C-12}" height="4" rx="2" fill="#fff" opacity=".45"/><rect x="${x+3}" y="${y+C-7.5}" width="${C-8}" height="2.5" rx="1.25" fill="#000" opacity=".12"/>`}
   const fx=ox+W/2,fy=oy+C/2;
-  if(p.crown)g+=`<path d="M${fx-16} ${oy+1}v-14l8 7 8-11 8 11 8-7v14z" fill="#ffc93c" stroke="#b88414" stroke-width="2" stroke-linejoin="round"/>`;
-  g+=`<circle cx="${fx-6}" cy="${fy-3}" r="4.6" fill="#fff"/><circle cx="${fx+6}" cy="${fy-3}" r="4.6" fill="#fff"/><circle cx="${fx-5.4}" cy="${fy-2.6}" r="2.3" fill="#1d1a3a"/><circle cx="${fx+6.6}" cy="${fy-2.6}" r="2.3" fill="#1d1a3a"/>`;
-  g+=`<circle cx="${fx-10}" cy="${fy+4}" r="2.4" fill="#fff" opacity=".45"/><circle cx="${fx+10}" cy="${fy+4}" r="2.4" fill="#fff" opacity=".45"/>`;
+  if(p.crown)g+=`<path d="M${fx-16+D/2} ${oy+1-D/2}v-14l8 7 8-11 8 11 8-7v14z" fill="url(#${id}c)" stroke="#a8740e" stroke-width="2" stroke-linejoin="round"/><circle cx="${fx+D/2}" cy="${oy-14}" r="2.4" fill="#ff5a5f" stroke="#a8740e" stroke-width="1"/><path d="M${fx-12+D/2} ${oy-6}h22" stroke="#fff" stroke-width="2" opacity=".55" stroke-linecap="round"/>`;
+  g+=`<circle cx="${fx-6}" cy="${fy-3}" r="4.8" fill="#fff" stroke="${p.d}" stroke-width=".8"/><circle cx="${fx+6}" cy="${fy-3}" r="4.8" fill="#fff" stroke="${p.d}" stroke-width=".8"/><circle cx="${fx-5.4}" cy="${fy-2.6}" r="2.5" fill="#1d1a3a"/><circle cx="${fx+6.6}" cy="${fy-2.6}" r="2.5" fill="#1d1a3a"/><circle cx="${fx-4.6}" cy="${fy-3.6}" r=".9" fill="#fff"/><circle cx="${fx+7.4}" cy="${fy-3.6}" r=".9" fill="#fff"/>`;
+  g+=`<circle cx="${fx-10}" cy="${fy+4}" r="2.4" fill="#ff8fa3" opacity=".5"/><circle cx="${fx+10}" cy="${fy+4}" r="2.4" fill="#ff8fa3" opacity=".5"/>`;
   g+=mood==='wow'?`<ellipse cx="${fx}" cy="${fy+6}" rx="3.4" ry="4" fill="#1d1a3a"/>`:mood==='hmm'?`<path d="M${fx-5} ${fy+7}q5 -3 10 0" stroke="#1d1a3a" stroke-width="2.2" fill="none" stroke-linecap="round"/>`:`<path d="M${fx-6} ${fy+4}q6 7 12 0" stroke="#1d1a3a" stroke-width="2.4" fill="none" stroke-linecap="round"/>`;
   return `<svg viewBox="0 0 ${vw} ${vh}" width="${vw*s}" height="${vh*s}" role="img" aria-label="${p.name}">${g}</svg>`}
 
@@ -487,15 +501,22 @@ const VOICE='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 0 
 const lockI='<svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2" fill="#fff"/><path d="M8 11V8a4 4 0 0 1 8 0v3" stroke="#fff" stroke-width="2.5" fill="none"/></svg>';
 
 /* ---------- clock ---------- */
-function clockSVG(t,o={}){const help=o.help||0,pl={en:['past','to'],ja:['すぎ','まえ'],ko:['지남','전']}[LANGS[S.lang][0]];let s=`<svg class="clock" viewBox="-24 -24 248 248" role="img" aria-label="Clock showing ${words(t)}" style="display:block;width:100%;height:auto;color:inherit">`;
-  s+='<circle cx="100" cy="106" r="101" fill="rgba(0,0,0,.18)"/><circle cx="100" cy="100" r="101" fill="#1d1a3a"/><circle cx="100" cy="100" r="92" fill="#fffaf0"/>';
+function clockSVG(t,o={}){const u=++UID;const help=o.help||0,pl={en:['past','to'],ja:['すぎ','まえ'],ko:['지남','전']}[LANGS[S.lang][0]];let s=`<svg class="clock" viewBox="-24 -24 248 248" role="img" aria-label="Clock showing ${words(t)}" style="display:block;width:100%;height:auto;color:inherit">`;
+  s+=`<defs><linearGradient id="ckrim${u}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5b5794"/><stop offset=".45" stop-color="#2a2652"/><stop offset="1" stop-color="#110f26"/></linearGradient>
+    <radialGradient id="ckface${u}" cx=".42" cy=".36" r=".75"><stop offset="0" stop-color="#ffffff"/><stop offset=".7" stop-color="#fff8e8"/><stop offset="1" stop-color="#f0e3c4"/></radialGradient>
+    <radialGradient id="ckcap${u}" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#fff3b0"/><stop offset=".5" stop-color="#ffc93c"/><stop offset="1" stop-color="#c78a00"/></radialGradient>
+    <linearGradient id="ckhh${u}" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ff8d90"/><stop offset=".5" stop-color="#ff5a5f"/><stop offset="1" stop-color="#c7262c"/></linearGradient>
+    <linearGradient id="ckmh${u}" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#7aa2ff"/><stop offset=".5" stop-color="#2f6bff"/><stop offset="1" stop-color="#1840b0"/></linearGradient>
+    <filter id="ckds${u}" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="2.5" dy="4" stdDeviation="2.2" flood-color="#000" flood-opacity=".35"/></filter></defs>`;
+  s+=`<ellipse cx="100" cy="112" rx="102" ry="98" fill="rgba(0,0,0,.2)"/><circle cx="100" cy="100" r="103" fill="url(#ckrim${u})"/><circle cx="100" cy="100" r="101" fill="none" stroke="#fff" stroke-opacity=".18" stroke-width="2"/><circle cx="100" cy="100" r="93" fill="#0d0b20"/><circle cx="100" cy="100" r="92" fill="url(#ckface${u})"/><circle cx="100" cy="101.5" r="89" fill="none" stroke="#000" stroke-opacity=".09" stroke-width="5"/>`;
   if(help&1)s+=`<path d="M100 100V8a92 92 0 0 1 0 184z" fill="#dcecff"/><path d="M100 100V8a92 92 0 0 0 0 184z" fill="#ffe2e2"/><text x="146" y="182" font-size="12" font-weight="700" fill="#2f6bff" text-anchor="middle" font-family="Fredoka,'M PLUS Rounded 1c',sans-serif">${pl[0]}</text><text x="54" y="182" font-size="12" font-weight="700" fill="#e0353b" text-anchor="middle" font-family="Fredoka,'M PLUS Rounded 1c',sans-serif">${pl[1]}</text>`;
   for(let i=0;i<60;i++){const a=i*Math.PI/30,f=i%5===0,r1=92,r2=f?80:86;s+=`<line x1="${100+r1*Math.sin(a)}" y1="${100-r1*Math.cos(a)}" x2="${100+r2*Math.sin(a)}" y2="${100-r2*Math.cos(a)}" stroke="#1d1a3a" stroke-width="${f?3.5:1.4}" stroke-linecap="round"/>`}
   for(let n=1;n<=12;n++){const a=n*Math.PI/6;s+=`<text x="${100+66*Math.sin(a)}" y="${100-66*Math.cos(a)+8}" font-size="23" font-weight="700" text-anchor="middle" fill="#1d1a3a" font-family="Fredoka,sans-serif">${n}</text>`}
   if(help&2)for(let k=0;k<12;k++){const a=k*Math.PI/6;s+=`<text x="${100+111*Math.sin(a)}" y="${100-111*Math.cos(a)+4}" font-size="11" font-weight="700" text-anchor="middle" fill="currentColor" font-family="Fredoka,sans-serif">${pad(k*5)}</text>`}
-  s+='<g class="hh" data-hand="h"><line x1="100" y1="112" x2="100" y2="52" stroke="#ff5a5f" stroke-width="11" stroke-linecap="round"/></g>';
-  s+='<g class="mh" data-hand="m"><line x1="100" y1="116" x2="100" y2="22" stroke="#2f6bff" stroke-width="7" stroke-linecap="round"/></g>';
-  s+='<circle cx="100" cy="100" r="8" fill="#1d1a3a"/><circle cx="100" cy="100" r="3.4" fill="#ffd23f"/></svg>';return s}
+  s+=`<g filter="url(#ckds${u})"><g class="hh" data-hand="h"><path d="M94 112L95.5 58Q100 48 104.5 58L106 112Q100 116 94 112Z" fill="url(#ckhh${u})" stroke="#8f1a1f" stroke-width="1.2" stroke-linejoin="round"/><path d="M97.5 104V62" stroke="#fff" stroke-opacity=".45" stroke-width="1.8" stroke-linecap="round"/></g>`;
+  s+=`<g class="mh" data-hand="m"><path d="M96 116L97.6 28Q100 18 102.4 28L104 116Q100 119 96 116Z" fill="url(#ckmh${u})" stroke="#102d80" stroke-width="1.1" stroke-linejoin="round"/><path d="M98.8 108V32" stroke="#fff" stroke-opacity=".45" stroke-width="1.4" stroke-linecap="round"/></g>`;
+  s+=`<circle cx="100" cy="100" r="9" fill="#1d1a3a"/><circle cx="100" cy="100" r="6.5" fill="url(#ckcap${u})"/></g>`;
+  s+='<path d="M30 70A75 75 0 0 1 120 26A85 85 0 0 0 30 70Z" fill="#fff" opacity=".55"/><ellipse cx="62" cy="46" rx="34" ry="13" transform="rotate(-32 62 46)" fill="#fff" opacity=".22"/></svg>';return s}
 function setHands(svg,t){const m=t%60,h=Math.floor(t/60)%12;svg.querySelector('.mh').setAttribute('transform',`rotate(${m*6} 100 100)`);svg.querySelector('.hh').setAttribute('transform',`rotate(${(h+m/60)*30} 100 100)`);svg.setAttribute('aria-label','Clock showing '+words(t))}
 function mountClock(el,t,o){el.innerHTML=clockSVG(t,o);const svg=el.querySelector('svg');setHands(svg,t);return svg}
 function draggable(svg,get,set,snap){let hand=null,last=-1;
@@ -573,8 +594,8 @@ const BADGES=[
   {id:'mic',name:tr('Clear speaker','はなしじょうず','말하기 대장'),d:tr('Say 10 times correctly out loud','こえで 10かい ただしく いう','소리 내어 10번 맞게 말하기'),c:'#ff7a1a',g:'Aa',ok:s=>s.said>=10},
   {id:'captain',name:tr('Clock captain','とけい キャプテン'),d:tr('Get 3 stars on every level','ぜんぶの レベルで ほし 3つ'),c:'#1d1a3a',g:'★',ok:s=>s.stars.every(x=>x>=3)}
 ];
-function medal(b,got){const c=got?b.c:'#9a96ad',fs=b.g.length>2?24:b.g.length>1?30:38;
-  return `<svg viewBox="0 0 100 112" aria-hidden="true"><path d="M30 60l-10 48 16-8 10 12 8-46z" fill="${got?'#ff5a5f':'#bbb'}"/><path d="M70 60l10 48-16-8-10 12-8-46z" fill="${got?'#2f6bff':'#ccc'}"/><circle cx="50" cy="46" r="42" fill="${c}" stroke="#1d1a3a" stroke-width="4"/><circle cx="50" cy="46" r="33" fill="none" stroke="#fff" stroke-width="3" stroke-dasharray="4 5" opacity=".7"/><text x="50" y="${46+fs*.36}" font-size="${fs}" font-weight="700" fill="#fff" text-anchor="middle" font-family="Fredoka,sans-serif">${got?b.g:'?'}</text></svg>`}
+function medal(b,got){const u=++UID;const c=got?b.c:'#9a96ad',fs=b.g.length>2?24:b.g.length>1?30:38;
+  return `<svg viewBox="0 0 100 112" aria-hidden="true"><defs><radialGradient id="mdsh${u}" cx=".35" cy=".3" r=".75"><stop offset="0" stop-color="#fff" stop-opacity=".35"/><stop offset=".55" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".28"/></radialGradient></defs><path d="M30 60l-10 48 16-8 10 12 8-46z" fill="${got?'#ff5a5f':'#bbb'}"/><path d="M70 60l10 48-16-8-10 12-8-46z" fill="${got?'#2f6bff':'#ccc'}"/><circle cx="50" cy="46" r="42" fill="${c}" stroke="#1d1a3a" stroke-width="4"/><circle cx="50" cy="46" r="42" fill="url(#mdsh${u})"/><circle cx="50" cy="46" r="33" fill="none" stroke="#fff" stroke-width="3" stroke-dasharray="4 5" opacity=".7"/><ellipse cx="38" cy="26" rx="18" ry="9" transform="rotate(-25 38 26)" fill="#fff" opacity=".35"/><text x="50" y="${46+fs*.36}" font-size="${fs}" font-weight="700" fill="#fff" text-anchor="middle" font-family="Fredoka,sans-serif">${got?b.g:'?'}</text></svg>`}
 
 /* ---------- state ---------- */
 const def=()=>({stars:[0,0,0,0,0],unlocked:1,total:0,badges:{},best:0,streak:0,sets:0,fast:0,perfect:0,explored:false,sound:true,voice:true,hm:true,hp:false,lang:'en',qw:false,marble:false,mUnl:1,sl:false,slUnl:1,slStars:[0,0,0,0,0],heard:0,said:0,mDone:[],skin:'red',skins:['red'],mSeen:[]});
@@ -940,7 +961,7 @@ function mGrad(id,k){const sk=MSK[k]||MSK.red;return `<${sk.lin?'linearGradient 
 function mBall(k,cx,cy,r,id){const sk=MSK[k]||MSK.red;return `<circle cx="${cx}" cy="${cy}" r="${r}" fill="url(#${id})" stroke="#1d1a3a" stroke-width="1.5"/>${sk.dots?`<circle cx="${cx+r*.3}" cy="${cy+r*.2}" r="${r*.12}" fill="#fff"/><circle cx="${cx-r*.25}" cy="${cy+r*.45}" r="${r*.08}" fill="#fff"/>`:''}<circle cx="${cx-r*.35}" cy="${cy-r*.35}" r="${r*.28}" fill="#fff" opacity=".75"/>`}
 function mIconSkin(k){return `<svg viewBox="0 0 40 40" aria-hidden="true"><defs>${mGrad('ig-'+k,k)}</defs>${mBall(k,20,20,15,'ig-'+k)}</svg>`}
 const WOOD='#a86a32',WD='#5d3a17';
-function mPiece(t,fixed,dir){let s='';const rail=(d,w=9)=>`<path d="${d}" stroke="${WD}" stroke-width="${w+4}" fill="none" stroke-linecap="round"/><path d="${d}" stroke="${fixed?'#8d8aa3':WOOD}" stroke-width="${w}" fill="none" stroke-linecap="round"/>`;
+function mPiece(t,fixed,dir){let s='';const rail=(d,w=9)=>`<path d="${d}" stroke="#000" stroke-opacity=".22" stroke-width="${w+4}" fill="none" stroke-linecap="round" transform="translate(1.5 3.5)"/><path d="${d}" stroke="${WD}" stroke-width="${w+4}" fill="none" stroke-linecap="round"/><path d="${d}" stroke="${fixed?'#8d8aa3':WOOD}" stroke-width="${w}" fill="none" stroke-linecap="round"/><path d="${d}" stroke="${fixed?'#c9c6dc':'#d99b5e'}" stroke-width="${w*.35}" fill="none" stroke-linecap="round" transform="translate(0 ${-w*.22})"/>`;
   if(t==='st')s=rail('M2 45H62');
   else if(t==='cl')s=rail('M41 2V8Q41 45 2 45');
   else if(t==='cr')s=rail('M23 2V8Q23 45 62 45');
@@ -958,14 +979,14 @@ function mPiece(t,fixed,dir){let s='';const rail=(d,w=9)=>`<path d="${d}" stroke
   return s+(fixed?'<circle cx="8" cy="8" r="3.5" fill="#8d8aa3" stroke="#1d1a3a" stroke-width="1.2"/>':'')}
 function mIcon(t){return `<svg viewBox="0 0 64 64" aria-hidden="true">${mPiece(t==='cu'?'cr':FIRSTV[t]||t)}</svg>`}
 function mCell(c,x,y){const X=x*C,Y=y*C;if(!c)return '';const t=c.t;let s='';
-  if(t==='wall')s=`<rect width="64" height="64" fill="#c9773a"/><path d="M0 21H64M0 43H64M20 0V21M44 21V43M20 43V64" stroke="#8a4a1c" stroke-width="2.5"/><rect width="64" height="64" fill="none" stroke="#6b3812" stroke-width="2"/>`;
-  else if(t==='water')s=`<rect width="64" height="64" fill="#3fb6e8"/><path d="M0 14q8-7 16 0t16 0 16 0 16 0M0 38q8-7 16 0t16 0 16 0 16 0" stroke="#bfeaff" stroke-width="3" fill="none"/>`;
-  else if(t==='start')s=`<rect x="6" y="40" width="52" height="16" rx="6" fill="#2f6bff" stroke="#1d1a3a" stroke-width="2.5"/><path d="${MG&&MG.L.dir==='L'?'M40 48H22m6-6-6 6 6 6':'M24 48h18m-6-6 6 6-6 6'}" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/>`;
+  if(t==='wall')s=`<rect width="64" height="64" fill="url(#mwall)"/><path d="M0 21H64M0 43H64M20 0V21M44 21V43M20 43V64" stroke="#8a4a1c" stroke-width="2.5"/><path d="M2 2.5H18M22 23.5H42M2 45.5H18M22 2.5H62M46 23.5H62M22 45.5H62" stroke="#f0a86a" stroke-width="2" opacity=".7"/><rect width="64" height="64" fill="none" stroke="#6b3812" stroke-width="2"/>`;
+  else if(t==='water')s=`<rect width="64" height="64" fill="url(#mwat)"/><path d="M0 14q8-7 16 0t16 0 16 0 16 0M0 38q8-7 16 0t16 0 16 0 16 0" stroke="#bfeaff" stroke-width="3" fill="none"/>`;
+  else if(t==='start')s=`<rect x="7.5" y="43.5" width="52" height="16" rx="6" fill="#000" opacity=".2"/><rect x="6" y="40" width="52" height="16" rx="6" fill="#2f6bff" stroke="#1d1a3a" stroke-width="2.5"/><rect x="11" y="43" width="42" height="3" rx="1.5" fill="#fff" opacity=".35"/><path d="${MG&&MG.L.dir==='L'?'M40 48H22m6-6-6 6 6 6':'M24 48h18m-6-6 6 6-6 6'}" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/>`;
   else if(t==='goal')s=c.bell?`<path d="M18 46c0-18 6-28 14-28s14 10 14 28z" fill="#ffc93c" stroke="#1d1a3a" stroke-width="2.5"/><circle cx="32" cy="50" r="5" fill="#ffc93c" stroke="#1d1a3a" stroke-width="2.5"/><rect x="29" y="11" width="6" height="8" rx="2" fill="#1d1a3a"/><rect x="12" y="44" width="40" height="5" rx="2" fill="#b88414"/>`
     :`<path d="M14 34h36l-5 24H19z" fill="#ff5a5f" stroke="#1d1a3a" stroke-width="2.5"/><path d="M14 34h36" stroke="#fff" stroke-width="3"/><path d="M44 34V8" stroke="#1d1a3a" stroke-width="2.5"/><path d="M44 8l14 5-14 5z" fill="#5cc93b" stroke="#1d1a3a" stroke-width="2"/>`;
   else s=mPiece(t,c.fixed);
   return `<g transform="translate(${X} ${Y})" data-cell="${x},${y}">${s}</g>`}
-function mDraw(){const g=MG.grid,run=MG.running;let s=`<defs>${mGrad('mgb',S.skin)}<linearGradient id="msky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#bfe8ff"/><stop offset="1" stop-color="#fff6d6"/></linearGradient></defs><rect width="512" height="384" fill="url(#msky)"/>`;
+function mDraw(){const g=MG.grid,run=MG.running;let s=`<defs>${mGrad('mgb',S.skin)}<linearGradient id="mwall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d98a4b"/><stop offset="1" stop-color="#b2632b"/></linearGradient><linearGradient id="mwat" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5fcaf2"/><stop offset="1" stop-color="#1f8fca"/></linearGradient><linearGradient id="msky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#bfe8ff"/><stop offset="1" stop-color="#fff6d6"/></linearGradient></defs><rect width="512" height="384" fill="url(#msky)"/>`;
   for(let y=0;y<MH;y++)for(let x=0;x<MW;x++){const c=g[y][x];if(!c&&!run)s+=`<rect x="${x*C+5}" y="${y*C+5}" width="54" height="54" rx="10" fill="rgba(255,255,255,.55)" stroke="#7a86b8" stroke-width="2" stroke-dasharray="6 6"/>`;s+=mCell(c,x,y)}
   const [sx,sy]=mstart(g);s+=`<g id="mball">${mBall(S.skin,sx*C+32,sy*C+31,10,'mgb')}</g>`;
   s+=`<rect id="mhl" width="58" height="58" rx="12" fill="rgba(47,107,255,.12)" stroke-width="4" style="display:none;pointer-events:none"/>`;
