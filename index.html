@@ -217,7 +217,9 @@ label.qwopt{display:flex;gap:8px;align-items:center;justify-content:center;font-
 .mgrid2{display:grid;grid-template-columns:minmax(0,1fr) 270px;gap:20px;align-items:start}
 @media(max-width:860px){.mgrid2{grid-template-columns:minmax(0,1fr)}}
 .mboardw{border:4px solid var(--line);border-radius:20px;overflow:hidden;box-shadow:0 8px 0 var(--line);background:#bfe8ff}
-#mboard{display:block;width:100%;height:auto;touch-action:manipulation;cursor:pointer}
+#mboard{display:block;width:100%;height:auto;touch-action:none;cursor:pointer}
+.mpc{touch-action:none;cursor:grab}
+.mghost{position:fixed;left:0;top:0;z-index:80;pointer-events:none;filter:drop-shadow(0 6px 6px rgba(0,0,0,.35));opacity:.92}.mghost svg{width:100%;height:100%}
 .mmsg{margin-top:16px;text-align:left}.mmsg::after{display:none}
 .mside{display:flex;flex-direction:column;gap:12px;background:var(--card);border:3px solid var(--line);border-radius:22px;padding:14px}
 .mside h3{margin:0;font-size:20px}
@@ -915,13 +917,13 @@ const MSK={red:{n:tr('Red marble','あかい ビー玉','빨간 구슬'),s:[['0'
 const KEYOF=t=>({cl:'cu',cr:'cu',rR:'ra',rL:'ra',sR:'ss',sL:'ss'})[t]||t;
 const TURN={cl:'cr',cr:'cl',rR:'rL',rL:'rR',sR:'sL',sL:'sR'};
 const FIRSTV={cu:'cl',ra:'rR',ss:'sR'};
-const MT={go:tr('Go!','スタート！','출발!'),rem:tr('Remove','とる','빼기'),clr:tr('Clear all','ぜんぶ とる','모두 빼기'),again:tr('Try again','もういちど','다시 해요'),
+const MT={back:tr('Piece back in the box.','パーツを はこに もどしたよ。','조각을 상자에 다시 넣었어요.'),full:tr('That space is taken. Drop it on an empty dashed square.','そこは つかえないよ。からっぽの てんせんの マスに おいてね。','거기는 자리가 없어요. 빈 점선 칸에 놓아요.'),go:tr('Go!','スタート！','출발!'),rem:tr('Remove','とる','빼기'),clr:tr('Clear all','ぜんぶ とる','모두 빼기'),again:tr('Try again','もういちど','다시 해요'),
   levels:tr('Levels','レベル','단계'),next:tr('Next level','つぎの レベル','다음 단계'),newp:tr('New piece!','あたらしい パーツ！','새 조각!'),
   wonp:tr('You won a new piece!','あたらしい パーツを ゲット！','새 조각을 얻었어요!'),wons:tr('You won a new marble!','あたらしい ビー玉を ゲット！','새 구슬을 얻었어요!'),
   lets:tr("Let's go!",'やってみよう！','해 봐요!'),pieces:tr('Your pieces','パーツ','내 조각'),prize:tr('Prize','ごほうび','상품'),inlv:tr('Pieces','パーツ','조각'),
   marbles:tr('Your marbles','ビー玉','내 구슬'),on:tr('Turn on marble run','ビー玉 コロコロを オンにする','구슬 굴리기 켜기'),off:tr('Turn off marble run','ビー玉 コロコロを オフにする','구슬 굴리기 끄기'),
   play:tr('Play marble run','ビー玉 コロコロで あそぶ','구슬 굴리기 하기'),all:tr('You finished every level! Play any level again.','ぜんぶ クリアしたね！ すきな レベルで また あそぼう。','모든 단계를 깼어요! 원하는 단계를 다시 해 봐요.'),
-  tip:tr('Tap a piece, then tap a dotted square. Press Go! when you are ready.','パーツを タップして、てんてんの マスを タップしてね。できたら「スタート！」を おしてね。','조각을 누르고 점선 칸을 눌러요. 준비되면 "출발!"을 눌러요.'),
+  tip:tr('Drag a piece onto a dotted square, or tap the piece and then tap the square. Drag pieces around to move them, or off the board to put them back. Press Go! when you are ready.','パーツを てんてんの マスに ドラッグしてね。タップで おいても いいよ。おいた パーツは ドラッグで うごかせるよ。ボードの そとに だすと もどるよ。できたら「スタート！」を おしてね。','조각을 점선 칸으로 끌어다 놓아요. 눌러서 놓아도 돼요. 놓은 조각은 끌어서 옮기고, 판 밖으로 빼면 돌아가요. 준비되면 "출발!"을 눌러요.'),
   none:tr('No pieces left of that kind.','その パーツは もう ないよ。','그 조각은 더 없어요.'),pick:tr('Pick a piece first.','さきに パーツを えらんでね。','먼저 조각을 골라요.'),
   fixed:tr('That piece is stuck. It is part of the puzzle.','その パーツは うごかせないよ。','그 조각은 움직일 수 없어요.'),turned:tr('Turned!','むきを かえたよ！','방향을 바꿨어요!'),water:tr('Only a bridge can go on water.','みずの うえには はししか おけないよ。','물 위에는 다리만 놓을 수 있어요.'),bronly:tr('Bridges go on water. Tap a water square.','はしは みずの うえに おいてね。みずの マスを タップしてね。','다리는 물 위에 놓아요. 물 칸을 눌러요.'),
   lv:n=>tr('Level '+n,'レベル '+n,n+'단계')};
@@ -966,6 +968,7 @@ function mCell(c,x,y){const X=x*C,Y=y*C;if(!c)return '';const t=c.t;let s='';
 function mDraw(){const g=MG.grid,run=MG.running;let s=`<defs>${mGrad('mgb',S.skin)}<linearGradient id="msky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#bfe8ff"/><stop offset="1" stop-color="#fff6d6"/></linearGradient></defs><rect width="512" height="384" fill="url(#msky)"/>`;
   for(let y=0;y<MH;y++)for(let x=0;x<MW;x++){const c=g[y][x];if(!c&&!run)s+=`<rect x="${x*C+5}" y="${y*C+5}" width="54" height="54" rx="10" fill="rgba(255,255,255,.55)" stroke="#7a86b8" stroke-width="2" stroke-dasharray="6 6"/>`;s+=mCell(c,x,y)}
   const [sx,sy]=mstart(g);s+=`<g id="mball">${mBall(S.skin,sx*C+32,sy*C+31,10,'mgb')}</g>`;
+  s+=`<rect id="mhl" width="58" height="58" rx="12" fill="rgba(47,107,255,.12)" stroke-width="4" style="display:none;pointer-events:none"/>`;
   $('#mboard').innerHTML=s}
 function mTray(){$('#mtray').innerHTML=Object.keys(MG.inv).map(k=>`<button class="mpc${MG.sel===k&&MG.mode==='place'?' on':''}" data-mp="${k}" ${MG.running?'disabled':''} aria-label="${MP[k].n.en}, ${MG.inv[k]} left">${mIcon(k)}<span>${show(MP[k].n)}</span><b>×${MG.inv[k]}</b></button>`).join('');
   $('#mrem').classList.toggle('on',MG.mode==='remove');$$('#mrem,#mreset,#mgo').forEach(b=>b.disabled=MG.running)}
@@ -983,13 +986,40 @@ function mMap(){MG=null;$('#mmap').hidden=false;$('#mplay').hidden=true;$('#mtit
       <div class="mpz"><span>${show(MT.prize)}:</span>${isSkin?mIconSkin(rw.slice(5)):mIcon(rw)}</div>${done[i]?'<span class="mck">✓</span>':''}${lock?`<span class="lock">${lockI}</span>`:''}</button>`}).join('')}</div>
     <h3 style="margin-top:22px">${show(MT.marbles)}</h3><div class="msk">${S.skins.map(k=>`<button class="${S.skin===k?'on':''}" data-skin="${k}" title="${MSK[k].n.en}">${mIconSkin(k)}<span>${show(MSK[k].n)}</span></button>`).join('')}</div>`}
 function mOpen(){header();if(MG)mLoad(MG.i);else mMap()}
-function mClick(e){if(!MG||MG.running)return;const r=$('#mboard').getBoundingClientRect(),x=Math.floor((e.clientX-r.left)/r.width*MW),y=Math.floor((e.clientY-r.top)/r.height*MH);
+function mClick(e){if(!MG||MG.running||performance.now()-MSUPP<400)return;const r=$('#mboard').getBoundingClientRect(),x=Math.floor((e.clientX-r.left)/r.width*MW),y=Math.floor((e.clientY-r.top)/r.height*MH);
   if(x<0||y<0||x>=MW||y>=MH)return;const c=MG.grid[y][x];
   if(MG.mode==='remove'){if(c&&c.placed){MG.inv[KEYOF(c.t)]++;MG.grid[y][x]=c.t==='br'?{t:'water'}:null;tick();mDraw();mTray()}else if(c&&c.fixed)mMsg(MT.fixed);return}
   const onWater=c&&c.t==='water';if(c&&!(onWater&&MG.sel==='br')){if(c.placed&&TURN[c.t]){c.t=TURN[c.t];tick();mDraw();mMsg(MT.turned)}else if(c.fixed)mMsg(MT.fixed);else if(onWater)mMsg(MT.water,1);return}
   if(!c&&MG.sel==='br')return mMsg(MT.bronly,1);
   if(!MG.sel)return mMsg(MT.pick,1);if(!MG.inv[MG.sel])return mMsg(MT.none,1);
   MG.inv[MG.sel]--;MG.grid[y][x]={t:FIRSTV[MG.sel]||MG.sel,placed:1};tone(660,.06,'triangle',.1);mDraw();mTray()}
+
+/* --- drag and drop for marble pieces --- */
+let MDRAG=null,MSUPP=0;
+function mCellAt(cx,cy){const r=$('#mboard').getBoundingClientRect();if(cx<r.left||cx>r.right||cy<r.top||cy>r.bottom)return null;
+  return [Math.min(MW-1,Math.floor((cx-r.left)/r.width*MW)),Math.min(MH-1,Math.floor((cy-r.top)/r.height*MH))]}
+function mCanDrop(k,x,y){const c=MG.grid[y][x];return k==='br'?!!(c&&c.t==='water'):!c}
+function mDragStart(e,src){if(!MG||MG.running||e.button>0)return;
+  let k,t,from=null;
+  if(src==='tray'){const b=e.target.closest('[data-mp]');if(!b)return;k=b.dataset.mp;if(!MG.inv[k])return;t=FIRSTV[k]||k}
+  else{const at=mCellAt(e.clientX,e.clientY);if(!at)return;const c=MG.grid[at[1]][at[0]];if(!c||!c.placed)return;k=KEYOF(c.t);t=c.t;from=at}
+  MDRAG={k,t,from,src,x0:e.clientX,y0:e.clientY,on:false,id:e.pointerId}}
+function mDragMove(e){const d=MDRAG;if(!d||e.pointerId!==d.id)return;
+  if(!d.on){if(Math.hypot(e.clientX-d.x0,e.clientY-d.y0)<8)return;d.on=true;
+    if(d.from){const [fx,fy]=d.from;MG.grid[fy][fx]=d.k==='br'?{t:'water'}:null;mDraw()}
+    const g=document.createElement('div');g.className='mghost';g.innerHTML=`<svg viewBox="0 0 64 64">${mPiece(d.t)}</svg>`;document.body.appendChild(g);d.g=g;tone(520,.05,'triangle',.08)}
+  e.preventDefault();const sz=Math.max(56,$('#mboard').getBoundingClientRect().width/MW);d.g.style.width=d.g.style.height=sz+'px';
+  d.g.style.transform=`translate(${e.clientX-sz/2}px,${e.clientY-sz/2}px)`;
+  const at=mCellAt(e.clientX,e.clientY),hl=$('#mhl');
+  if(at){const ok=mCanDrop(d.k,at[0],at[1]);hl.setAttribute('x',at[0]*C+3);hl.setAttribute('y',at[1]*C+3);hl.setAttribute('stroke',ok?'#2f6bff':'#e8302a');hl.style.display=''}else hl.style.display='none'}
+function mDragEnd(e){const d=MDRAG;if(!d||e.pointerId!==d.id)return;MDRAG=null;if(!d.on)return;
+  MSUPP=performance.now();d.g.remove();
+  if(e.type==='pointercancel'){if(d.from)MG.grid[d.from[1]][d.from[0]]={t:d.t,placed:1};mDraw();mTray();return}
+  const at=mCellAt(e.clientX,e.clientY);
+  if(at&&mCanDrop(d.k,at[0],at[1])){if(d.src==='tray')MG.inv[d.k]--;MG.grid[at[1]][at[0]]={t:d.t,placed:1};MG.sel=d.k;MG.mode='place';tone(660,.06,'triangle',.1)}
+  else if(!at&&d.from){MG.inv[d.k]++;tick();mMsg(MT.back)}
+  else{if(d.from)MG.grid[d.from[1]][d.from[0]]={t:d.t,placed:1};if(at){const c=MG.grid[at[1]][at[0]];mMsg(d.k==='br'?MT.bronly:c&&c.fixed?MT.fixed:c&&c.t==='water'?MT.water:MT.full,1);oops()}}
+  mDraw();mTray()}
 function mPath(r){const P=[],add=(x,y)=>P.push([x,y]);const [sx,sy]=mstart(MG.grid);add(sx*C+32,sy*C+31);
   for(const st of r.steps.slice(1)){const X=st.x*C,Y=st.y*C;
     if(st.k==='roll'||st.k==='fall'||st.k==='land')add(X+32,Y+31);
@@ -1032,7 +1062,9 @@ function mWin(r){const i=MG.i,first=!S.mDone[i];S.mDone[i]=true;S.mUnl=Math.max(
   const btns=[];if(i+1<MLEVELS.length)btns.push([MT.next,()=>mLoad(i+1)]);btns.push([MT.levels,()=>mMap()]);
   setTimeout(()=>{if(MG&&MG.i===i){MG.running=false;mModal(title,body,btns)}},900)}
 function mBind(){$('#mboard').addEventListener('click',mClick);
-  $('#mtray').addEventListener('click',e=>{const b=e.target.closest('[data-mp]');if(!b||!MG)return;MG.sel=b.dataset.mp;MG.mode='place';mTray();say(MP[MG.sel].d,'nar');mMsg(cat(MP[MG.sel].n,tr(': ','：',': '),MP[MG.sel].d))});
+  $('#mboard').addEventListener('pointerdown',e=>mDragStart(e,'board'));$('#mtray').addEventListener('pointerdown',e=>mDragStart(e,'tray'));
+  window.addEventListener('pointermove',mDragMove,{passive:false});window.addEventListener('pointerup',mDragEnd);window.addEventListener('pointercancel',mDragEnd);
+  $('#mtray').addEventListener('click',e=>{const b=e.target.closest('[data-mp]');if(!b||!MG||performance.now()-MSUPP<400)return;MG.sel=b.dataset.mp;MG.mode='place';mTray();say(MP[MG.sel].d,'nar');mMsg(cat(MP[MG.sel].n,tr(': ','：',': '),MP[MG.sel].d))});
   $('#mrem').onclick=()=>{if(!MG)return;MG.mode=MG.mode==='remove'?'place':'remove';mTray()};
   $('#mreset').onclick=()=>{if(!MG)return;for(let y=0;y<MH;y++)for(let x=0;x<MW;x++)if(MG.grid[y][x]&&MG.grid[y][x].placed)MG.grid[y][x]=null;MG.inv={...MG.L.inv};mDraw();mTray()};
   $('#mgo').onclick=mGo;$('#mback').onclick=()=>{if(MG&&!$('#mplay').hidden){MG.running=false;mMap()}else go('home')};
