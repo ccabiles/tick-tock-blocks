@@ -1,7 +1,7 @@
 {
-  "name": "Tick Tock Blocks",
+  "name": "Tick Tock Time",
   "short_name": "Tick Tock",
-  "description": "Learn to tell the time with the Block Pals.",
+  "description": "Learn to tell the time.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

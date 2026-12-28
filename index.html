@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Tick Tock Blocks</title>
+<title>Tick Tock Time</title>
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
 <link rel="icon" href="favicon-16.png" sizes="16x16" type="image/png">
@@ -14,7 +14,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="claude:search" content="A colourful learn-to-tell-the-time game for young children, starring friendly stacked block characters. Kids read analog clocks, match digital times, drag clock hands to set the time, earn stars and unlock achievement badges across five levels from o'clock to every minute. Questions and instructions can be read aloud for children who can't read yet. Can be played in English, Japanese, Korean, or English mixed with Japanese or Korean. Includes an optional marble run puzzle mode where kids place track, curves, loops, dominoes, ramps, trampolines and more to roll a marble to the goal, plus a free-play practice clock that reads the time aloud, and lets families swap in their own photos or drawings for each character. Similar to a clock-reading teaching app or time-telling quiz.">
+<meta name="claude:search" content="A colourful learn-to-tell-the-time game for young children. Kids read analog clocks, match digital times, drag clock hands to set the time, earn stars and unlock achievement badges across five levels from o'clock to every minute. Includes a speak and listen mode with listening and microphone questions, read-aloud instructions for children who can't read yet, and a free-play practice clock. Can be played in English, Japanese, Korean, or English mixed with Japanese or Korean. Similar to a clock-reading teaching app or time-telling quiz.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=M+PLUS+Rounded+1c:wght@500;700&family=Gowun+Dodum&display=swap" rel="stylesheet">
@@ -55,12 +55,6 @@ button:focus-visible,input:focus-visible{outline:4px solid var(--blue);outline-o
 .cta{display:flex;gap:14px;flex-wrap:wrap;margin-top:18px}
 .hp{position:relative;display:flex;flex-direction:column;align-items:center}
 #hclock{width:min(100%,380px);position:relative;z-index:1}
-.ground{display:flex;align-items:flex-end;justify-content:center;gap:clamp(4px,2vw,18px);margin-top:-46px;position:relative;z-index:2;flex-wrap:nowrap}
-.ground::after{content:"";position:absolute;left:-6%;right:-6%;bottom:-6px;height:22px;border-radius:50%;background:rgba(0,0,0,.14);z-index:-1}
-.ground button{background:none;border:0;padding:0}
-.ground svg{display:block;max-width:100%;height:auto}
-.bob{animation:bob 2.6s ease-in-out infinite}
-.bob:nth-child(2){animation-delay:.3s}.bob:nth-child(3){animation-delay:.6s}.bob:nth-child(4){animation-delay:.9s}.bob:nth-child(5){animation-delay:1.2s}
 @keyframes bob{50%{transform:translateY(-8px)}}
 @media(max-width:760px){.hero{grid-template-columns:minmax(0,1fr)}.hp{order:-1}}
 
@@ -69,6 +63,7 @@ button:focus-visible,input:focus-visible{outline:4px solid var(--blue);outline-o
 .band.ink{background:var(--blue);color:#fff}
 .band.ink h2{color:#fff}
 .levels{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:18px;margin-top:10px}
+.lvclk{width:108px;margin:10px auto 0}
 .lv{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;padding:0 14px 18px;border-radius:24px;border:3px solid var(--line);background:var(--card);box-shadow:0 7px 0 var(--line),0 16px 24px rgba(0,0,0,.12);overflow:hidden;transition:transform .12s}
 .lv:hover{transform:translateY(-4px)}
 .lv .top-c{align-self:stretch;margin:0 -14px 4px;height:120px;display:flex;align-items:flex-end;justify-content:center;padding-bottom:6px}
@@ -194,10 +189,10 @@ footer{padding:22px 18px 40px;text-align:center;color:var(--soft);font-size:14px
 @keyframes fall{to{transform:translateY(105vh) rotate(720deg)}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 .view{padding-bottom:40px}
-.mb{background:#14a3a3;color:#fff}
+.mbw{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:center}
+@media(max-width:760px){.mbw{grid-template-columns:minmax(0,1fr)}}
 .slb{background:#e8458b;color:#fff}.slb h2{color:#fff}
 div.rst{text-align:center;margin-top:18px}.rstq{max-width:34em;margin:10px auto;background:var(--card);border:3px solid var(--line);border-radius:22px;padding:14px 18px;box-shadow:0 6px 0 var(--line);font-weight:600}.btn.red{background:#e8302a;color:#fff}
-label.qwopt{display:flex;gap:8px;align-items:center;justify-content:center;font-weight:600;margin:14px 0 4px;color:var(--soft)}
 #slart{display:flex;justify-content:center;gap:24px}#slart .bub2{width:150px;height:150px;border-radius:50%;background:#fff;border:3px solid var(--line);box-shadow:0 7px 0 var(--line);display:grid;place-items:center;color:#e8458b}#slart .bub2 svg{width:90px;height:90px}#slart .bub2:last-child{color:#2f6bff}
 .sl-ear{display:flex;justify-content:center;margin:8px 0 16px}.sl-ear .btn{display:inline-flex;align-items:center;gap:10px;font-size:22px;padding:14px 26px}.sl-ear svg{width:40px;height:40px}
 .sl-dig{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px;max-width:640px;margin:0 auto}.sl-dig .opt{font-size:34px;width:100%}
@@ -209,40 +204,6 @@ label.qwopt{display:flex;gap:8px;align-items:center;justify-content:center;font-
 .sl-st{font-size:20px;font-weight:700;text-align:center;min-height:1.6em;max-width:22em}.sl-st.go{color:#0fa36b}.sl-st.bad{color:#d62a2f}
 .sl-alt{display:flex;gap:18px;flex-wrap:wrap;justify-content:center}
 .sl-lg{display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:center;font-weight:700}.sl-lg .chip.on{background:#2f6bff;color:#fff}.mb h2{color:#fff}
-.mbw{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:center}
-#mbandart svg{display:block;width:100%;height:auto;background:#bfe8ff;border-radius:20px;border:3px solid var(--line)}
-@media(max-width:760px){.mbw{grid-template-columns:minmax(0,1fr)}}
-.mlv{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:14px;margin-top:8px}
-.mlc{position:relative;text-align:left;display:flex;flex-direction:column;gap:6px;padding:14px;border-radius:20px;border:3px solid var(--line);background:var(--card);box-shadow:0 6px 0 var(--line)}
-.mlc.locked{filter:grayscale(1);opacity:.6}.mlc.done{background:light-dark(#e6f9ec,#1f3b2c)}
-.mlc h3{font-size:20px;margin:0}.mlc small{color:var(--soft)}
-.mli{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
-.mi{position:relative;width:40px;height:40px;background:#bfe8ff;border-radius:10px;border:2px solid var(--line)}.mi svg{width:100%;height:100%;display:block}
-.mi em{position:absolute;top:-9px;right:-12px;background:var(--coral);color:#fff;font-style:normal;font-size:10px;font-weight:700;padding:1px 5px;border-radius:99px;border:2px solid var(--line)}
-.mpz{display:flex;align-items:center;gap:6px;font-size:14px;color:var(--soft)}.mpz svg{width:34px;height:34px;background:#bfe8ff;border-radius:8px}
-.mck{position:absolute;top:8px;right:12px;font-size:24px;color:var(--yes);font-weight:700}
-.msk{display:flex;flex-wrap:wrap;gap:10px}
-.msk button{display:flex;align-items:center;gap:8px;padding:6px 14px 6px 6px;border-radius:99px;border:3px solid var(--line);background:var(--card);min-height:48px;font-weight:600}
-.msk button.on{background:var(--blue);color:#fff}.msk svg{width:34px;height:34px}
-.mgrid2{display:grid;grid-template-columns:minmax(0,1fr) 270px;gap:20px;align-items:start}
-@media(max-width:860px){.mgrid2{grid-template-columns:minmax(0,1fr)}}
-.mboardw{border:4px solid var(--line);border-radius:20px;overflow:hidden;box-shadow:0 8px 0 var(--line);background:#bfe8ff}
-#mboard{display:block;width:100%;height:auto;touch-action:none;cursor:pointer}
-.mpc{touch-action:none;cursor:grab}
-.mghost{position:fixed;left:0;top:0;z-index:80;pointer-events:none;filter:drop-shadow(0 6px 6px rgba(0,0,0,.35));opacity:.92}.mghost svg{width:100%;height:100%}
-.mmsg{margin-top:16px;text-align:left}.mmsg::after{display:none}
-.mside{display:flex;flex-direction:column;gap:12px;background:var(--card);border:3px solid var(--line);border-radius:22px;padding:14px}
-.mside h3{margin:0;font-size:20px}
-.mtray{display:grid;grid-template-columns:repeat(auto-fill,minmax(105px,1fr));gap:8px}
-.mpc{display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 4px;border-radius:16px;border:3px solid var(--line);background:var(--bg2);font-size:14px;font-weight:600;line-height:1.2;text-align:center}
-.mpc svg{width:50px;height:50px;background:#bfe8ff;border-radius:10px}.mpc b{font-size:18px}
-.mpc.on{background:var(--blue);color:#fff;outline:3px solid var(--blue);outline-offset:2px}.mpc:disabled,.mside .btn:disabled{opacity:.5}
-.mtools{display:flex;gap:8px;flex-wrap:wrap}#mrem.on{background:var(--coral);color:#fff}
-.mmodal{position:fixed;inset:0;background:rgba(20,16,50,.55);display:grid;place-items:center;z-index:70;padding:16px}
-.mcard{background:var(--card);border:4px solid var(--line);border-radius:26px;padding:22px;max-width:480px;width:100%;box-shadow:0 10px 0 var(--line);text-align:center;max-height:90vh;overflow:auto}
-.mprev{display:flex;gap:14px;align-items:center;text-align:left;background:var(--bg2);border-radius:18px;padding:12px;margin:10px 0}
-.mprev svg{width:90px;height:90px;flex:none;background:#bfe8ff;border-radius:14px;border:3px solid var(--line)}.mprev h3{margin:0 0 4px}.mprev p{margin:0;font-size:16px}
-.mwon{font-weight:700;font-size:20px;margin:6px 0}
 .jp{display:block;font-size:.72em;font-weight:600;opacity:.88;line-height:1.3;margin-top:3px}
 .chip .jp,.btn .jp,.ctrl .jp,.tog .jp,.nm .jp,.link .jp,small .jp,.streak .jp,#pn .jp{display:inline;margin:0 0 0 6px;font-size:.82em}
 .opt .jp{display:block;margin:2px 0 0}
@@ -253,11 +214,10 @@ label.qwopt{display:flex;gap:8px;align-items:center;justify-content:center;font-
 </head>
 <body>
 <header class="top">
-  <button class="logo" data-go="home" aria-label="Tick Tock Blocks home"><span id="logo"></span>Tick Tock Blocks</button>
+  <button class="logo" data-go="home" aria-label="Tick Tock Time home"><span id="logo"></span>Tick Tock Time</button>
   <nav class="nav">
     <div class="langs" role="group" aria-label="Language / ことば / 언어"><button data-lang="en">EN</button><button data-lang="ja" lang="ja">日本語</button><button data-lang="ko" lang="ko">한국어</button><button data-lang="mix">EN + 日本語</button><button data-lang="mixko">EN + 한국어</button></div>
     <button class="chip" data-go="learn" data-t="learn">Practice clock</button>
-    <button class="chip" data-go="marble" id="mchip" hidden><span data-t="mrun">Marble run</span></button>
     <button class="chip" data-go="speak" id="schip" hidden><span data-t="slrun">Speak &amp; listen</span></button>
     <button class="chip" data-go="badges"><span id="bico"></span><span data-t="badges">Badges</span> <b id="bc">0</b></button>
     <span class="chip" title="Stars collected"><span id="sico"></span><b id="sc">0</b></span>
@@ -270,7 +230,7 @@ label.qwopt{display:flex;gap:8px;align-items:center;justify-content:center;font-
 <section id="home" class="view">
   <div class="hero">
     <div>
-      <h1 data-t="h1">Learn to tell the time with the Block Pals</h1>
+      <h1 data-t="h1">Learn to tell the time</h1>
       <p data-t="hp">Read the clock, move the hands, match analog to digital. Every right answer earns a star, and stars unlock badges.</p>
       <div class="cta">
         <button class="btn" id="go" data-t="go">Let's play!</button>
@@ -280,7 +240,6 @@ label.qwopt{display:flex;gap:8px;align-items:center;justify-content:center;font-
     </div>
     <div class="hp">
       <div id="hclock" aria-label="Clock showing the time right now"></div>
-      <div class="ground" id="hpals"></div>
     </div>
   </div>
   <div class="band">
@@ -288,7 +247,6 @@ label.qwopt{display:flex;gap:8px;align-items:center;justify-content:center;font-
       <h2 data-t="adv">Your clock adventure</h2>
       <p style="color:var(--soft)" data-t="advp">Get 5 right in a round to unlock the next level. Get all 10 for three stars.</p>
       <div class="levels" id="levels"></div>
-      <label class="qwopt"><input type="checkbox" class="qwt"> <span data-t="qwt">Grown-ups: use “half past”, “quarter past” and “quarter to”</span></label>
       <button class="link" id="unlock" data-t="unlock">Grown-ups: unlock all levels</button>
       <div class="rst"><button class="link rst-open" data-t="rst">Grown-ups: reset all progress</button>
         <div class="rstq" hidden role="alertdialog"><p data-t="rstq">Start again from the beginning?</p>
@@ -303,22 +261,7 @@ label.qwopt{display:flex;gap:8px;align-items:center;justify-content:center;font-
       <div id="slart" aria-hidden="true"></div>
     </div>
   </div>
-  <div class="band mb">
-    <div class="wrap mbw">
-      <div><h2 data-t="mrun">Marble run</h2><p data-t="mrunp">Build a track so the marble reaches the goal.</p>
-        <div class="cta"><button class="btn blue" id="mtog"></button><button class="btn" id="mplayb" hidden></button></div></div>
-      <div id="mbandart"></div>
-    </div>
-  </div>
-  <div class="band ink">
-    <div class="wrap">
-      <h2 data-t="meet">Meet the Block Pals</h2>
-      <p style="max-width:44em" data-t="meetp">Tap a colour to paint a character. Want different characters? Tap <b>Add picture</b> to use a photo of a favourite toy or your own drawing, and type a new name. Tap <b>Hear me</b> to meet each voice, and choose a different one if you like. Pictures stay in this browser on this device.</p>
-      <p id="pmsg" role="status" aria-live="polite" style="font-weight:700;min-height:1.5em"></p>
-      <div class="meetg" id="meet"></div>
-    </div>
-  </div>
-  <footer data-t="foot">Progress is saved in this browser. Tick Tock Blocks and its Block Pals are original characters made for this page. Pictures you add stay on this device.</footer>
+  <footer data-t="foot">Progress is saved in this browser.</footer>
 </section>
 
 <section id="play" class="view wrap" hidden>
@@ -351,8 +294,6 @@ label.qwopt{display:flex;gap:8px;align-items:center;justify-content:center;font-
         </div>
         <div class="tog">
           <label><input type="checkbox" id="hm"> <span data-t="hm">Minute numbers</span></label>
-          <label><input type="checkbox" id="hp"> <span data-t="hpt">Past and to</span></label>
-          <label><input type="checkbox" class="qwt"> <span data-t="qwts">Half past and quarter words</span></label>
         </div>
         <div class="ltip"><div id="lpal"></div><div class="bubble" id="ltip"></div></div>
       </div>
@@ -365,18 +306,6 @@ label.qwopt{display:flex;gap:8px;align-items:center;justify-content:center;font-
   <p id="slhow" style="font-size:19px;font-weight:600"></p>
   <p class="bubble" id="slnote" style="max-width:46em"></p>
   <div class="levels" id="sllevels"></div>
-</section>
-<section id="marble" class="view wrap" hidden>
-  <div class="pbar"><button class="btn alt sm" id="mback" data-t="exit">Exit</button><h2 id="mtitle" style="margin:0;font-size:clamp(22px,3.5vw,30px)"></h2></div>
-  <div id="mmap"></div>
-  <div id="mplay" hidden>
-    <div class="mgrid2">
-      <div><div class="mboardw"><svg id="mboard" viewBox="0 0 512 384" role="img" aria-label="Marble run board"></svg></div><p class="bubble mmsg" id="mmsg" aria-live="polite"></p></div>
-      <div class="mside"><h3 data-t="mpcs">Your pieces</h3><div id="mtray" class="mtray"></div>
-        <div class="mtools"><button class="btn alt sm" id="mrem" data-t="mrem">Remove</button><button class="btn alt sm" id="mreset" data-t="mclr">Clear all</button></div>
-        <button class="btn" id="mgo" data-t="mgo">Go!</button></div>
-    </div>
-  </div>
 </section>
 
 <section id="badges" class="view wrap" hidden>
@@ -391,7 +320,6 @@ label.qwopt{display:flex;gap:8px;align-items:center;justify-content:center;font-
 </section>
 </main>
 
-<div id="mmodal" class="mmodal" hidden role="dialog" aria-modal="true"><div class="mcard"><div id="mmbody"></div><div class="next" id="mmbtns"></div></div></div>
 <div id="toast" role="status" aria-live="polite"></div>
 
 <script>
@@ -411,15 +339,13 @@ function show(o){if(o==null)return '';if(typeof o==='string')return o;const L=LA
 const cat=(...a)=>{const j=l=>a.map(x=>typeof x==='string'?x:x[l]).join('');return tr(j('en'),j('ja'),j('ko'))};
 const T={rst:tr('Grown-ups: reset all progress','おとなの かたへ：きろくを ぜんぶ リセット','어른용: 기록 모두 지우기'),rstq:tr('Start again from the beginning? This clears all stars, badges, levels, marble run pieces and marbles. Pictures, names, colours and settings are kept.','さいしょから やりなおしますか？ ほし、バッジ、レベル、ビー玉コロコロの パーツと ビー玉が ぜんぶ きえます。しゃしん、なまえ、いろ、せっていは そのままです。','처음부터 다시 할까요? 별, 배지, 단계, 구슬 굴리기 조각과 구슬이 모두 지워져요. 사진, 이름, 색깔, 설정은 그대로예요.'),rsty:tr('Yes, reset everything','はい、ぜんぶ リセット','네, 모두 지울게요'),rstn:tr('Cancel','やめる','취소'),qwt:tr('Grown-ups: use “half past”, “quarter past” and “quarter to”','おとなの かたへ：「〜じはん」を つかう','어른용: "반"이라는 말 쓰기'),qwts:tr('“Half past” and “quarter” words','「はん」を つかう','"반"이라는 말 쓰기'),
   learn:tr('Practice clock','れんしゅう どけい'),badges:tr('Badges','バッジ'),
-  h1:tr('Learn to tell the time with the Block Pals','ブロックの なかまと とけいを よもう'),
+  h1:tr('Learn to tell the time','とけいを よもう','시계 보는 법을 배워요'),
   hp:tr('Read the clock, move the hands, match analog to digital. Every right answer earns a star, and stars unlock badges.','とけいを よんだり、はりを うごかしたり、アナログと デジタルを くらべたり しよう。せいかいすると ほしが もらえて、ほしを あつめると バッジが もらえるよ。'),
   go:tr("Let's play!",'あそぼう！'),listen:tr('Listen','きいてね'),
   adv:tr('Your clock adventure','とけいの ぼうけん'),
   advp:tr('Get 5 right in a round to unlock the next level. Get all 10 for three stars.','5もん せいかいすると つぎの レベルが ひらくよ。10もん ぜんぶ せいかいで ほし 3つ！'),
   unlock:tr('Grown-ups: unlock all levels','おとなの かたへ：すべての レベルを ひらく'),
-  meet:tr('Meet the Block Pals','ブロックの なかまたち'),
-  meetp:tr('Tap a colour to paint a character. Want different characters? Tap <b>Add picture</b> to use a photo of a favourite toy or your own drawing, and type a new name. Tap <b>Hear me</b> to meet each voice, and choose a different one if you like. Pictures stay in this browser on this device.','いろを タップして キャラクターを ぬってね。<b>しゃしんを いれる</b> で、すきな おもちゃの しゃしんや じぶんで かいた えも つかえるよ。なまえも かえられるよ。<b>こえを きく</b> で こえを きいて、すきな こえを えらんでね。しゃしんは この ブラウザだけに ほぞんされます。'),
-  foot:tr('Progress is saved in this browser. Tick Tock Blocks and its Block Pals are original characters made for this page. Pictures you add stay on this device.','きろくは この ブラウザに ほぞんされます。Tick Tock Blocks と ブロックの なかまたちは この ページの オリジナル キャラクターです。いれた しゃしんは この きかいだけに のこります。'),
+  foot:tr('Progress is saved in this browser.','きろくは この ブラウザに ほぞんされます。','기록은 이 브라우저에 저장돼요.'),
   exit:tr('Exit','おわる'),
   lp:tr('Drag the hands round the clock. Watch the digital time change, and tap the speaker to hear it.','とけいの はりを うごかしてね。デジタルの じかんも かわるよ。スピーカーを タップすると じかんを よんでくれるよ。'),
   hour:tr('Hour','じかん'),m5:tr('5 minutes','5ふん'),m1:tr('1 minute','1ぷん'),now:tr('Time now','いまの じかん'),
@@ -434,19 +360,15 @@ const nx=t=>(Math.floor(t/60)+1)%12||12;
 const digital=t=>hr(t)+':'+pad(t%60);
 const TENS={2:'twenty',3:'thirty',4:'forty',5:'fifty'};
 const mw=m=>m<10?'oh '+NW[m]:m<=20?NW[m]:TENS[Math.floor(m/10)]+(m%10?'-'+NW[m%10]:'');
-const qw=(on,off)=>({get en(){return (S.qw?on:off).en},get ja(){return (S.qw?on:off).ja},get ko(){return (S.qw?on:off).ko}});
+
 function words(t){const m=t%60,h=hr(t),n=nx(t);
   if(m===0)return h+" o'clock";
-  if(!S.qw)return NW[h]+' '+mw(m);
-  if(m===30)return 'half past '+h;
-  if(m===15)return 'quarter past '+h;
-  if(m===45)return 'quarter to '+n;
-  if(m<30)return m%5?NW[m]+(m===1?' minute':' minutes')+' past '+h:NW[m]+' past '+h;
-  const r=60-m;return r%5?NW[r]+(r===1?' minute':' minutes')+' to '+n:NW[r]+' to '+n}
+  return NW[h]+' '+mw(m);}
 const fun=m=>m+([2,5,7,9].includes(m%10)?'ふん':'ぷん');
-function jaW(t){const m=t%60,h=hr(t);return m===0?h+'じ':m===30&&S.qw?h+'じはん':h+'じ '+fun(m)}
-function koW(t){const m=t%60,h=hr(t);return m===0?h+'시':m===30&&S.qw?h+'시 반':h+'시 '+m+'분'}
+function jaW(t){const m=t%60,h=hr(t);return m===0?h+'じ':h+'じ '+fun(m)}
+function koW(t){const m=t%60,h=hr(t);return m===0?h+'시':h+'시 '+m+'분'}
 const TW=t=>tr(words(t),jaW(t),koW(t));
+const capW=t=>{const w=words(t);return w[0].toUpperCase()+w.slice(1)};
 function explain(t){const m=t%60,h=hr(t),n=nx(t);
   const sh=m===0?'The short hand points right at '+h:'The short hand is between '+h+' and '+n;
   const lh=m===0?'the long hand points up at 12':m%5===0?'the long hand points at '+(m/5)+', which means '+m+' minutes':'the long hand is '+m+' little ticks round';
@@ -456,51 +378,27 @@ function explain(t){const m=t%60,h=hr(t),n=nx(t);
 function jaSpeech(x){return x.replace(/<[^>]+>/g,'').replace(/（[^）]*）/g,'').replace(/(\d+)じはん/g,'$1時半').replace(/(\d+)じ (\d+)(ふん|ぷん)/g,'$1時$2分').replace(/(\d+)じ(?![か])/g,'$1時').replace(/(\d+)(ふん|ぷん)/g,'$1分')}
 
 /* ---------- characters ---------- */
-const PALS={
-  doz:{name:'Doz',cols:3,rows:4,c:'#14a3a3',l:'#2fc2c0',d:'#0a6b6b',crown:1,role:tr("O'clock",'ちょうど'),blurb:tr("Twelve blocks, one for every hour. {n} rules the top of the clock and loves o'clock.",'12この ブロック、1じかんに 1つずつ。{n}は とけいの てっぺんが だいすき。')},
-  hal:{name:'Hal',cols:1,rows:2,c:'#ff8a3d',l:'#ffb26b',d:'#bf5612',role:qw(tr('Half past','はん'),tr('Thirty','30ぷん','30분')),blurb:qw(tr('Two blocks, two halves. When the long hand drops to 6, {n} shouts "half past!"','2この ブロックで はんぶんこ。ながい はりが 6に きたら、{n}が「はん！」って いうよ。'),tr('Two blocks, two halves. When the long hand drops to 6, {n} shouts "thirty!"','2この ブロックで はんぶんこ。ながい はりが 6に きたら、{n}が「30ぷん！」って いうよ。','블록 2개, 반씩 둘. 긴바늘이 6으로 내려오면 {n}이(가) "30분!" 하고 외쳐요.'))},
-  quad:{name:'Quad',cols:2,rows:2,c:'#e84393',l:'#ff6fb1',d:'#9c1d60',role:qw(tr('Quarters','15ふん と 45ふん'),tr('Fifteens','15ふん と 45ふん','15분과 45분')),blurb:qw(tr('Four blocks make four quarters. {n} knows quarter past and quarter to.','4この ブロックで とけいを 4つに わけるよ。{n}は 15ふんと 45ふんが とくい。'),tr('Four blocks split the clock into four parts. {n} knows 15, 30 and 45 minutes.','4この ブロックで とけいを 4つに わけるよ。{n}は 15ふんと 45ふんが とくい。','블록 4개가 시계를 네 부분으로 나눠요. {n}은(는) 15분, 30분, 45분을 잘 알아요.'))},
-  fifi:{name:'Fifi',cols:1,rows:5,c:'#7b5cff',l:'#9f88ff',d:'#4a2fc4',role:tr('Fives','5ずつ'),blurb:tr('A tower of five who counts round the clock in fives: 5, 10, 15, 20...','5この ブロックの タワー。5、10、15、20… と 5ずつ かぞえるよ。')},
-  pip:{name:'Pip',cols:1,rows:1,c:'#5cc93b',l:'#7fe05f',d:'#337f1c',role:tr('Minutes','1ぷん'),blurb:tr('One small block, one minute at a time. {n} spots every single tick.','ちいさな 1この ブロック。{n}は めもりを 1つずつ みつけるよ。')}
-};
-const PK='ttb-pictures-v1',esc=v=>String(v).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
-let PICS={pics:{},names:{},colors:{},voices:{},vja:{},vko:{}};
-const SW=[[tr('red','あか'),'#e8302a'],[tr('orange','オレンジ'),'#ff8a1f'],[tr('yellow','きいろ'),'#ffd21f'],[tr('green','みどり'),'#3fbf3f'],[tr('blue','あお'),'#2f7bff'],[tr('purple','むらさき'),'#8a4fe0'],[tr('pink','ピンク'),'#ff5fa8'],[tr('brown','ちゃいろ'),'#9b6a3c'],[tr('grey','はいいろ'),'#9a9aa8'],[tr('white','しろ'),'#f4f4f4']];
-const okHex=v=>/^#[0-9a-f]{6}$/i.test(v||'');
+const esc=v=>String(v).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 function mix(h,t,a){const n=parseInt(h.slice(1),16),r=n>>16,g=n>>8&255,b=n&255,x=parseInt(t.slice(1),16);return '#'+[r,g,b].map((c,i)=>{const o=(x>>(16-8*i))&255;return Math.round(c+(o-c)*a).toString(16).padStart(2,'0')}).join('')}
-function tint(k){const h=PICS.colors[k];return okHex(h)?{c:h,l:mix(h,'#ffffff',.3),d:mix(h,'#000000',.42)}:{}}
-const col=k=>okHex(PICS.colors[k])?PICS.colors[k]:PALS[k].c;
-function applyNames(){for(const k in PALS){const p=PALS[k];p.def=p.def||p.name;const raw=(PICS.names[k]||'').trim()||p.def;p.raw=raw;p.name=esc(raw)}}
-function savePics(){try{localStorage.setItem(PK,JSON.stringify(PICS));return true}catch(e){return false}}
-const blurb=k=>{const p=PALS[k];return tr(p.blurb.en.replace('{n}',p.name),p.blurb.ja.replace('{n}',p.name),p.blurb.ko.replace('{n}',p.name))};
 let UID=0;
-function pal(k,mood='happy',s=1){const ph=PICS.pics[k];
-  if(ph&&/^data:image\/(png|jpeg|webp);base64,/.test(ph)){const w=100,h=120;return `<svg viewBox="0 0 ${w} ${h}" width="${w*s}" height="${h*s}" role="img" aria-label="${PALS[k].name}"><image href="${ph}" x="0" y="0" width="${w}" height="${h}" preserveAspectRatio="xMidYMax meet"/></svg>`}
-  const p={...PALS[k],...tint(k)},C=26,D=7,ox=18,oy=(p.crown?22:10)+D,W=p.cols*C,H=p.rows*C,vw=W+ox*2+D,vh=oy+H+14;
-  const id='pg'+(++UID),lite=c=>mix(c,'#ffffff',.45),dark=c=>mix(c,'#000000',.18);
-  let g=`<defs><linearGradient id="${id}a" x1="0" y1="0" x2=".35" y2="1"><stop offset="0" stop-color="${lite(p.c)}"/><stop offset=".55" stop-color="${p.c}"/><stop offset="1" stop-color="${dark(p.c)}"/></linearGradient>
-    <linearGradient id="${id}b" x1="0" y1="0" x2=".35" y2="1"><stop offset="0" stop-color="${lite(p.l)}"/><stop offset=".55" stop-color="${p.l}"/><stop offset="1" stop-color="${dark(p.l)}"/></linearGradient>
-    <linearGradient id="${id}s" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="${p.d}"/><stop offset="1" stop-color="${mix(p.d,'#000000',.3)}"/></linearGradient>
-    <radialGradient id="${id}g" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#000" stop-opacity=".32"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
-    <linearGradient id="${id}c" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe680"/><stop offset=".6" stop-color="#ffc93c"/><stop offset="1" stop-color="#d99a12"/></linearGradient></defs>`;
-  g+=`<ellipse cx="${ox+W/2+D/2}" cy="${oy+H+8}" rx="${W/2+14}" ry="6" fill="url(#${id}g)"/>`;
-  const ay=oy+Math.min(1,p.rows-1)*C+C/2, up=mood==='wow'?-16:-8, lup=mood==='wow'?-16:4;
-  const limb=(d)=>`<path d="${d}" stroke="${mix(p.d,'#000000',.2)}" stroke-width="7" stroke-linecap="round"/><path d="${d}" stroke="${p.d}" stroke-width="4.5" stroke-linecap="round"/>`;
-  g+=limb(`M${ox+2} ${ay}l-13 ${lup}`)+limb(`M${ox+W+D-3} ${ay-D/2}l13 ${up}`);
-  g+=`<rect x="${ox+W*.28-7}" y="${oy+H-3}" width="14" height="11" rx="5" fill="${p.d}"/><rect x="${ox+W*.28-5}" y="${oy+H-2}" width="10" height="3" rx="1.5" fill="#fff" opacity=".25"/><rect x="${ox+W*.72-7}" y="${oy+H-3}" width="14" height="11" rx="5" fill="${p.d}"/><rect x="${ox+W*.72-5}" y="${oy+H-2}" width="10" height="3" rx="1.5" fill="#fff" opacity=".25"/>`;
-  // top and side faces
-  g+=`<path d="M${ox+3} ${oy+1}L${ox+D+3} ${oy-D+1}H${ox+W+D-1}L${ox+W-1} ${oy+1}Z" fill="${lite(p.l)}" stroke="${p.d}" stroke-width="2" stroke-linejoin="round"/>`;
-  for(let c=1;c<p.cols;c++)g+=`<path d="M${ox+c*C} ${oy+1}l${D} ${-D}" stroke="${p.d}" stroke-width="1.6"/>`;
-  g+=`<path d="M${ox+W-1} ${oy+1}L${ox+W+D-1} ${oy-D+1}V${oy+H-D-1}L${ox+W-1} ${oy+H-1}Z" fill="url(#${id}s)" stroke="${p.d}" stroke-width="2" stroke-linejoin="round"/>`;
-  for(let r=1;r<p.rows;r++)g+=`<path d="M${ox+W-1} ${oy+r*C}l${D} ${-D}" stroke="${mix(p.d,'#000000',.35)}" stroke-width="1.6"/>`;
-  for(let r=0;r<p.rows;r++)for(let c=0;c<p.cols;c++){const x=ox+c*C+1,y=oy+r*C+1;
-    g+=`<rect x="${x}" y="${y}" width="${C-2}" height="${C-2}" rx="5" fill="url(#${id}${(r+c)%2?'b':'a'})" stroke="${p.d}" stroke-width="2"/><rect x="${x+3.5}" y="${y+3}" width="${C-12}" height="4" rx="2" fill="#fff" opacity=".45"/><rect x="${x+3}" y="${y+C-7.5}" width="${C-8}" height="2.5" rx="1.25" fill="#000" opacity=".12"/>`}
-  const fx=ox+W/2,fy=oy+C/2;
-  if(p.crown)g+=`<path d="M${fx-16+D/2} ${oy+1-D/2}v-14l8 7 8-11 8 11 8-7v14z" fill="url(#${id}c)" stroke="#a8740e" stroke-width="2" stroke-linejoin="round"/><circle cx="${fx+D/2}" cy="${oy-14}" r="2.4" fill="#ff5a5f" stroke="#a8740e" stroke-width="1"/><path d="M${fx-12+D/2} ${oy-6}h22" stroke="#fff" stroke-width="2" opacity=".55" stroke-linecap="round"/>`;
-  g+=`<circle cx="${fx-6}" cy="${fy-3}" r="4.8" fill="#fff" stroke="${p.d}" stroke-width=".8"/><circle cx="${fx+6}" cy="${fy-3}" r="4.8" fill="#fff" stroke="${p.d}" stroke-width=".8"/><circle cx="${fx-5.4}" cy="${fy-2.6}" r="2.5" fill="#1d1a3a"/><circle cx="${fx+6.6}" cy="${fy-2.6}" r="2.5" fill="#1d1a3a"/><circle cx="${fx-4.6}" cy="${fy-3.6}" r=".9" fill="#fff"/><circle cx="${fx+7.4}" cy="${fy-3.6}" r=".9" fill="#fff"/>`;
-  g+=`<circle cx="${fx-10}" cy="${fy+4}" r="2.4" fill="#ff8fa3" opacity=".5"/><circle cx="${fx+10}" cy="${fy+4}" r="2.4" fill="#ff8fa3" opacity=".5"/>`;
-  g+=mood==='wow'?`<ellipse cx="${fx}" cy="${fy+6}" rx="3.4" ry="4" fill="#1d1a3a"/>`:mood==='hmm'?`<path d="M${fx-5} ${fy+7}q5 -3 10 0" stroke="#1d1a3a" stroke-width="2.2" fill="none" stroke-linecap="round"/>`:`<path d="M${fx-6} ${fy+4}q6 7 12 0" stroke="#1d1a3a" stroke-width="2.4" fill="none" stroke-linecap="round"/>`;
-  return `<svg viewBox="0 0 ${vw} ${vh}" width="${vw*s}" height="${vh*s}" role="img" aria-label="${p.name}">${g}</svg>`}
+const LC=['#14a3a3','#ff8a3d','#e84393','#7b5cff','#5cc93b'];
+/* friendly alarm-clock guide */
+function buddy(mood='happy',s=1,c='#ff5a5f'){const u='bd'+(++UID),W=120,H=128;
+  const mouth=mood==='wow'?`<ellipse cx="60" cy="80" rx="7" ry="8" fill="#1d1a3a"/>`:mood==='hmm'?`<path d="M50 82q10-6 20 0" stroke="#1d1a3a" stroke-width="4" fill="none" stroke-linecap="round"/>`:`<path d="M47 76q13 14 26 0" stroke="#1d1a3a" stroke-width="4.5" fill="none" stroke-linecap="round"/>`;
+  return `<svg viewBox="0 0 ${W} ${H}" width="${W*s}" height="${H*s}" role="img" aria-label="Clock friend"><defs>
+   <linearGradient id="${u}r" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${mix(c,'#ffffff',.4)}"/><stop offset=".5" stop-color="${c}"/><stop offset="1" stop-color="${mix(c,'#000000',.35)}"/></linearGradient>
+   <radialGradient id="${u}f" cx=".4" cy=".35" r=".75"><stop offset="0" stop-color="#fff"/><stop offset=".75" stop-color="#fff8e8"/><stop offset="1" stop-color="#efe0bd"/></radialGradient>
+   <radialGradient id="${u}b" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#fff3b0"/><stop offset=".55" stop-color="#ffc93c"/><stop offset="1" stop-color="#c78a00"/></radialGradient></defs>
+   <ellipse cx="60" cy="122" rx="40" ry="5" fill="#000" opacity=".18"/>
+   <path d="M36 104l-8 14M84 104l8 14" stroke="#1d1a3a" stroke-width="6" stroke-linecap="round"/>
+   <path d="M22 30a16 16 0 0 1 26-12z" fill="url(#${u}b)" stroke="#1d1a3a" stroke-width="3" stroke-linejoin="round"/><path d="M98 30a16 16 0 0 0-26-12z" fill="url(#${u}b)" stroke="#1d1a3a" stroke-width="3" stroke-linejoin="round"/>
+   <circle cx="60" cy="68" r="46" fill="url(#${u}r)" stroke="#1d1a3a" stroke-width="3"/>
+   <circle cx="60" cy="68" r="36" fill="url(#${u}f)" stroke="#1d1a3a" stroke-width="2"/>
+   ${[0,3,6,9].map(k=>{const a=k*Math.PI/6;return `<line x1="${60+31*Math.sin(a)}" y1="${68-31*Math.cos(a)}" x2="${60+27*Math.sin(a)}" y2="${68-27*Math.cos(a)}" stroke="#1d1a3a" stroke-width="3" stroke-linecap="round"/>`}).join('')}
+   <circle cx="48" cy="62" r="7" fill="#fff" stroke="#1d1a3a" stroke-width="1.5"/><circle cx="72" cy="62" r="7" fill="#fff" stroke="#1d1a3a" stroke-width="1.5"/>
+   <circle cx="49" cy="63" r="3.6" fill="#1d1a3a"/><circle cx="73" cy="63" r="3.6" fill="#1d1a3a"/><circle cx="50.2" cy="61.6" r="1.3" fill="#fff"/><circle cx="74.2" cy="61.6" r="1.3" fill="#fff"/>
+   <circle cx="40" cy="74" r="4" fill="#ff8fa3" opacity=".55"/><circle cx="80" cy="74" r="4" fill="#ff8fa3" opacity=".55"/>${mouth}
+   <path d="M28 46A36 36 0 0 1 62 24" stroke="#fff" stroke-width="4" fill="none" opacity=".6" stroke-linecap="round"/></svg>`}
 
 /* ---------- icons ---------- */
 const STAR='M12 2l2.9 6.6 7.1.6-5.4 4.7 1.6 7-6.2-3.7-6.2 3.7 1.6-7L2 9.2l7.1-.6z';
@@ -519,7 +417,7 @@ function clockSVG(t,o={}){const u=++UID;const help=o.help||0,pl={en:['past','to'
     <linearGradient id="ckmh${u}" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#7aa2ff"/><stop offset=".5" stop-color="#2f6bff"/><stop offset="1" stop-color="#1840b0"/></linearGradient>
     <filter id="ckds${u}" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="2.5" dy="4" stdDeviation="2.2" flood-color="#000" flood-opacity=".35"/></filter></defs>`;
   s+=`<ellipse cx="100" cy="112" rx="102" ry="98" fill="rgba(0,0,0,.2)"/><circle cx="100" cy="100" r="103" fill="url(#ckrim${u})"/><circle cx="100" cy="100" r="101" fill="none" stroke="#fff" stroke-opacity=".18" stroke-width="2"/><circle cx="100" cy="100" r="93" fill="#0d0b20"/><circle cx="100" cy="100" r="92" fill="url(#ckface${u})"/><circle cx="100" cy="101.5" r="89" fill="none" stroke="#000" stroke-opacity=".09" stroke-width="5"/>`;
-  if(help&1)s+=`<path d="M100 100V8a92 92 0 0 1 0 184z" fill="#dcecff"/><path d="M100 100V8a92 92 0 0 0 0 184z" fill="#ffe2e2"/><text x="146" y="182" font-size="12" font-weight="700" fill="#2f6bff" text-anchor="middle" font-family="Fredoka,'M PLUS Rounded 1c',sans-serif">${pl[0]}</text><text x="54" y="182" font-size="12" font-weight="700" fill="#e0353b" text-anchor="middle" font-family="Fredoka,'M PLUS Rounded 1c',sans-serif">${pl[1]}</text>`;
+  if(false)s+=`<path d="M100 100V8a92 92 0 0 1 0 184z" fill="#dcecff"/><path d="M100 100V8a92 92 0 0 0 0 184z" fill="#ffe2e2"/><text x="146" y="182" font-size="12" font-weight="700" fill="#2f6bff" text-anchor="middle" font-family="Fredoka,'M PLUS Rounded 1c',sans-serif">${pl[0]}</text><text x="54" y="182" font-size="12" font-weight="700" fill="#e0353b" text-anchor="middle" font-family="Fredoka,'M PLUS Rounded 1c',sans-serif">${pl[1]}</text>`;
   for(let i=0;i<60;i++){const a=i*Math.PI/30,f=i%5===0,r1=92,r2=f?80:86;s+=`<line x1="${100+r1*Math.sin(a)}" y1="${100-r1*Math.cos(a)}" x2="${100+r2*Math.sin(a)}" y2="${100-r2*Math.cos(a)}" stroke="#1d1a3a" stroke-width="${f?3.5:1.4}" stroke-linecap="round"/>`}
   for(let n=1;n<=12;n++){const a=n*Math.PI/6;s+=`<text x="${100+66*Math.sin(a)}" y="${100-66*Math.cos(a)+8}" font-size="23" font-weight="700" text-anchor="middle" fill="#1d1a3a" font-family="Fredoka,sans-serif">${n}</text>`}
   if(help&2)for(let k=0;k<12;k++){const a=k*Math.PI/6;s+=`<text x="${100+111*Math.sin(a)}" y="${100-111*Math.cos(a)+4}" font-size="11" font-weight="700" text-anchor="middle" fill="currentColor" font-family="Fredoka,sans-serif">${pad(k*5)}</text>`}
@@ -560,12 +458,12 @@ function vscore(v){const n=v.name+' '+v.voiceURI;let sc=0;
   if(/compact|espeak|mbrola|robot|zarvox|bad news|bells|boing|bubbles|cellos|whisper|wobble|jester|organ|superstar|trinoids|albert|fred|junior|ralph|grandma|grandpa|eddy|flo|reed|rocko|sandy|shelley/i.test(n))sc-=80;
   return sc}
 function loadVoices(){try{const all=speechSynthesis.getVoices();for(const lg of ['en','ja','ko'])VOL[lg]=all.filter(v=>new RegExp('^'+lg,'i').test(v.lang)).sort((a,b)=>vscore(b)-vscore(a))}catch(e){VOL={en:[],ja:[],ko:[]}}}
-try{loadVoices();speechSynthesis.addEventListener('voiceschanged',()=>{loadVoices();if(view==='home')renderMeet()})}catch(e){}
+try{loadVoices();speechSynthesis.addEventListener('voiceschanged',loadVoices)}catch(e){}
 function voiceFor(k,lg){const L=VOL[lg]||[],pick=vbox(lg)?.[k];if(pick){const v=L.find(x=>x.voiceURI===pick);if(v)return v}
   if(!L.length)return null;const top=L[0],good=L.filter(v=>vscore(v)>=vscore(top)-25&&vscore(v)>-20);
   return good[ORDER.indexOf(k)%good.length]||top}
-function vbox(lg){return lg==='ja'?PICS.vja:lg==='ko'?PICS.vko:PICS.voices}
-function speaker(){if(view==='play'&&R)return LV[R.lv].pal;if(view==='learn')return $('#lpal').dataset.k||'nar';return 'nar'}
+function vbox(lg){return {}}
+function speaker(){return 'nar'}
 function say(o,who){if(S.voice)speak(o,who)}
 function speak(o,who){if(!S.sound||!o)return;who=who||speaker();if(typeof o==='string')o=tr(o,o);
   const items=(LANGS[S.lang]||LANGS.en).map(l=>[l,o[l]]);
@@ -580,16 +478,16 @@ function speak(o,who){if(!S.sound||!o)return;who=who||speaker();if(typeof o==='s
 const range=(a,b,s=1)=>{const r=[];for(let i=a;i<=b;i+=s)r.push(i);return r};
 const LV=[
   {name:tr("O'clock",'〜じ ちょうど'),pal:'doz',mins:[0],snap:15,n:3,help:0,tip:tr("When the long hand points straight up at 12, it's o'clock! The short hand shows the hour.",'ながい はりが まうえの 12 を さしたら「〜じ」ちょうど！ みじかい はりが なんじか おしえてくれるよ。')},
-  {name:qw(tr('Half past','〜じはん'),tr('Thirty minutes','30ぷん','30분')),pal:'hal',mins:[0,30],snap:15,n:3,help:0,tip:qw(tr("Long hand pointing down at 6? That's half past. The short hand sits halfway between two numbers.",'ながい はりが したの 6 を さしたら「はん」だよ。みじかい はりは すうじと すうじの まんなかに いるよ。'),tr("Long hand pointing down at 6? That's 30 minutes. The short hand sits halfway between two numbers.",'ながい はりが したの 6 を さしたら「30ぷん」だよ。みじかい はりは すうじと すうじの まんなかに いるよ。','긴바늘이 아래 6을 가리키면 30분이에요. 짧은바늘은 두 숫자 사이 가운데에 있어요.'))},
-  {name:qw(tr('Quarter past & to','15ふん と 45ふん'),tr('15, 30 and 45','15ふん と 45ふん','15분과 45분')),pal:'quad',mins:[0,15,30,45],snap:15,n:4,help:1,tip:qw(tr('Long hand on 3 is quarter past. Long hand on 9 is quarter to the next hour.','ながい はりが 3 なら 15ふん、9 なら 45ふん だよ。'),tr('Long hand on 3 is 15 minutes. On 6 it is 30 minutes. On 9 it is 45 minutes.','ながい はりが 3 なら 15ふん、6 なら 30ぷん、9 なら 45ふん だよ。','긴바늘이 3이면 15분, 6이면 30분, 9면 45분이에요.'))},
+  {name:tr('Thirty minutes','30ぷん','30분'),pal:'hal',mins:[0,30],snap:15,n:3,help:0,tip:tr("Long hand pointing down at 6? That's 30 minutes. The short hand sits halfway between two numbers.",'ながい はりが したの 6 を さしたら「30ぷん」だよ。みじかい はりは すうじと すうじの まんなかに いるよ。','긴바늘이 아래 6을 가리키면 30분이에요. 짧은바늘은 두 숫자 사이 가운데에 있어요.')},
+  {name:tr('15, 30 and 45','15ふん と 45ふん','15분과 45분'),pal:'quad',mins:[0,15,30,45],snap:15,n:4,help:1,tip:tr('Long hand on 3 is 15 minutes. On 6 it is 30 minutes. On 9 it is 45 minutes.','ながい はりが 3 なら 15ふん、6 なら 30ぷん、9 なら 45ふん だよ。','긴바늘이 3이면 15분, 6이면 30분, 9면 45분이에요.')},
   {name:tr('Five minutes','5ふん ごと'),pal:'fifi',mins:range(0,55,5),snap:5,n:4,help:3,tip:tr('Count by fives as the long hand goes round: 5, 10, 15, 20, 25, 30...','ながい はりが すすむたびに 5、10、15、20… と 5ずつ かぞえよう。')},
   {name:tr('Every minute','1ぷん ごと'),pal:'pip',mins:range(0,59),snap:1,n:4,help:2,tip:tr('Each little tick is one minute. Count by fives, then add the extra ticks!','ちいさい めもり 1つが 1ぷん。5ずつ かぞえて、のこりの めもりを たそう！')}
 ];
 const BADGES=[
   {id:'first',name:tr('First tick','はじめての チクタク'),d:tr('Get your first answer right','はじめて せいかいする'),c:'#5cc93b',g:'1',ok:s=>s.total>=1},
   {id:'l1',name:tr("O'clock star",'ちょうど スター'),d:tr("Pass the O'clock level",'「〜じ ちょうど」を クリア'),c:'#14a3a3',g:'12',ok:s=>s.stars[0]>=1},
-  {id:'l2',name:qw(tr('Half past hero','はん ヒーロー'),tr('Thirty hero','30ぷん ヒーロー','30분 히어로')),d:qw(tr('Pass the Half past level','「〜じはん」を クリア'),tr('Pass the Thirty minutes level','「30ぷん」を クリア','"30분" 단계 통과')),c:'#ff8a3d',get g(){return S.qw?'½':'30'},ok:s=>s.stars[1]>=1},
-  {id:'l3',name:qw(tr('Quarter champ','15ふん チャンピオン'),tr('Fifteen champ','15ふん チャンピオン','15분 챔피언')),d:qw(tr('Pass the Quarters level','「15ふん と 45ふん」を クリア'),tr('Pass the 15, 30 and 45 level','「15ふん と 45ふん」を クリア','"15분과 45분" 단계 통과')),c:'#e84393',get g(){return S.qw?'¼':'15'},ok:s=>s.stars[2]>=1},
+  {id:'l2',name:tr('Thirty hero','30ぷん ヒーロー','30분 히어로'),d:tr('Pass the Thirty minutes level','「30ぷん」を クリア','"30분" 단계 통과'),c:'#ff8a3d',g:'30',ok:s=>s.stars[1]>=1},
+  {id:'l3',name:tr('Fifteen champ','15ふん チャンピオン','15분 챔피언'),d:tr('Pass the 15, 30 and 45 level','「15ふん と 45ふん」を クリア','"15분과 45분" 단계 통과'),c:'#e84393',g:'15',ok:s=>s.stars[2]>=1},
   {id:'l4',name:tr('High five','ハイタッチ'),d:tr('Pass the Five minutes level','「5ふん ごと」を クリア'),c:'#7b5cff',g:'5',ok:s=>s.stars[3]>=1},
   {id:'l5',name:tr('Minute master','1ぷん マスター'),d:tr('Pass the Every minute level','「1ぷん ごと」を クリア'),c:'#2f6bff',g:'60',ok:s=>s.stars[4]>=1},
   {id:'perfect',name:tr('Perfect ten','パーフェクト 10'),d:tr('Get 10 out of 10 in a round','10もん ぜんぶ せいかい'),c:'#ffb400',g:'10',ok:s=>s.perfect>=1},
@@ -608,36 +506,38 @@ function medal(b,got){const u=++UID;const c=got?b.c:'#9a96ad',fs=b.g.length>2?24
   return `<svg viewBox="0 0 100 112" aria-hidden="true"><defs><radialGradient id="mdsh${u}" cx=".35" cy=".3" r=".75"><stop offset="0" stop-color="#fff" stop-opacity=".35"/><stop offset=".55" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".28"/></radialGradient></defs><path d="M30 60l-10 48 16-8 10 12 8-46z" fill="${got?'#ff5a5f':'#bbb'}"/><path d="M70 60l10 48-16-8-10 12-8-46z" fill="${got?'#2f6bff':'#ccc'}"/><circle cx="50" cy="46" r="42" fill="${c}" stroke="#1d1a3a" stroke-width="4"/><circle cx="50" cy="46" r="42" fill="url(#mdsh${u})"/><circle cx="50" cy="46" r="33" fill="none" stroke="#fff" stroke-width="3" stroke-dasharray="4 5" opacity=".7"/><ellipse cx="38" cy="26" rx="18" ry="9" transform="rotate(-25 38 26)" fill="#fff" opacity=".35"/><text x="50" y="${46+fs*.36}" font-size="${fs}" font-weight="700" fill="#fff" text-anchor="middle" font-family="Fredoka,sans-serif">${got?b.g:'?'}</text></svg>`}
 
 /* ---------- state ---------- */
-const def=()=>({stars:[0,0,0,0,0],unlocked:1,total:0,badges:{},best:0,streak:0,sets:0,fast:0,perfect:0,explored:false,sound:true,voice:true,hm:true,hp:false,lang:'en',qw:false,marble:false,mUnl:1,sl:false,slUnl:1,slStars:[0,0,0,0,0],heard:0,said:0,mDone:[],skin:'red',skins:['red'],mSeen:[]});
+const def=()=>({stars:[0,0,0,0,0],unlocked:1,total:0,badges:{},best:0,streak:0,sets:0,fast:0,perfect:0,explored:false,sound:true,voice:true,hm:true,hp:false,lang:'en',sl:false,slUnl:1,slStars:[0,0,0,0,0],heard:0,said:0,mDone:[],skin:'red',skins:['red'],mSeen:[]});
 let S=def(),R=null,LT=180,view='home';
 function save(){try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}}
 
 /* ---------- views ---------- */
 function go(v){view=v;$$('.view').forEach(s=>s.hidden=s.id!==v);window.scrollTo(0,0);
-  if(v==='home')renderHome();if(v==='badges')renderBadges();if(v==='learn')openLearn();if(v==='marble')mMap();if(v==='speak')slMap();slStop();
+  if(v==='home')renderHome();if(v==='badges')renderBadges();if(v==='learn')openLearn();if(v==='speak')slMap();slStop();
   if(v!=='play')R=null;try{speechSynthesis.cancel()}catch(e){}}
 function header(){$('#sc').textContent=S.total;$('#bc').textContent=Object.keys(S.badges).length+'/'+BADGES.length;
   $('#snd').innerHTML=spk(S.sound)+show(S.sound?tr('Sound on','おと オン'):tr('Sound off','おと オフ'));
   $('#voice').innerHTML=VOICE+show(S.voice?tr('Read aloud on','よみあげ オン'):tr('Read aloud off','よみあげ オフ'));
-  $('#voice').style.opacity=S.sound?1:.5;$('#mchip').hidden=!S.marble;$('#schip').hidden=!S.sl;$$('.hear').forEach(b=>b.hidden=!S.voice)}
-function applyLang(){$$('.qwt').forEach(c=>c.checked=!!S.qw);document.documentElement.lang=LANGS[S.lang].length===1?LANGS[S.lang][0]:'en';
+  $('#voice').style.opacity=S.sound?1:.5;$('#schip').hidden=!S.sl;$$('.hear').forEach(b=>b.hidden=!S.voice)}
+function applyLang(){document.documentElement.lang=LANGS[S.lang].length===1?LANGS[S.lang][0]:'en';
   $$('[data-t]').forEach(e=>e.innerHTML=show(T[e.dataset.t]));$$('[data-lang]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.lang===S.lang)));
-  $('#hhear').innerHTML=spk(1)+show(T.listen);header();renderPals();renderMeet();renderHome();
-  if(view==='badges')renderBadges();if(view==='learn')drawLearn();mBand();slBand();if(view==='marble')mRelang();if(view==='speak')slMap();
+  $('#hhear').innerHTML=spk(1)+show(T.listen);header();renderHome();
+  if(view==='badges')renderBadges();if(view==='learn')drawLearn();slBand();if(view==='speak')slMap();
   if(view==='play'&&R&&R.q&&!R.q.done&&R.i<10)next()}
 
 let hsvg;
+const LVEX=[180,210,195,205,227];
+function lvClock(i){const svg=clockSVG(LVEX[i]),m=LVEX[i]%60,h=Math.floor(LVEX[i]/60)%12;return svg.replace('class="mh" data-hand="m"',`class="mh" data-hand="m" transform="rotate(${m*6} 100 100)"`).replace('class="hh" data-hand="h"',`class="hh" data-hand="h" transform="rotate(${(h*60+m)/2} 100 100)"`)}
 function renderHome(){header();
-  $('#levels').innerHTML=LV.map((l,i)=>{const lock=i>=S.unlocked,p=PALS[l.pal];
+  $('#levels').innerHTML=LV.map((l,i)=>{const lock=i>=S.unlocked;
     return `<button class="lv${lock?' locked':''}" data-lv="${i}" ${lock?'aria-disabled="true"':''} aria-label="Level ${i+1}, ${l.name.en}${lock?', locked':''}">
-      <div class="top-c" style="background:${col(l.pal)}33">${pal(l.pal,'happy',i===0?.95:1.1)}</div>
-      <small>${show(tr(`Level ${i+1} · with ${p.name}`,`レベル ${i+1} ・ ${p.name}と いっしょ`,`${i+1}단계 · 친구: ${p.name}`))}</small><h3>${show(l.name)}</h3>
+      <div class="top-c" style="background:${LC[i]}33"><div class="lvclk">${lvClock(i)}</div></div>
+      <small>${show(tr(`Level ${i+1}`,`レベル ${i+1}`,`${i+1}단계`))}</small><h3>${show(l.name)}</h3>
       <div class="stars">${[0,1,2].map(k=>star(k<S.stars[i])).join('')}</div>
       ${lock?`<span class="lock">${lockI}</span>`:''}</button>`}).join('');
   $('#unlock').hidden=S.unlocked>=LV.length}
 
 /* ---------- play ---------- */
-const CHEER=[tr('Brilliant!','すごい！'),tr('Tick-tock, top job!','チクタク、ばっちり！'),tr('You got it!','せいかい！'),tr('Super time-teller!','とけい はかせ！'),tr('Block-tastic!','ブロック さいこう！'),tr('Spot on!','ぴったり！'),tr('Clever clogs!','かしこい！'),tr('Yes! Nailed it!','やったね！')];
+const CHEER=[tr('Brilliant!','すごい！'),tr('Tick-tock, top job!','チクタク、ばっちり！'),tr('You got it!','せいかい！'),tr('Super time-teller!','とけい はかせ！'),tr('Time-tastic!','すてき！','멋져요!'),tr('Spot on!','ぴったり！'),tr('Clever clogs!','かしこい！'),tr('Yes! Nailed it!','やったね！')];
 const TYPES=['read','words','match','set'];
 function randT(l){return rnd(12)*60+l.mins[rnd(l.mins.length)]}
 function choices(t,l){const n=l.n,m=t%60,h=Math.floor(t/60)%12,valid=x=>l.mins.includes(x%60),out=[t];
@@ -648,7 +548,7 @@ function choices(t,l){const n=l.n,m=t%60,h=Math.floor(t/60)%12,valid=x=>l.mins.i
   let g=0;while(out.length<n&&g++<200){const x=randT(l);if(!out.includes(x))out.push(x)}
   return shuffle(out)}
 function startRound(i,sl){if(sl&&!S.sound){S.sound=true;save()}R={lv:i,i:0,ok:0,sl:!!sl,start:S.unlocked,types:sl?slTypes():shuffle([...TYPES,...TYPES,...TYPES]).slice(0,10),newB:[]};go('play');$('#play .pbar [data-go]').dataset.go=sl?'speak':'home';next()}
-function guide(mood,text,anim){const l=LV[R.lv];$('#gpal').innerHTML=pal(l.pal,mood,1.7);$('#bub').innerHTML=show(text);
+function guide(mood,text,anim){$('#gpal').innerHTML=buddy(mood,1.2,LC[R.lv]);$('#bub').innerHTML=show(text);
   const g=$('#gpal svg');if(anim&&g){g.classList.remove('cheer','sad');void g.getBoundingClientRect();g.classList.add(anim)}}
 function bar(){$('#pf').style.width=(R.i/10*100)+'%';$('#pn').textContent=Math.min(R.i+1,10)+' / 10';$('#stk').innerHTML=S.streak>=2?flame+show(tr(S.streak+' in a row',S.streak+' れんぞく',S.streak+'연속!')):''}
 function next(){if(R.i>=10)return finish();const l=LV[R.lv],type=R.types[R.i];let t=randT(l);
@@ -700,7 +600,7 @@ function finish(){const ok=R.ok,stars=ok>=10?3:ok>=8?2:ok>=5?1:0;
   $('#stage').innerHTML=`<div class="res"><h2>${show(stars?tr('Round complete!','クリア！'):tr('Keep going!','がんばろう！'))}</h2>
     <div class="rs">${[0,1,2].map(k=>star(k<stars,1)).join('')}</div>
     <p style="font-size:22px">${show(tr(`You got <b>${ok}</b> out of 10 right.`,`10もん中 <b>${ok}</b>もん せいかい！`,`10문제 중 <b>${ok}</b>개 맞혔어요!`))}</p>
-    ${unlockedNew?`<p style="font-size:20px">${show(tr(`<b>New level unlocked:</b> ${nl.name.en} with ${PALS[nl.pal].name}!`,`<b>あたらしい レベル：</b>${PALS[nl.pal].name}と「${nl.name.ja}」！`,`<b>새 단계:</b> ${PALS[nl.pal].name} 친구와 "${nl.name.ko}"!`))}</p>`:''}
+    ${unlockedNew?`<p style="font-size:20px">${show(tr(`<b>New level unlocked:</b> ${nl.name.en}!`,`<b>あたらしい レベル：</b>「${nl.name.ja}」！`,`<b>새 단계:</b> "${nl.name.ko}"!`))}</p>`:''}
     ${R.newB.length?`<h3>${show(tr('New badges','あたらしい バッジ'))}</h3><div class="newb">${R.newB.map(b=>`<div class="bd" style="width:150px">${medal(b,1)}<h3>${show(b.name)}</h3></div>`).join('')}</div>`:''}
     <div class="next"><button class="btn alt" id="again">${show(tr('Play again','もういちど'))}</button>${R.lv+1<LV.length&&S[UK]>R.lv+1?`<button class="btn" id="nlv">${show(tr('Next level','つぎの レベル'))}</button>`:''}<button class="btn alt" data-go="${R.sl?'speak':'home'}">${show(R.sl?tr('Back','もどる','돌아가기'):tr('Home','ホーム'))}</button></div></div>`;
   const lv=R.lv,sl=R.sl;$('#again').onclick=()=>startRound(lv,sl);$('#nlv')?.addEventListener('click',()=>startRound(lv+1,sl))}
@@ -709,17 +609,14 @@ function finish(){const ok=R.ok,stars=ok>=10?3:ok>=8?2:ok>=5?1:0;
 let lsvg;
 function tipFor(t){const m=t%60,h=hr(t),n=nx(t),j=jaW(t),kw=koW(t);
   if(m===0)return['doz',tr("The long hand is on 12, so it's o'clock! The short hand points to "+h+'.',`ながい はりが 12 だから ${h}じ ちょうど！ みじかい はりは ${h} を さしているよ。`,`긴바늘이 12에 있으니까 ${h}시 정각! 짧은바늘은 숫자 ${h}에 있어요.`)];
-  if(m===30&&!S.qw)return['hal',tr('The long hand is on 6. Half way round is 30 minutes: '+words(t)+'.',`ながい はりが 6。はんぶん まわったから ${j}！`,`긴바늘이 6에 있어요. 반 바퀴 돌았으니까 ${kw}!`)];
-  if(m===15&&!S.qw)return['quad',tr('Long hand on 3: that is 15 minutes. '+words(t)+'!',`ながい はりが 3。${j}！`,`긴바늘이 3에 있어요. ${kw}!`)];
-  if(m===45&&!S.qw)return['quad',tr('Long hand on 9: that is 45 minutes. '+words(t)+'!',`ながい はりが 9。${j}。あと 15ふんで ${n}じ！`,`긴바늘이 9에 있어요. ${kw}. 15분 뒤면 ${n}시!`)];
-  if(m===30)return['hal',tr('The long hand is on 6. Half way round means half past '+h+'.',`ながい はりが 6。はんぶん まわったから ${h}じはん！`,`긴바늘이 6에 있어요. 반 바퀴 돌았으니까 ${h}시 반!`)];
-  if(m===15)return['quad',tr('Long hand on 3: a quarter of the way round. Quarter past '+h+'!',`ながい はりが 3。${h}じ 15ふん！`,`긴바늘이 3에 있어요. ${h}시 15분!`)];
-  if(m===45)return['quad',tr('Long hand on 9: a quarter left to go. Quarter to '+n+'!',`ながい はりが 9。${h}じ 45ふん。あと 15ふんで ${n}じ！`,`긴바늘이 9에 있어요. ${h}시 45분. 15분 뒤면 ${n}시!`)];
-  if(m%5===0){const c=range(5,m,5).join(', ');return['fifi',tr('Count by fives to the long hand: '+c+". That's "+(S.qw?m+' minutes past '+h:words(t))+'.',`5ずつ かぞえよう：${range(5,m,5).join('、')}。${j} だね。`,`5씩 세어 봐요: ${c}. ${kw}!`)]}
-  return['pip',tr('Count by fives, then add the little ticks: '+(S.qw?m+' minutes past '+h:words(t))+'.',`5ずつ かぞえて、ちいさい めもりを たそう：${j}。`,`5씩 세고 작은 눈금을 더해요: ${kw}.`)]}
-function updLearn(){$('#ldig').textContent=digital(LT);$('#lwords').innerHTML=show(TW(LT));const[k,tx]=tipFor(LT);if($('#lpal').dataset.k!==k||$('#lpal').dataset.v!==String(PICS.pics[k]?1:0)+col(k)){$('#lpal').innerHTML=pal(k,'happy',1.2);$('#lpal').dataset.k=k;$('#lpal').dataset.v=String(PICS.pics[k]?1:0)+col(k)}$('#ltip').innerHTML=show(tx)}
-function drawLearn(){lsvg=mountClock($('#lclock'),LT,{help:(S.hp?1:0)|(S.hm?2:0)});draggable(lsvg,()=>LT,v=>{LT=v;updLearn()},1);updLearn()}
-function openLearn(){header();$('#hm').checked=S.hm;$('#hp').checked=S.hp;drawLearn();if(!S.explored){S.explored=true;save();award()}}
+  if(m===30)return['hal',tr('The long hand is on 6. Half way round is 30 minutes: '+words(t)+'.',`ながい はりが 6。はんぶん まわったから ${j}！`,`긴바늘이 6에 있어요. 반 바퀴 돌았으니까 ${kw}!`)];
+  if(m===15)return['quad',tr('Long hand on 3: that is 15 minutes. '+capW(t)+'!',`ながい はりが 3。${j}！`,`긴바늘이 3에 있어요. ${kw}!`)];
+  if(m===45)return['quad',tr('Long hand on 9: that is 45 minutes. '+capW(t)+'!',`ながい はりが 9。${j}。あと 15ふんで ${n}じ！`,`긴바늘이 9에 있어요. ${kw}. 15분 뒤면 ${n}시!`)];
+  if(m%5===0){const c=range(5,m,5).join(', ');return['fifi',tr('Count by fives to the long hand: '+c+". That's "+words(t)+'.',`5ずつ かぞえよう：${range(5,m,5).join('、')}。${j} だね。`,`5씩 세어 봐요: ${c}. ${kw}!`)]}
+  return['pip',tr('Count by fives, then add the little ticks: '+words(t)+'.',`5ずつ かぞえて、ちいさい めもりを たそう：${j}。`,`5씩 세고 작은 눈금을 더해요: ${kw}.`)]}
+function updLearn(){$('#ldig').textContent=digital(LT);$('#lwords').innerHTML=show(TW(LT));const[k,tx]=tipFor(LT);if(!$('#lpal').firstChild)$('#lpal').innerHTML=buddy('happy',.9);$('#ltip').innerHTML=show(tx)}
+function drawLearn(){lsvg=mountClock($('#lclock'),LT,{help:S.hm?2:0});draggable(lsvg,()=>LT,v=>{LT=v;updLearn()},1);updLearn()}
+function openLearn(){header();$('#hm').checked=S.hm;drawLearn();if(!S.explored){S.explored=true;save();award()}}
 
 /* ---------- badges ---------- */
 function renderBadges(){header();const n=Object.keys(S.badges).length,N=BADGES.length;
@@ -733,389 +630,6 @@ function toast(b){const t=$('#toast');t.innerHTML=`${medal(b,1)}<div><b>${show(t
 function confetti(n){if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;const cs=['#ff5a5f','#2f6bff','#ffc93c','#5cc93b','#7b5cff','#e84393','#14a3a3'];
   for(let i=0;i<n;i++){const s=document.createElement('i');s.className='cf';s.style.left=rnd(100)+'vw';s.style.background=cs[rnd(cs.length)];s.style.animationDelay=(Math.random()*.4)+'s';s.style.animationDuration=(1.3+Math.random()*1)+'s';document.body.appendChild(s);setTimeout(()=>s.remove(),2800)}}
 
-/* ---------- pictures ---------- */
-function renderPals(){$('#hpals').innerHTML=['doz','hal','quad','fifi','pip'].map(k=>`<button class="bob" data-pal="${k}" aria-label="${PALS[k].name} says hello">${pal(k,'happy',1.25)}</button>`).join('')}
-function vsel(k,lg){const L=VOL[lg];if(!L.length)return '';const cur=vbox(lg)[k];
-  return `<label class="nm">${show(lg==='ja'?tr('Voice (Japanese)','こえ（にほんご）'):lg==='ko'?tr('Voice (Korean)','こえ（かんこくご）','목소리 (한국어)'):tr('Voice (English)','こえ（えいご）'))} <select data-voice="${k}" data-vl="${lg}"><option value="">${show(tr('Automatic','じどう')).replace(/<[^>]+>/g,' ')}</option>${L.map(v=>`<option value="${esc(v.voiceURI)}"${cur===v.voiceURI?' selected':''}>${esc(v.name)}</option>`).join('')}</select></label>`}
-function renderMeet(){$('#meet').innerHTML=Object.keys(PALS).map(k=>{const p=PALS[k],has=!!PICS.pics[k];return `<div class="mp"><div class="mpic">${pal(k,'happy',1)}</div><div>
-  <h3>${p.name}</h3><p><b>${show(p.role)}.</b> ${show(blurb(k))}</p>
-  <div class="mpb"><label class="btn sm">${show(has?tr('Change picture','しゃしんを かえる'):tr('Add picture','しゃしんを いれる'))}<input class="vh" type="file" accept="image/png,image/jpeg,image/webp,image/gif" data-up="${k}"></label>${has?`<button class="btn sm alt" data-rm="${k}">${show(tr('Remove','けす'))}</button>`:''}</div>
-  ${has?'':`<div class="sw" role="group" aria-label="Colour for ${p.name}">${SW.map(([n,c],i)=>`<button class="swb${col(k)===c?' on':''}" style="background:${c}" data-col="${k}" data-ci="${i}" aria-label="${n.en}" title="${n[LANGS[S.lang][0]]}"></button>`).join('')}<label class="swb cust" title="Any colour"><input class="vh" type="color" data-colin="${k}" value="${col(k)}" aria-label="Pick any colour"></label>${PICS.colors[k]?`<button class="link" data-colreset="${k}">${show(tr('Reset colour','いろを もどす'))}</button>`:''}</div>`}
-  <label class="nm">${show(tr('Name','なまえ'))} <input data-nm="${k}" value="${p.name}" maxlength="16" placeholder="${esc(p.def)}" autocomplete="off"></label>
-  <div class="vc"><button class="btn sm alt" data-hello="${k}">${spk(1)}${show(tr('Hear me','こえを きく'))}</button>${LANGS[S.lang].map(l=>vsel(k,l)).join('')}</div></div></div>`}).join('')}
-function shrink(file){return new Promise((ok,no)=>{const u=URL.createObjectURL(file),im=new Image();
-  im.onload=()=>{const M=360,r=Math.min(1,M/Math.max(im.naturalWidth,im.naturalHeight)),w=Math.max(1,Math.round(im.naturalWidth*r)),h=Math.max(1,Math.round(im.naturalHeight*r)),c=document.createElement('canvas');c.width=w;c.height=h;c.getContext('2d').drawImage(im,0,0,w,h);URL.revokeObjectURL(u);
-    ok(/png|gif|webp/.test(file.type)?c.toDataURL('image/png'):c.toDataURL('image/jpeg',.85))};
-  im.onerror=()=>{URL.revokeObjectURL(u);no(new Error('bad image'))};im.src=u})}
-
-function hello(k){const p=PALS[k],b=blurb(k);speak(tr('Hi! I am '+p.name+'! '+b.en.split('.')[0]+'.','こんにちは！ '+p.name+' だよ！ '+b.ja.split('。')[0]+'。','안녕! 나는 '+p.name+'! '+b.ko.split('.')[0]+'.'),k)}
-function msg(o){$('#pmsg').innerHTML=show(o)}
-function setCol(k,c,n){if(c)PICS.colors[k]=c;else delete PICS.colors[k];savePics();
-  renderPals();renderMeet();renderHome();$('#logo').innerHTML=pal('pip','happy',1.1);
-  const nm=PALS[k].name,m=c?(n?tr(nm+' is '+n.en+' now!',nm+' は '+n.ja+' に なったよ！',nm+' → '+n.ko+'! 멋져요!'):tr(nm+' has a new colour!',nm+' は あたらしい いろに なったよ！',nm+'에게 새 색을 칠했어요!')):tr(nm+' is back to the first colour.',nm+' は もとの いろに もどったよ。',nm+': 원래 색으로 돌아왔어요.');
-  msg(m);happy();if(n)say(m,k);
-  const f=document.querySelector(`#meet [data-col="${k}"].on`);if(f)f.focus({preventScroll:true})}
-
-/* marble run core: levels + simulation (pure, shared by game and solver) */
-const MW=8,MH=6;
-const MDIR={R:[1,0],L:[-1,0],D:[0,1]};
-// piece ids: st=straight, cl=curve to left, cr=curve to right, bu=bumper, lo=loop, do=domino
-const MLEVELS=[
- {name:['First roll','はじめての ころころ','첫 번째 굴리기'],dir:'R',inv:{st:4},rows:[
-  '........',
-  '........',
-  'S....G..',
-  '~~~~~~~~',
-  '########',
-  '########']},
- {name:['Down and around','おちて まがって','떨어지고 돌고'],dir:'R',inv:{cu:1,st:1},rows:[
-  'S=......',
-  '........',
-  '........',
-  'G.......',
-  '~~~~~~~~',
-  '########']},
- {name:['Boing!','ボヨーン！','통!'],dir:'R',inv:{st:3,bu:1},rows:[
-  '........',
-  '.S====..',
-  '........',
-  'G.===...',
-  '~~~~~~~~',
-  '########']},
- {name:['Loop the loop','くるっと ループ','빙글 루프'],dir:'R',inv:{lo:1,st:2},rows:[
-  '........',
-  '........',
-  'S=.~..G.',
-  '~~~~~~~~',
-  '########',
-  '########']},
- {name:['Domino dash','ドミノ ダッシュ','도미노 달리기'],dir:'R',inv:{do:4},rows:[
-  '........',
-  '........',
-  'S==....Q',
-  '~~~~~~~#',
-  '########',
-  '########']},
- {name:['Zig zag','ジグザグ','지그재그'],dir:'R',inv:{cu:2,st:3},rows:[
-  'S==.....',
-  '#.......',
-  '........',
-  '.......G',
-  '~~~~~~~~',
-  '########']},
- {name:['Back and forth','いったり きたり','왔다 갔다'],dir:'R',inv:{st:2,bu:1,lo:1},rows:[
-  'S==.....',
-  '###....#',
-  '....===.',
-  'G.~.....',
-  '~~~~~~~~',
-  '########']},
- {name:['Grand finale','さいごの だいけっせん','대단원'],dir:'R',inv:{st:2,cu:1,lo:1,do:2},rows:[
-  'S==.....',
-  '###.....',
-  '.....~..',
-  '.......Q',
-  '~~~~~~~#',
-  '########']}
- ,{name:['Big jump','ビッグ ジャンプ','큰 점프'],dir:'R',inv:{ra:1,st:1},rows:[
-  '........',
-  '........',
-  'S=..~~=G',
-  '~~~~~~~~',
-  '########',
-  '########']},
- {name:['Bouncy bounce','ぴょんぴょん','통통 튀기'],dir:'R',inv:{tr:1,st:1},rows:[
-  'S==.....',
-  '###.....',
-  '........',
-  '....~~=G',
-  '~~~~~~~~',
-  '########']},
- {name:['Tip and hop','かたむいて ぴょん','기울이고 깡충'],dir:'L',inv:{ss:1,st:1,cu:1},rows:[
-  '.....==S',
-  '.....###',
-  '........',
-  'G=.~....',
-  '~~~~~~~~',
-  '########']},
- {name:['Catch it!','キャッチ！','잡아라!'],dir:'R',inv:{fu:1,st:2},rows:[
-  '........',
-  'S=O.....',
-  '........',
-  '...G....',
-  '~~~~~~~~',
-  '########']},
- {name:['All aboard','しゅっぱつ しんこう','모두 타세요'],dir:'R',inv:{ca:1,st:2},rows:[
-  'S=......',
-  '##......',
-  '..~~~~~G',
-  '~~~~~~~#',
-  '########',
-  '########']},
- {name:['Bridge builder','はし づくり','다리 만들기'],dir:'R',inv:{br:3},rows:[
-  '........',
-  '........',
-  'S=~=~=~G',
-  '~~~~~~~~',
-  '########',
-  '########']},
- {name:['Going up','うえへ まいります','올라갑니다'],dir:'R',inv:{pu:1,st:1},rows:[
-  '......G#',
-  '........',
-  '........',
-  'S===....',
-  '~~~~~~~~',
-  '########']},
- {name:['Swing time','ブランコ タイム','그네 타기'],dir:'R',inv:{sw:1,cu:1,st:1},rows:[
-  '.S===...',
-  '#####.##',
-  'G===~...',
-  '~~~~~~~~',
-  '########',
-  '########']},
- {name:['Cart crash','トロッコ ドッカーン','수레 쾅'],dir:'R',inv:{ca:1,do:2,st:1},rows:[
-  'S=......',
-  '##......',
-  '..~~~..Q',
-  '~~~~~~~#',
-  '########',
-  '########']}
-];
-const MREWARD=['cu','bu','lo','do','skin:glass','skin:rainbow','skin:gold','ra','tr','ss','fu','ca','br','pu','sw','skin:galaxy','skin:star'];
-const MNEW=[['st'],['cu'],['bu'],['lo'],['do'],[],[],[],['ra'],['tr'],['ss'],['fu'],['ca'],['br'],['pu'],['sw'],[]];
-function mgrid(L){return L.rows.map(r=>r.split('').map(ch=>({'.':null,'#':{t:'wall'},'~':{t:'water'},S:{t:'start'},G:{t:'goal'},Q:{t:'goal',bell:1},'=':{t:'st',fixed:1},'<':{t:'cl',fixed:1},'>':{t:'cr',fixed:1},B:{t:'bu',fixed:1},O:{t:'lo',fixed:1},D:{t:'do',fixed:1}})[ch]))}
-function mstart(g){for(let y=0;y<MH;y++)for(let x=0;x<MW;x++)if(g[y][x]&&g[y][x].t==='start')return[x,y]}
-/* simulate: returns {res:'win'|'off'|'splash'|'bump'|'uphill'|'stopped'|'stuck', steps:[...], dominos:[[x,y,dir]...], touched:[[x,y]...]} */
-function msim(g,dir0){const [sx,sy]=mstart(g);let x=sx,y=sy,d=dir0,mom=dir0,boost=0;const steps=[{k:'start',x,y}],touched=[],touchedW=[],dom=[];
-  const at=(cx,cy)=>(cx<0||cy<0||cx>=MW||cy>=MH)?undefined:g[cy][cx];
-  const end=(res,extra)=>({res,steps,dominos:dom,touched,touchedW,...extra});
-  for(let n=0;n<200;n++){const [dx,dy]=MDIR[d],tx=x+dx,ty=y+dy,c=at(tx,ty),horiz=d!=='D';
-    if(c===undefined){steps.push({k:'off',x:tx,y:ty,d});return end('off')}
-    if(c===null){if(horiz&&boost>0){boost--;x=tx;y=ty;touched.push([x,y]);steps.push({k:'fly',x,y,d});continue}
-      x=tx;y=ty;touched.push([x,y]);steps.push({k:horiz?'roll':'fall',x,y,d});if(horiz)d='D';continue}
-    const t=c.t,entry=d==='R'?'L':d==='L'?'R':'T';
-    if(t==='goal'){if(c.bell){steps.push({k:'bump',x:tx,y:ty,d});return end('bell')}steps.push({k:'goal',x:tx,y:ty,d});return end('win')}
-    if(t==='wall'||t==='start'){if(horiz){steps.push({k:'bump',x:tx,y:ty,d});return end('bump')}steps.push({k:'land',x,y,d:mom});d=mom;boost=0;continue}
-    if(t==='water'){touchedW.push([tx,ty]);if(horiz&&boost>0){boost--;x=tx;y=ty;steps.push({k:'fly',x,y,d});continue}steps.push({k:'splash',x:tx,y:ty,d});return end('splash')}
-    if(t==='st'||t==='br'){x=tx;y=ty;if(entry==='T'){steps.push({k:'land',x,y,d:mom});d=mom}else steps.push({k:'roll',x,y,d});boost=0;continue}
-    if(t==='rR'||t==='rL'){const fd=t==='rR'?'R':'L';if(horiz&&d===fd){x=tx;y=ty;boost=2;steps.push({k:'ramp',x,y,d});continue}steps.push({k:'bump',x:tx,y:ty,d});return end('bump')}
-    if(t==='tr'){if(entry==='T'){x=tx;y=ty;d=mom;boost=2;steps.push({k:'tramp',x,y,d});continue}steps.push({k:'bump',x:tx,y:ty,d});return end('bump')}
-    if(t==='sR'||t==='sL'){x=tx;y=ty;if(entry==='T'){d=t==='sR'?'R':'L';mom=d;boost=1;steps.push({k:'seesaw',x,y,d})}else{boost=0;steps.push({k:'roll',x,y,d})}continue}
-    if(t==='fu'){x=tx;y=ty;d='D';boost=0;steps.push({k:'funnel',x,y,d});continue}
-    if(t==='ca'){const cd=horiz?d:mom,cx=MDIR[cd][0];x=tx;y=ty;steps.push({k:'cartin',x,y,d:cd});
-      while(true){const nc=at(x+cx,y);if(nc===null||(nc&&nc.t==='water')){x+=cx;if(nc===null)touched.push([x,y]);steps.push({k:'cart',x,y,d:cd});continue}break}
-      if(at(x+cx,y)===undefined){steps.push({k:'off',x:x+cx,y,d:cd});return end('off')}
-      d=cd;mom=cd;boost=0;continue}
-    if(t==='pu'){x=tx;y=ty;steps.push({k:'lift',x,y,d});while(y>0&&at(x,y-1)===null){y--;touched.push([x,y]);steps.push({k:'lift',x,y,d})}if(!horiz)d=mom;boost=0;continue}
-    if(t==='sw'){x=tx;y=ty;const base=horiz?d:mom;d=base==='R'?'L':'R';mom=d;boost=1;steps.push({k:'swing',x,y,d});continue}
-    if(t==='bu'){x=tx;y=ty;if(entry==='T'){steps.push({k:'land',x,y,d:mom});d=mom}else{d=d==='R'?'L':'R';steps.push({k:'bounce',x,y,d})}mom=d;boost=0;continue}
-    if(t==='cl'||t==='cr'){const out=t==='cl'?'L':'R';
-      if(entry==='T'){x=tx;y=ty;d=out;mom=out;steps.push({k:'curve',x,y,d});boost=0;continue}
-      if(entry===out){steps.push({k:'uphill',x:tx,y:ty,d});return end('uphill')}
-      steps.push({k:'bump',x:tx,y:ty,d});return end('bump')}
-    if(t==='lo'){if(entry==='T'){steps.push({k:'bump',x:tx,y:ty,d});return end('bump')}x=tx;y=ty;boost=1;steps.push({k:'loop',x,y,d});continue}
-    if(t==='do'){const fd=horiz?d:mom,[fx]=MDIR[fd];steps.push({k:'hit',x:tx,y:ty,d});let cx=tx;
-      while(true){dom.push([cx,ty,fd]);const nc=at(cx+fx,ty);if(nc&&nc.t==='do'){cx+=fx;continue}
-        if(nc===null)touched.push([cx+fx,ty]);
-        if(nc&&nc.t==='goal')return end('win',{byDomino:1});return end('stopped')}}
-  }
-  return end('stuck')}
-
-/* ---------- marble run ---------- */
-T.mrun=tr('Marble run','ビー玉 コロコロ','구슬 굴리기');
-T.mrunp=tr('Build a track so the marble reaches the goal. Win levels to earn new pieces and marbles.','レールを つくって ビー玉を ゴールへ はこぼう。クリアすると あたらしい パーツや ビー玉が もらえるよ。','레일을 만들어 구슬을 골까지 보내요. 단계를 깨면 새 조각과 구슬을 받아요.');
-const MP={
-  st:{n:tr('Straight track','まっすぐ レール','곧은 레일'),d:tr('The marble rolls along it. A falling marble lands on it and keeps rolling the same way.','ビー玉が ころがるよ。うえから おちてきたら、そのままの むきに ころがるよ。','구슬이 굴러가요. 위에서 떨어지면 원래 방향으로 계속 굴러가요.')},
-  cu:{n:tr('Curve','カーブ','커브'),d:tr('Catches a falling marble and sends it left or right. Tap it on the board to turn it around.','おちてくる ビー玉を うけとめて、ひだりか みぎに おくるよ。ばんの うえで タップすると むきが かわるよ。','떨어지는 구슬을 받아서 왼쪽이나 오른쪽으로 보내요. 판 위에서 누르면 방향이 바뀌어요.')},
-  bu:{n:tr('Bumper','バンパー','범퍼'),d:tr('Boing! Bounces the marble back the way it came.','ボヨーン！ ビー玉を はねかえすよ。','통! 구슬을 왔던 쪽으로 튕겨 보내요.')},
-  lo:{n:tr('Loop','ループ','루프'),d:tr('Whoosh round the loop, then fly over one gap!','くるっと まわって、すきまを 1つ とびこえるよ！','빙글 돌고 나서 빈칸 하나를 날아서 건너요!')},
-  ra:{n:tr('Jump ramp','ジャンプだい','점프대'),d:tr('Roll up the ramp and jump over two gaps! Tap it on the board to change which way it faces.','さかを のぼって すきまを 2つ とびこえるよ！ ばんの うえで タップすると むきが かわるよ。','경사를 올라가서 빈칸 두 개를 뛰어넘어요! 판 위에서 누르면 방향이 바뀌어요.')},
-  tr:{n:tr('Trampoline','トランポリン','트램펄린'),d:tr('A falling marble bounces and flies over two gaps.','おちてきた ビー玉が はねて、すきまを 2つ とびこえるよ。','떨어진 구슬이 튀어 올라 빈칸 두 개를 날아가요.')},
-  ss:{n:tr('See-saw','シーソー','시소'),d:tr('A falling marble tips it and hops over one gap the way the arrow points. Tap it to tip it the other way.','おちてきた ビー玉で かたむいて、やじるしの ほうへ すきまを 1つ とぶよ。タップで むきを かえてね。','떨어진 구슬이 시소를 기울이고, 화살표 쪽으로 빈칸 하나를 뛰어요. 눌러서 방향을 바꿔요.')},
-  fu:{n:tr('Funnel','じょうご','깔때기'),d:tr('Catches a rolling or flying marble and drops it straight down.','ころがる ビー玉や とんでいる ビー玉を うけとめて、まっすぐ したに おとすよ。','굴러오거나 날아오는 구슬을 받아서 곧장 아래로 떨어뜨려요.')},
-  ca:{n:tr('Cart','トロッコ','수레'),d:tr('The marble hops in and rides across gaps and water until the cart bumps into something. Carts can crash into dominoes too!','ビー玉を のせて、すきまや みずの うえを はしるよ。なにかに ぶつかるまで すすむよ。ドミノにも ぶつかれるよ！','구슬을 태우고 빈칸과 물 위를 달려요. 무언가에 부딪힐 때까지 가요. 도미노에도 부딪힐 수 있어요!')},
-  br:{n:tr('Bridge','はし','다리'),d:tr('The only track you can build on top of water.','みずの うえに おける ゆいいつの レールだよ。','물 위에 놓을 수 있는 유일한 레일이에요.')},
-  pu:{n:tr('Pulley lift','かっしゃ エレベーター','도르래 승강기'),d:tr('Pulls the marble up as high as it can go, then lets it roll on.','ビー玉を いちばん うえまで ひっぱりあげて、そこから ころがすよ。','구슬을 올라갈 수 있는 데까지 끌어올린 다음 굴려 보내요.')},
-  sw:{n:tr('Swing','ブランコ','그네'),d:tr('Swings the marble back the way it came and lets it fly over one gap.','ビー玉を ゆらして、きた ほうへ もどしながら すきまを 1つ とばすよ。','구슬을 흔들어 왔던 쪽으로 되돌리면서 빈칸 하나를 날려 보내요.')},
-  do:{n:tr('Domino','ドミノ','도미노'),d:tr('When the marble hits it, it topples and knocks over the next one. Dominoes can ring the bell!','ビー玉が ぶつかると たおれて、となりの ドミノも たおすよ。ドミノで ベルを ならせるよ！','구슬이 부딪히면 넘어지면서 옆 도미노도 넘어뜨려요. 도미노로 종을 울릴 수 있어요!')}
-};
-const MSK={red:{n:tr('Red marble','あかい ビー玉','빨간 구슬'),s:[['0','#ff9a9c'],['1','#d62a2f']]},
-  glass:{n:tr('Glass marble','ガラスの ビー玉','유리 구슬'),s:[['0','#ffffff'],['.5','#9fe0ff'],['1','#2a8fd6']]},
-  rainbow:{n:tr('Rainbow marble','にじいろ ビー玉','무지개 구슬'),s:[['0','#ff5a5f'],['.25','#ffc93c'],['.5','#5cc93b'],['.75','#2f6bff'],['1','#8a4fe0']],lin:1},
-  gold:{n:tr('Gold marble','きんの ビー玉','황금 구슬'),s:[['0','#fff3b0'],['.6','#ffc93c'],['1','#b88414']]},
-  galaxy:{n:tr('Galaxy marble','うちゅう ビー玉','우주 구슬'),s:[['0','#9f88ff'],['.6','#3b2a8a'],['1','#120c3a']],dots:1},
-  star:{n:tr('Star marble','ほしの ビー玉','별 구슬'),s:[['0','#ffffff'],['.5','#ffe27a'],['1','#ff8a3d']],dots:1}};
-const KEYOF=t=>({cl:'cu',cr:'cu',rR:'ra',rL:'ra',sR:'ss',sL:'ss'})[t]||t;
-const TURN={cl:'cr',cr:'cl',rR:'rL',rL:'rR',sR:'sL',sL:'sR'};
-const FIRSTV={cu:'cl',ra:'rR',ss:'sR'};
-const MT={back:tr('Piece back in the box.','パーツを はこに もどしたよ。','조각을 상자에 다시 넣었어요.'),full:tr('That space is taken. Drop it on an empty dashed square.','そこは つかえないよ。からっぽの てんせんの マスに おいてね。','거기는 자리가 없어요. 빈 점선 칸에 놓아요.'),go:tr('Go!','スタート！','출발!'),rem:tr('Remove','とる','빼기'),clr:tr('Clear all','ぜんぶ とる','모두 빼기'),again:tr('Try again','もういちど','다시 해요'),
-  levels:tr('Levels','レベル','단계'),next:tr('Next level','つぎの レベル','다음 단계'),newp:tr('New piece!','あたらしい パーツ！','새 조각!'),
-  wonp:tr('You won a new piece!','あたらしい パーツを ゲット！','새 조각을 얻었어요!'),wons:tr('You won a new marble!','あたらしい ビー玉を ゲット！','새 구슬을 얻었어요!'),
-  lets:tr("Let's go!",'やってみよう！','해 봐요!'),pieces:tr('Your pieces','パーツ','내 조각'),prize:tr('Prize','ごほうび','상품'),inlv:tr('Pieces','パーツ','조각'),
-  marbles:tr('Your marbles','ビー玉','내 구슬'),on:tr('Turn on marble run','ビー玉 コロコロを オンにする','구슬 굴리기 켜기'),off:tr('Turn off marble run','ビー玉 コロコロを オフにする','구슬 굴리기 끄기'),
-  play:tr('Play marble run','ビー玉 コロコロで あそぶ','구슬 굴리기 하기'),all:tr('You finished every level! Play any level again.','ぜんぶ クリアしたね！ すきな レベルで また あそぼう。','모든 단계를 깼어요! 원하는 단계를 다시 해 봐요.'),
-  tip:tr('Drag a piece onto a dotted square, or tap the piece and then tap the square. Drag pieces around to move them, or off the board to put them back. Press Go! when you are ready.','パーツを てんてんの マスに ドラッグしてね。タップで おいても いいよ。おいた パーツは ドラッグで うごかせるよ。ボードの そとに だすと もどるよ。できたら「スタート！」を おしてね。','조각을 점선 칸으로 끌어다 놓아요. 눌러서 놓아도 돼요. 놓은 조각은 끌어서 옮기고, 판 밖으로 빼면 돌아가요. 준비되면 "출발!"을 눌러요.'),
-  none:tr('No pieces left of that kind.','その パーツは もう ないよ。','그 조각은 더 없어요.'),pick:tr('Pick a piece first.','さきに パーツを えらんでね。','먼저 조각을 골라요.'),
-  fixed:tr('That piece is stuck. It is part of the puzzle.','その パーツは うごかせないよ。','그 조각은 움직일 수 없어요.'),turned:tr('Turned!','むきを かえたよ！','방향을 바꿨어요!'),water:tr('Only a bridge can go on water.','みずの うえには はししか おけないよ。','물 위에는 다리만 놓을 수 있어요.'),bronly:tr('Bridges go on water. Tap a water square.','はしは みずの うえに おいてね。みずの マスを タップしてね。','다리는 물 위에 놓아요. 물 칸을 눌러요.'),
-  lv:n=>tr('Level '+n,'レベル '+n,n+'단계')};
-const MRES={win:tr('Goal! The marble made it!','ゴール！ ビー玉が とどいたよ！','골인! 구슬이 도착했어요!'),dom:tr('Ding! The dominoes rang the bell!','チーン！ ドミノが ベルを ならしたよ！','딩! 도미노가 종을 울렸어요!'),
-  off:tr('Whoops! The marble rolled off the board.','あれれ！ ビー玉が そとに でちゃった。','앗! 구슬이 판 밖으로 나갔어요.'),
-  splash:tr('Splash! The marble fell in the water. Build a path over it.','ポチャン！ みずに おちちゃった。うえに みちを つくろう。','풍덩! 물에 빠졌어요. 위로 길을 만들어요.'),
-  bump:tr('Bonk! The marble hit something.','ゴツン！ なにかに ぶつかったよ。','쿵! 무언가에 부딪혔어요.'),
-  uphill:tr("Marbles can't roll uphill! Tap the curve to turn it.",'ビー玉は さかを のぼれないよ！ カーブを タップして むきを かえてね。','구슬은 오르막을 못 올라가요! 커브를 눌러 방향을 바꿔요.'),
-  stopped:tr("The marble stopped. The dominoes didn't reach the goal.",'ビー玉が とまったよ。ドミノが ゴールまで とどかなかった。','구슬이 멈췄어요. 도미노가 골까지 닿지 않았어요.'),
-  bell:tr('The bell needs dominoes to ring it!','ベルは ドミノで ならそう！','종은 도미노로 울려야 해요!'),stuck:tr('The marble got stuck.','ビー玉が うごかなく なったよ。','구슬이 멈춰 버렸어요.')};
-let MG=null;
-const C=64;
-function mGrad(id,k){const sk=MSK[k]||MSK.red;return `<${sk.lin?'linearGradient x1="0" y1="0" x2="1" y2="1"':'radialGradient cx=".35" cy=".3" r=".75"'} id="${id}">${sk.s.map(([o,c])=>`<stop offset="${o}" stop-color="${c}"/>`).join('')}</${sk.lin?'linearGradient':'radialGradient'}>`}
-function mBall(k,cx,cy,r,id){const sk=MSK[k]||MSK.red;return `<circle cx="${cx}" cy="${cy}" r="${r}" fill="url(#${id})" stroke="#1d1a3a" stroke-width="1.5"/>${sk.dots?`<circle cx="${cx+r*.3}" cy="${cy+r*.2}" r="${r*.12}" fill="#fff"/><circle cx="${cx-r*.25}" cy="${cy+r*.45}" r="${r*.08}" fill="#fff"/>`:''}<circle cx="${cx-r*.35}" cy="${cy-r*.35}" r="${r*.28}" fill="#fff" opacity=".75"/>`}
-function mIconSkin(k){return `<svg viewBox="0 0 40 40" aria-hidden="true"><defs>${mGrad('ig-'+k,k)}</defs>${mBall(k,20,20,15,'ig-'+k)}</svg>`}
-const WOOD='#a86a32',WD='#5d3a17';
-let PS='';
-function mDefs(u){const G=(n,c)=>`<linearGradient id="${n}${u}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${mix(c,'#ffffff',.45)}"/><stop offset=".5" stop-color="${c}"/><stop offset="1" stop-color="${mix(c,'#000000',.3)}"/></linearGradient>`;
-  return `<filter id="psh${u}" x="-20%" y="-20%" width="150%" height="150%"><feDropShadow dx="1.5" dy="3.5" stdDeviation="1.6" flood-color="#1d1a3a" flood-opacity=".38"/></filter>`
-   +G('gwd',WOOD)+G('ggr','#9a97b3')+G('grd','#ff5a5f')+G('gbl','#2f6bff')+G('gpu','#8a4fe0')+G('ggo','#ffb703')+G('ggn','#5cc93b')+G('gte','#14a3a3')+G('gpk','#e84393')+G('gsi','#b9b9c6')
-   +`<radialGradient id="gwh${u}" cx=".4" cy=".3" r=".8"><stop offset="0" stop-color="#777"/><stop offset="1" stop-color="#111"/></radialGradient><linearGradient id="giv${u}" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ffffff"/><stop offset=".6" stop-color="#fff6e0"/><stop offset="1" stop-color="#d8ccb0"/></linearGradient>`
-   +`<linearGradient id="gwa${u}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6fd3f7"/><stop offset="1" stop-color="#1f8fca"/></linearGradient>`}
-function mPiece(t,fixed,dir){let s='';const u=PS,F=n=>`url(#${n}${u})`,wood=fixed?F('ggr'):F('gwd'),woodC=fixed?'#8d8aa3':WOOD,hi='#fff';
-  const rail=(d,w=9)=>`<path d="${d}" stroke="${WD}" stroke-width="${w+4}" fill="none" stroke-linecap="round"/><path d="${d}" stroke="${woodC}" stroke-width="${w}" fill="none" stroke-linecap="round"/><path d="${d}" stroke="${mix(woodC,'#000000',.28)}" stroke-width="${w*.32}" fill="none" stroke-linecap="round" transform="translate(0 ${w*.24})"/><path d="${d}" stroke="${mix(woodC,'#ffffff',.45)}" stroke-width="${w*.3}" fill="none" stroke-linecap="round" transform="translate(0 ${-w*.24})"/>`;
-  const gloss=(x,y,w,h=3)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${h/2}" fill="${hi}" opacity=".55"/>`;
-  if(t==='st')s=rail('M2 45H62')+`<path d="M12 45h4M30 45h4M48 45h4" stroke="${WD}" stroke-width="1.4" opacity=".35"/>`;
-  else if(t==='cl')s=rail('M41 2V8Q41 45 2 45');
-  else if(t==='cr')s=rail('M23 2V8Q23 45 62 45');
-  else if(t==='bu')s=rail('M2 45H62')+`<rect x="21" y="11" width="22" height="30" rx="8" fill="${F('grd')}" stroke="#1d1a3a" stroke-width="2.5"/>${gloss(25,14,14)}<path d="M26 22l12 4-12 4 12 4" stroke="#fff" stroke-width="2.5" fill="none" stroke-linejoin="round"/>`;
-  else if(t==='lo')s=rail('M2 45H62')+`<circle cx="32" cy="22" r="20" stroke="${WD}" stroke-width="12" fill="none"/><circle cx="32" cy="22" r="20" stroke="${woodC}" stroke-width="8" fill="none"/><circle cx="32" cy="22" r="22.5" stroke="${mix(woodC,'#000000',.3)}" stroke-width="2.5" fill="none" stroke-dasharray="0 0" opacity=".6" clip-path="none"/><path d="M15 12A20 20 0 0 1 40 3.6" stroke="${mix(woodC,'#ffffff',.5)}" stroke-width="2.6" fill="none" stroke-linecap="round"/>`;
-  else if(t==='rR'||t==='rL'){const f=t==='rL'?' transform="matrix(-1 0 0 1 64 0)"':'';s=`<g${f}><path d="M2 52H62V22Z" fill="${wood}" stroke="${WD}" stroke-width="3" stroke-linejoin="round"/><path d="M62 22V52H56V25Z" fill="${mix(woodC,'#000000',.3)}"/><path d="M5 50L59 25" stroke="${mix(woodC,'#ffffff',.5)}" stroke-width="2.5" stroke-linecap="round"/><path d="M12 46L52 28" stroke="#fff" stroke-width="2" stroke-dasharray="5 5" opacity=".8"/></g>`}
-  else if(t==='tr')s=`<path d="M10 58l6-16M54 58l-6-16" stroke="#1d1a3a" stroke-width="4.5" stroke-linecap="round"/><path d="M10 58l6-16M54 58l-6-16" stroke="#8a86a3" stroke-width="2" stroke-linecap="round"/><ellipse cx="32" cy="44" rx="27" ry="6" fill="${F('gbl')}" stroke="#1d1a3a" stroke-width="2.5"/><ellipse cx="32" cy="43" rx="20" ry="2.6" fill="#1d1a3a" opacity=".35"/>${gloss(12,39.5,16,2.2)}<path d="M12 48v5M22 49v5M32 50v5M42 49v5M52 48v5" stroke="#8a86a3" stroke-width="2" stroke-linecap="round"/>`;
-  else if(t==='sR'||t==='sL'){const f=t==='sL'?' transform="matrix(-1 0 0 1 64 0)"':'';s=`<g${f}><path d="M24 58L32 44 40 58Z" fill="${F('gpu')}" stroke="#1d1a3a" stroke-width="2.5" stroke-linejoin="round"/><path d="M4 52L60 36" stroke="${WD}" stroke-width="10" stroke-linecap="round"/><path d="M4 52L60 36" stroke="#ffb703" stroke-width="6" stroke-linecap="round"/><path d="M5 50L59 34.5" stroke="#ffe08a" stroke-width="2" stroke-linecap="round"/><circle cx="32" cy="44" r="2.6" fill="#1d1a3a"/><path d="M40 20h16m-6-6 6 6-6 6" stroke="#1d1a3a" stroke-width="3" fill="none" stroke-linecap="round"/></g>`}
-  else if(t==='fu')s=`<ellipse cx="32" cy="9" rx="26" ry="5" fill="#2f8a1e" stroke="#1d1a3a" stroke-width="2.5"/><path d="M6 9H58L40 37V58H24V37Z" fill="${F('ggn')}" stroke="#1d1a3a" stroke-width="2.5" stroke-linejoin="round" opacity=".95"/><ellipse cx="32" cy="9" rx="24" ry="3.6" fill="#1d5a12" opacity=".55"/><path d="M13 13L27 36V56" stroke="#fff" stroke-width="2.5" fill="none" opacity=".5" stroke-linecap="round"/><path d="M40 37V58" stroke="#000" stroke-width="3" opacity=".15"/>`;
-  else if(t==='ca')s=`<g class="cart"><path d="M10 30H54L50 46H14Z" fill="${F('ggo')}" stroke="#1d1a3a" stroke-width="2.5" stroke-linejoin="round"/><path d="M8 28H56" stroke="#1d1a3a" stroke-width="4" stroke-linecap="round"/><path d="M8 28H56" stroke="#ffd25a" stroke-width="2" stroke-linecap="round"/>${gloss(14,32,30,2.4)}<path d="M13 39H51" stroke="#c77700" stroke-width="2"/><circle cx="20" cy="50" r="6.5" fill="${F('gwh')}" stroke="#1d1a3a" stroke-width="1.5"/><circle cx="44" cy="50" r="6.5" fill="${F('gwh')}" stroke="#1d1a3a" stroke-width="1.5"/><circle cx="20" cy="50" r="2.2" fill="#ddd"/><circle cx="44" cy="50" r="2.2" fill="#ddd"/></g>`;
-  else if(t==='br')s=`<rect width="64" height="64" fill="${F('gwa')}"/><path d="M0 14q8-7 16 0t16 0 16 0 16 0" stroke="#bfeaff" stroke-width="3" fill="none"/><path d="M4 24V44M60 24V44" stroke="${WD}" stroke-width="4" stroke-linecap="round"/><path d="M2 30Q32 42 62 30" stroke="#8a4a1c" stroke-width="2.5" fill="none"/>${rail('M2 45H62',11)}<path d="M12 40v10M24 40v10M36 40v10M48 40v10" stroke="${WD}" stroke-width="2" opacity=".7"/>`;
-  else if(t==='pu')s=`<path d="M32 4V30" stroke="#1d1a3a" stroke-width="2.5"/><circle cx="32" cy="10" r="8" fill="${F('gsi')}" stroke="#1d1a3a" stroke-width="2.5"/><circle cx="32" cy="10" r="4.5" fill="none" stroke="#fff" stroke-width="1.4" opacity=".7"/><circle cx="32" cy="10" r="2.5" fill="#1d1a3a"/><path d="M18 30H46L42 52H22Z" fill="${F('gte')}" stroke="#1d1a3a" stroke-width="2.5" stroke-linejoin="round"/><ellipse cx="32" cy="30" rx="14" ry="3" fill="#0a6b6b" stroke="#1d1a3a" stroke-width="2"/><path d="M22 35L25 50" stroke="#fff" stroke-width="2.4" opacity=".5" stroke-linecap="round"/><path d="M48 20v28m-5-23 5-5 5 5" stroke="#1d1a3a" stroke-width="2.5" fill="none" stroke-linecap="round"/>`;
-  else if(t==='sw')s=`<path d="M6 4H58" stroke="${WD}" stroke-width="6" stroke-linecap="round"/><path d="M6 3H58" stroke="${mix(WOOD,'#ffffff',.4)}" stroke-width="1.8" stroke-linecap="round"/><path d="M20 4L22 42M44 4L42 42" stroke="#1d1a3a" stroke-width="2.5"/><path d="M15 42H49L47 49H17Z" fill="${F('gpk')}" stroke="#1d1a3a" stroke-width="2.5" stroke-linejoin="round"/>${gloss(19,43.5,24,2)}`;
-  else if(t==='do')s=`<ellipse cx="32" cy="50" rx="17" ry="3" fill="#1d1a3a" opacity=".25"/><g class="dom"><rect x="26" y="6" width="13" height="42" rx="3" fill="${F('giv')}" stroke="#1d1a3a" stroke-width="2.5"/><rect x="35" y="8" width="2.5" height="38" rx="1.2" fill="#000" opacity=".08"/><circle cx="32.5" cy="17" r="2.4" fill="#1d1a3a"/><circle cx="32.5" cy="37" r="2.4" fill="#1d1a3a"/><line x1="27.5" y1="27" x2="37.5" y2="27" stroke="#1d1a3a" stroke-width="1.5"/>${gloss(28,9,3,14)}</g>`;
-  return `<g filter="url(#psh${u})">${s}</g>`+(fixed?'<circle cx="8" cy="8" r="3.5" fill="#8d8aa3" stroke="#1d1a3a" stroke-width="1.2"/><circle cx="7" cy="7" r="1.2" fill="#fff" opacity=".7"/>':'')}
-function mSvg(inner,vb='0 0 64 64',extra=''){const u='m'+(++UID),o=PS;PS=u;const body=inner();PS=o;return `<svg viewBox="${vb}" aria-hidden="true"><defs>${mDefs(u)}${extra}</defs>${body}</svg>`}
-function mIcon(t){return mSvg(()=>mPiece(t==='cu'?'cr':FIRSTV[t]||t))}
-function mCell(c,x,y){const X=x*C,Y=y*C;if(!c)return '';const t=c.t;let s='';
-  if(t==='wall')s=`<rect width="64" height="64" fill="url(#mwall)"/><path d="M0 21H64M0 43H64M20 0V21M44 21V43M20 43V64" stroke="#8a4a1c" stroke-width="2.5"/><path d="M2 2.5H18M22 23.5H42M2 45.5H18M22 2.5H62M46 23.5H62M22 45.5H62" stroke="#f0a86a" stroke-width="2" opacity=".7"/><rect width="64" height="64" fill="none" stroke="#6b3812" stroke-width="2"/>`;
-  else if(t==='water')s=`<rect width="64" height="64" fill="url(#mwat)"/><path d="M0 14q8-7 16 0t16 0 16 0 16 0M0 38q8-7 16 0t16 0 16 0 16 0" stroke="#bfeaff" stroke-width="3" fill="none"/>`;
-  else if(t==='start')s=`<rect x="7.5" y="43.5" width="52" height="16" rx="6" fill="#000" opacity=".2"/><rect x="6" y="40" width="52" height="16" rx="6" fill="#2f6bff" stroke="#1d1a3a" stroke-width="2.5"/><rect x="11" y="43" width="42" height="3" rx="1.5" fill="#fff" opacity=".35"/><path d="${MG&&MG.L.dir==='L'?'M40 48H22m6-6-6 6 6 6':'M24 48h18m-6-6 6 6-6 6'}" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/>`;
-  else if(t==='goal')s=c.bell?`<path d="M18 46c0-18 6-28 14-28s14 10 14 28z" fill="#ffc93c" stroke="#1d1a3a" stroke-width="2.5"/><circle cx="32" cy="50" r="5" fill="#ffc93c" stroke="#1d1a3a" stroke-width="2.5"/><rect x="29" y="11" width="6" height="8" rx="2" fill="#1d1a3a"/><rect x="12" y="44" width="40" height="5" rx="2" fill="#b88414"/>`
-    :`<path d="M14 34h36l-5 24H19z" fill="#ff5a5f" stroke="#1d1a3a" stroke-width="2.5"/><path d="M14 34h36" stroke="#fff" stroke-width="3"/><path d="M44 34V8" stroke="#1d1a3a" stroke-width="2.5"/><path d="M44 8l14 5-14 5z" fill="#5cc93b" stroke="#1d1a3a" stroke-width="2"/>`;
-  else s=mPiece(t,c.fixed);
-  return `<g transform="translate(${X} ${Y})" data-cell="${x},${y}">${s}</g>`}
-function mDraw(){const g=MG.grid,run=MG.running;PS='';let s=`<defs>${mDefs('')}${mGrad('mgb',S.skin)}<linearGradient id="mwall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d98a4b"/><stop offset="1" stop-color="#b2632b"/></linearGradient><linearGradient id="mwat" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5fcaf2"/><stop offset="1" stop-color="#1f8fca"/></linearGradient><linearGradient id="msky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#bfe8ff"/><stop offset="1" stop-color="#fff6d6"/></linearGradient></defs><rect width="512" height="384" fill="url(#msky)"/>`;
-  for(let y=0;y<MH;y++)for(let x=0;x<MW;x++){const c=g[y][x];if(!c&&!run)s+=`<rect x="${x*C+5}" y="${y*C+5}" width="54" height="54" rx="10" fill="rgba(255,255,255,.55)" stroke="#7a86b8" stroke-width="2" stroke-dasharray="6 6"/>`;s+=mCell(c,x,y)}
-  const [sx,sy]=mstart(g);s+=`<g id="mball">${mBall(S.skin,sx*C+32,sy*C+31,10,'mgb')}</g>`;
-  s+=`<rect id="mhl" width="58" height="58" rx="12" fill="rgba(47,107,255,.12)" stroke-width="4" style="display:none;pointer-events:none"/>`;
-  $('#mboard').innerHTML=s}
-function mTray(){$('#mtray').innerHTML=Object.keys(MG.inv).map(k=>`<button class="mpc${MG.sel===k&&MG.mode==='place'?' on':''}" data-mp="${k}" ${MG.running?'disabled':''} aria-label="${MP[k].n.en}, ${MG.inv[k]} left">${mIcon(k)}<span>${show(MP[k].n)}</span><b>×${MG.inv[k]}</b></button>`).join('');
-  $('#mrem').classList.toggle('on',MG.mode==='remove');$$('#mrem,#mreset,#mgo').forEach(b=>b.disabled=MG.running)}
-function mMsg(o,talk){$('#mmsg').innerHTML=show(o);if(talk)say(o,'nar')}
-function mLoad(i){const L=MLEVELS[i];MG={i,L,grid:mgrid(L),inv:{...L.inv},sel:Object.keys(L.inv)[0],mode:'place',running:false};
-  $('#mmap').hidden=true;$('#mplay').hidden=false;$('#mtitle').innerHTML=show(cat(MT.lv(i+1),tr(': ',': ',': '),tr(...L.name)));mDraw();mTray();mMsg(MT.tip);
-  const nw=MNEW[i].filter(k=>!S.mSeen.includes(k));if(nw.length){S.mSeen.push(...nw);save();mModal(MT.newp,nw.map(k=>`<div class="mprev">${mIcon(k)}<div><h3>${show(MP[k].n)}</h3><p>${show(MP[k].d)}</p></div></div>`).join(''),[[MT.lets,()=>mMsg(MT.tip,1)]]);say(cat(MT.newp,tr(' ',' ',' '),MP[nw[0]].n,tr('. ','。',' '),MP[nw[0]].d),'nar')}else say(MT.tip,'nar')}
-function mModal(title,body,btns){$('#mmbody').innerHTML=`<h2>${show(title)}</h2>${body}`;$('#mmbtns').innerHTML=btns.map((b,i)=>`<button class="btn${i?' alt':''}" data-mb="${i}">${show(b[0])}</button>`).join('');
-  $('#mmodal').hidden=false;$$('#mmbtns [data-mb]').forEach(b=>b.onclick=()=>{$('#mmodal').hidden=true;btns[+b.dataset.mb][1]()});$('#mmbtns .btn')?.focus()}
-function mMap(){MG=null;$('#mmap').hidden=false;$('#mplay').hidden=true;$('#mtitle').innerHTML=show(T.mrun);
-  const done=S.mDone,allDone=MLEVELS.every((_,i)=>done[i]);
-  $('#mmap').innerHTML=`${allDone?`<p class="hint">${show(MT.all)}</p>`:''}<div class="mlv">${MLEVELS.map((L,i)=>{const lock=i>=S.mUnl,rw=MREWARD[i],isSkin=rw.startsWith('skin:');
-    return `<button class="mlc${lock?' locked':''}${done[i]?' done':''}" data-ml="${i}" aria-label="Level ${i+1}${lock?', locked':''}"><small>${show(MT.lv(i+1))}</small><h3>${show(tr(...L.name))}</h3>
-      <div class="mli">${Object.keys(L.inv).map(k=>`<span class="mi${MNEW[i].includes(k)?' nw':''}" title="${MP[k].n.en}">${mIcon(k)}${MNEW[i].includes(k)?'<em>NEW</em>':''}</span>`).join('')}</div>
-      <div class="mpz"><span>${show(MT.prize)}:</span>${isSkin?mIconSkin(rw.slice(5)):mIcon(rw)}</div>${done[i]?'<span class="mck">✓</span>':''}${lock?`<span class="lock">${lockI}</span>`:''}</button>`}).join('')}</div>
-    <h3 style="margin-top:22px">${show(MT.marbles)}</h3><div class="msk">${S.skins.map(k=>`<button class="${S.skin===k?'on':''}" data-skin="${k}" title="${MSK[k].n.en}">${mIconSkin(k)}<span>${show(MSK[k].n)}</span></button>`).join('')}</div>`}
-function mOpen(){header();if(MG)mLoad(MG.i);else mMap()}
-function mClick(e){if(!MG||MG.running||performance.now()-MSUPP<400)return;const r=$('#mboard').getBoundingClientRect(),x=Math.floor((e.clientX-r.left)/r.width*MW),y=Math.floor((e.clientY-r.top)/r.height*MH);
-  if(x<0||y<0||x>=MW||y>=MH)return;const c=MG.grid[y][x];
-  if(MG.mode==='remove'){if(c&&c.placed){MG.inv[KEYOF(c.t)]++;MG.grid[y][x]=c.t==='br'?{t:'water'}:null;tick();mDraw();mTray()}else if(c&&c.fixed)mMsg(MT.fixed);return}
-  const onWater=c&&c.t==='water';if(c&&!(onWater&&MG.sel==='br')){if(c.placed&&TURN[c.t]){c.t=TURN[c.t];tick();mDraw();mMsg(MT.turned)}else if(c.fixed)mMsg(MT.fixed);else if(onWater)mMsg(MT.water,1);return}
-  if(!c&&MG.sel==='br')return mMsg(MT.bronly,1);
-  if(!MG.sel)return mMsg(MT.pick,1);if(!MG.inv[MG.sel])return mMsg(MT.none,1);
-  MG.inv[MG.sel]--;MG.grid[y][x]={t:FIRSTV[MG.sel]||MG.sel,placed:1};tone(660,.06,'triangle',.1);mDraw();mTray()}
-
-/* --- drag and drop for marble pieces --- */
-let MDRAG=null,MSUPP=0;
-function mCellAt(cx,cy){const r=$('#mboard').getBoundingClientRect();if(cx<r.left||cx>r.right||cy<r.top||cy>r.bottom)return null;
-  return [Math.min(MW-1,Math.floor((cx-r.left)/r.width*MW)),Math.min(MH-1,Math.floor((cy-r.top)/r.height*MH))]}
-function mCanDrop(k,x,y){const c=MG.grid[y][x];return k==='br'?!!(c&&c.t==='water'):!c}
-function mDragStart(e,src){if(!MG||MG.running||e.button>0)return;
-  let k,t,from=null;
-  if(src==='tray'){const b=e.target.closest('[data-mp]');if(!b)return;k=b.dataset.mp;if(!MG.inv[k])return;t=FIRSTV[k]||k}
-  else{const at=mCellAt(e.clientX,e.clientY);if(!at)return;const c=MG.grid[at[1]][at[0]];if(!c||!c.placed)return;k=KEYOF(c.t);t=c.t;from=at}
-  MDRAG={k,t,from,src,x0:e.clientX,y0:e.clientY,on:false,id:e.pointerId}}
-function mDragMove(e){const d=MDRAG;if(!d||e.pointerId!==d.id)return;
-  if(!d.on){if(Math.hypot(e.clientX-d.x0,e.clientY-d.y0)<8)return;d.on=true;
-    if(d.from){const [fx,fy]=d.from;MG.grid[fy][fx]=d.k==='br'?{t:'water'}:null;mDraw()}
-    const g=document.createElement('div');g.className='mghost';g.innerHTML=mSvg(()=>mPiece(d.t));document.body.appendChild(g);d.g=g;tone(520,.05,'triangle',.08)}
-  e.preventDefault();const sz=Math.max(56,$('#mboard').getBoundingClientRect().width/MW);d.g.style.width=d.g.style.height=sz+'px';
-  d.g.style.transform=`translate(${e.clientX-sz/2}px,${e.clientY-sz/2}px)`;
-  const at=mCellAt(e.clientX,e.clientY),hl=$('#mhl');
-  if(at){const ok=mCanDrop(d.k,at[0],at[1]);hl.setAttribute('x',at[0]*C+3);hl.setAttribute('y',at[1]*C+3);hl.setAttribute('stroke',ok?'#2f6bff':'#e8302a');hl.style.display=''}else hl.style.display='none'}
-function mDragEnd(e){const d=MDRAG;if(!d||e.pointerId!==d.id)return;MDRAG=null;if(!d.on)return;
-  MSUPP=performance.now();d.g.remove();
-  if(e.type==='pointercancel'){if(d.from)MG.grid[d.from[1]][d.from[0]]={t:d.t,placed:1};mDraw();mTray();return}
-  const at=mCellAt(e.clientX,e.clientY);
-  if(at&&mCanDrop(d.k,at[0],at[1])){if(d.src==='tray')MG.inv[d.k]--;MG.grid[at[1]][at[0]]={t:d.t,placed:1};MG.sel=d.k;MG.mode='place';tone(660,.06,'triangle',.1)}
-  else if(!at&&d.from){MG.inv[d.k]++;tick();mMsg(MT.back)}
-  else{if(d.from)MG.grid[d.from[1]][d.from[0]]={t:d.t,placed:1};if(at){const c=MG.grid[at[1]][at[0]];mMsg(d.k==='br'?MT.bronly:c&&c.fixed?MT.fixed:c&&c.t==='water'?MT.water:MT.full,1);oops()}}
-  mDraw();mTray()}
-function mPath(r){const P=[],add=(x,y)=>P.push([x,y]);const [sx,sy]=mstart(MG.grid);add(sx*C+32,sy*C+31);
-  for(const st of r.steps.slice(1)){const X=st.x*C,Y=st.y*C;
-    if(st.k==='roll'||st.k==='fall'||st.k==='land')add(X+32,Y+31);
-    else if(st.k==='fly')add(X+32,Y+18);
-    else if(st.k==='curve'){const ex=st.d==='L'?X:X+64;for(let i=1;i<=10;i++){const t=i/10,a=(1-t)*(1-t),b=2*(1-t)*t,c=t*t;add(a*(X+32)+b*(X+32)+c*ex,a*Y+b*(Y+31)+c*(Y+31))}}
-    else if(st.k==='bounce'){add(st.d==='L'?X+12:X+52,Y+31);add(X+32,Y+31)}
-    else if(st.k==='loop'){add(X+32,Y+31);const sg=st.d==='R'?1:-1;for(let i=1;i<=24;i++){const a=Math.PI/2-sg*i/24*2*Math.PI;add(X+32+11*Math.cos(a),Y+20+11*Math.sin(a))}add(X+32,Y+31)}
-    else if(st.k==='hit')add(st.d==='L'?X+46:X+18,Y+31);
-    else if(st.k==='goal'){add(X+32,Y+31);add(X+32,Y+44)}
-    else if(st.k==='bump'){const p=P[P.length-1];const bx=st.d==='R'?X-10:st.d==='L'?X+74:X+32,by=st.d==='D'?Y-10:Y+31;add(bx,by);add((bx+p[0])/2,(by+p[1])/2)}
-    else if(st.k==='uphill'){const p=P[P.length-1];add(st.d==='R'?X+22:X+42,Y+28);add(p[0],p[1])}
-    else if(st.k==='ramp'){add(X+32,Y+26);add(X+(st.d==='R'?60:4),Y+14)}
-    else if(st.k==='tramp'){add(X+32,Y+36);add(X+32+(st.d==='R'?14:-14),Y+4)}
-    else if(st.k==='seesaw'){add(X+32,Y+31);add(X+32+(st.d==='R'?16:-16),Y+12)}
-    else if(st.k==='funnel'){add(X+32,Y+16);add(X+32,Y+31)}
-    else if(st.k==='cartin'){add(X+32,Y+24);P.cart=P.cart||{s:P.length-1,x:st.x,y:st.y}}
-    else if(st.k==='cart'){add(X+32,Y+24);P.cart.e=P.length-1}
-    else if(st.k==='lift')add(X+32,Y+31);
-    else if(st.k==='swing'){add(X+32,Y+40);add(X+32+(st.d==='R'?-14:14),Y+30);add(X+32+(st.d==='R'?10:-10),Y+22)}
-    else if(st.k==='splash'){add(X+32,Y+31);add(X+32,Y+56)}
-    else if(st.k==='off'){add(X+32,Y+31);add(X+32,Y+420)}}
-  return P}
-function mGo(){if(!MG||MG.running)return;const r=msim(MG.grid,MG.L.dir);MG.running=true;mDraw();mTray();mMsg(tr('Rolling...','ころころ…','데굴데굴…'));
-  const P=mPath(r),ball=$('#mball'),len=[0];for(let i=1;i<P.length;i++)len.push(len[i-1]+Math.hypot(P[i][0]-P[i-1][0],P[i][1]-P[i-1][1]));
-  const total=len[len.length-1],sp=matchMedia('(prefers-reduced-motion: reduce)').matches?2000:240,t0=performance.now();let lastT=0;
-  const [sx,sy]=mstart(MG.grid),bx=sx*C+32,by=sy*C+31;
-  const frame=now=>{if(!MG||!MG.running)return;const dist=Math.min(total,(now-t0)/1000*sp);let i=1;while(i<len.length-1&&len[i]<dist)i++;
-    const seg=len[i]-len[i-1]||1,f=Math.max(0,Math.min(1,(dist-len[i-1])/seg)),px=P[i-1][0]+(P[i]?P[i][0]-P[i-1][0]:0)*f,py=P[i-1][1]+(P[i]?P[i][1]-P[i-1][1]:0)*f;
-    ball.setAttribute('transform',`translate(${px-bx} ${py-by})`);if(P.cart&&P.cart.e!=null){const cg=document.querySelector(`#mboard [data-cell="${P.cart.x},${P.cart.y}"]`);if(cg&&i-1>=P.cart.s){const j=Math.min(i,P.cart.e),f2=i>P.cart.e?1:f,qx=i>P.cart.e?P[P.cart.e][0]:px;cg.setAttribute('transform',`translate(${qx-32} ${P.cart.y*C})`)}}if(now-lastT>90){tone(220+Math.random()*60,.03,'sine',.03);lastT=now}
-    if(dist<total)requestAnimationFrame(frame);else mAfter(r)};
-  requestAnimationFrame(frame)}
-function mAfter(r){const fin=()=>{if(!MG)return;if(r.res==='win')mWin(r);else{MG.running=false;oops();if(r.res==='splash')ball().setAttribute('opacity','.25');mMsg(MRES[r.res]||MRES.stuck,1);mTray()}};
-  const ball=()=>$('#mball');
-  if(r.dominos.length){r.dominos.forEach(([x,y,d],k)=>setTimeout(()=>{const g=document.querySelector(`#mboard [data-cell="${x},${y}"] .dom`);if(g){g.style.transformBox='fill-box';g.style.transformOrigin=d==='R'?'right bottom':'left bottom';g.style.transition='transform .22s ease-in';g.style.transform=`rotate(${d==='R'?78:-78}deg)`}tone(500+k*60,.05,'square',.05)},k*200));
-    setTimeout(()=>{if(r.res==='win'){[880,1175,1568].forEach((f,i)=>tone(f,.5,'sine',.1,i*.05))}fin()},r.dominos.length*200+300)}else fin()}
-function mWin(r){const i=MG.i,first=!S.mDone[i];S.mDone[i]=true;S.mUnl=Math.max(S.mUnl,Math.min(MLEVELS.length,i+2));const rw=MREWARD[i];let body='',title=r.byDomino?MRES.dom:MRES.win;
-  if(first){if(rw.startsWith('skin:')){const k=rw.slice(5);if(!S.skins.includes(k))S.skins.push(k);S.skin=k;body=`<p class="mwon">${show(MT.wons)}</p><div class="mprev">${mIconSkin(k)}<div><h3>${show(MSK[k].n)}</h3></div></div>`}
-    else body=`<p class="mwon">${show(MT.wonp)}</p><div class="mprev">${mIcon(rw)}<div><h3>${show(MP[rw].n)}</h3><p>${show(MP[rw].d)}</p></div></div>`}
-  save();fanfare();confetti(50);mMsg(title,1);
-  const btns=[];if(i+1<MLEVELS.length)btns.push([MT.next,()=>mLoad(i+1)]);btns.push([MT.levels,()=>mMap()]);
-  setTimeout(()=>{if(MG&&MG.i===i){MG.running=false;mModal(title,body,btns)}},900)}
-function mBind(){$('#mboard').addEventListener('click',mClick);
-  $('#mboard').addEventListener('pointerdown',e=>mDragStart(e,'board'));$('#mtray').addEventListener('pointerdown',e=>mDragStart(e,'tray'));
-  window.addEventListener('pointermove',mDragMove,{passive:false});window.addEventListener('pointerup',mDragEnd);window.addEventListener('pointercancel',mDragEnd);
-  $('#mtray').addEventListener('click',e=>{const b=e.target.closest('[data-mp]');if(!b||!MG||performance.now()-MSUPP<400)return;MG.sel=b.dataset.mp;MG.mode='place';mTray();say(MP[MG.sel].d,'nar');mMsg(cat(MP[MG.sel].n,tr(': ','：',': '),MP[MG.sel].d))});
-  $('#mrem').onclick=()=>{if(!MG)return;MG.mode=MG.mode==='remove'?'place':'remove';mTray()};
-  $('#mreset').onclick=()=>{if(!MG)return;for(let y=0;y<MH;y++)for(let x=0;x<MW;x++)if(MG.grid[y][x]&&MG.grid[y][x].placed)MG.grid[y][x]=null;MG.inv={...MG.L.inv};mDraw();mTray()};
-  $('#mgo').onclick=mGo;$('#mback').onclick=()=>{if(MG&&!$('#mplay').hidden){MG.running=false;mMap()}else go('home')};
-  $('#mmap').addEventListener('click',e=>{const l=e.target.closest('[data-ml]');if(l){const i=+l.dataset.ml;if(i<S.mUnl)mLoad(i);else oops();return}
-    const sk=e.target.closest('[data-skin]');if(sk){S.skin=sk.dataset.skin;save();happy();mMap()}});
-  $('#mtog').onclick=()=>{S.marble=!S.marble;save();mBand();header();if(S.marble){happy();say(T.mrunp,'nar')}};
-  $('#mplayb').onclick=()=>go('marble')}
-function mBand(){$('#mtog').innerHTML=show(S.marble?MT.off:MT.on);$('#mtog').className='btn '+(S.marble?'alt':'blue');$('#mplayb').hidden=!S.marble;$('#mplayb').innerHTML=show(MT.play);
-  $('#mbandart').innerHTML=mSvg(()=>`<g transform="scale(.5)"><g transform="translate(0 64)">${mPiece('st')}</g><g transform="translate(64 64)">${mPiece('st')}</g><g transform="translate(128 64)">${mPiece('lo')}</g><g transform="translate(192 64)">${mPiece('st')}</g><g transform="translate(256 64)">${mPiece('st')}</g><g transform="translate(320 64)">${mPiece('do')}</g><g transform="translate(384 64)">${mPiece('do')}</g><g transform="translate(448 64)"><path d="M18 46c0-18 6-28 14-28s14 10 14 28z" fill="#ffc93c" stroke="#1d1a3a" stroke-width="2.5"/></g>${mBall(S.skin,60,95,12,'bg1')}</g>`,'0 0 256 128',mGrad('bg1',S.skin))}
-T.mgo=MT.go;T.mrem=MT.rem;T.mclr=MT.clr;T.mpcs=MT.pieces;
-function mRelang(){if(MG&&!$('#mplay').hidden){$('#mtitle').innerHTML=show(cat(MT.lv(MG.i+1),tr(': ',': ',': '),tr(...MG.L.name)));mTray();mMsg(MT.tip)}else mMap()}
 
 /* ---------- speak & listen ---------- */
 const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
@@ -1148,7 +662,7 @@ const SLX={
   quiet:tr("I didn't hear anything. Press the microphone and speak a little louder.",'なにも きこえなかったよ。マイクを おして、すこし おおきな こえで いってね。','아무것도 안 들렸어요. 마이크를 누르고 조금 더 크게 말해요.'),
   blocked:tr("The microphone isn't available here, so let's listen instead.",'ここでは マイクが つかえないので、きく もんだいに するね。','여기서는 마이크를 쓸 수 없어서 듣기 문제로 바꿀게요.'),
   sayIn:tr('Say it in:','いう ことば：','말할 언어:'),
-  tip:qw(tr('Listen carefully, and say the time like a grown-up would: "half past 3" or "3:30".','よく きいてね。じかんは「3じはん」や「3じ 15ふん」の ように いってね。','잘 들어요. 시간은 "3시 반"이나 "3시 15분"처럼 말해요.'),tr('Listen carefully, and say the time out loud, like "3 o\'clock" or "3:30".','よく きいてね。じかんは「3じ」や「3じ 30ぷん」の ように いってね。','잘 들어요. 시간은 "3시"나 "3시 30분"처럼 말해요.'))
+  tip:tr('Listen carefully, and say the time out loud, like "3 o\'clock" or "3:30".','よく きいてね。じかんは「3じ」や「3じ 30ぷん」の ように いってね。','잘 들어요. 시간은 "3시"나 "3시 30분"처럼 말해요.')
 };
 T.slrun=SLX.run;T.slp=SLX.p;
 
@@ -1204,10 +718,10 @@ function listen(lg,onAlts,onErr){slStop();let fin=false;const done=f=>{if(fin)re
 
 /* --- level map --- */
 function slMap(){header();$('#slnote').innerHTML=show(SLBLOCK?SLX.no:SLX.ok);$('#slhow').innerHTML=show(SLX.how);
-  $('#sllevels').innerHTML=LV.map((l,i)=>{const lock=i>=S.slUnl,p=PALS[l.pal];
+  $('#sllevels').innerHTML=LV.map((l,i)=>{const lock=i>=S.slUnl;
     return `<button class="lv${lock?' locked':''}" data-sl="${i}" ${lock?'aria-disabled="true"':''} aria-label="Speak and listen level ${i+1}, ${l.name.en}${lock?', locked':''}">
-      <div class="top-c" style="background:${col(l.pal)}33">${pal(l.pal,'happy',i===0?.95:1.1)}</div>
-      <small>${show(cat(SLX.lv(i+1),tr(' · '+p.name,' ・ '+p.name,' · '+p.name)))}</small><h3>${show(l.name)}</h3>
+      <div class="top-c" style="background:${LC[i]}33"><div class="lvclk">${lvClock(i)}</div></div>
+      <small>${show(SLX.lv(i+1))}</small><h3>${show(l.name)}</h3>
       <div class="stars">${[0,1,2].map(k=>star(k<S.slStars[i])).join('')}</div>
       ${lock?`<span class="lock">${lockI}</span>`:''}</button>`}).join('')}
 function slTypes(){const L=shuffle(['hclk','hdig','hclk','hdig','hclk']);if(SLBLOCK)return shuffle([...L,'hclk','hdig','hclk','hdig','hdig']);
@@ -1261,36 +775,20 @@ function start(d){let ls=null;try{ls=JSON.parse(localStorage.getItem(K))}catch(e
   S=Object.assign(def(),ls||{},(d&&d.S)||{});if(!Array.isArray(S.stars)||S.stars.length!==5)S.stars=[0,0,0,0,0];if(!Array.isArray(S.slStars)||S.slStars.length!==5)S.slStars=[0,0,0,0,0];if(!LANGS[S.lang])S.lang='en';
   if(d&&typeof d.LT==='number')LT=d.LT;
   window.claude?.hot?.snapshot?.(()=>({S,LT}));
-  $('#logo').innerHTML=pal('pip','happy',1.1);$('#sico').innerHTML=star(1);$('#bico').innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="10" r="7" fill="#ff5a5f" stroke="currentColor" stroke-width="2"/><path d="M8 16l-2 6 3-1 2 2 1-6m4-1l2 6-3-1-2 2-1-6" fill="#2f6bff"/></svg>';
+  $('#logo').innerHTML=buddy('happy',.34);$('#sico').innerHTML=star(1);$('#bico').innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="10" r="7" fill="#ff5a5f" stroke="currentColor" stroke-width="2"/><path d="M8 16l-2 6 3-1 2 2 1-6m4-1l2 6-3-1-2 2-1-6" fill="#2f6bff"/></svg>';
   $('#lsay').innerHTML=spk(1);$('#lins').innerHTML=VOICE;
   hsvg=mountClock($('#hclock'),0,{help:0});
   const live=()=>{const n=new Date();setHands(hsvg,(n.getHours()%12)*60+n.getMinutes())};live();setInterval(live,5000);
-  try{const v=JSON.parse(localStorage.getItem(PK));if(v&&typeof v==='object')PICS={pics:v.pics||{},names:v.names||{},colors:v.colors||{},voices:v.voices||{},vja:v.vja||{},vko:v.vko||{}}}catch(e){}
-  applyNames();
-  document.addEventListener('change',async e=>{const up=e.target.closest('[data-up]'),nm=e.target.closest('[data-nm]');
-    if(up&&up.files[0]){const k=up.dataset.up;msg(tr('Adding picture...','しゃしんを いれているよ…'));
-      try{PICS.pics[k]=await shrink(up.files[0]);if(!savePics()){delete PICS.pics[k];savePics();msg(tr('That picture is too big to save. Try a smaller one, or remove another picture first.','しゃしんが おおきすぎて ほぞん できません。ちいさい しゃしんに するか、ほかの しゃしんを けしてね。'))}else{msg(tr('Picture added for '+PALS[k].name+'!',PALS[k].name+' の しゃしんを いれたよ！',PALS[k].name+'의 사진을 넣었어요!'));happy()}}
-      catch(err){msg(tr('Sorry, that file could not be read as a picture. Try a JPG or PNG.','ごめんね、その ファイルは よめませんでした。JPG か PNG で ためしてね。'))}
-      up.value='';renderPals();renderMeet();renderHome();$('#logo').innerHTML=pal('pip','happy',1.1)}
-    const ci=e.target.closest('[data-colin]');if(ci&&okHex(ci.value))setCol(ci.dataset.colin,ci.value);
-    const vs=e.target.closest('[data-voice]');if(vs){const box=vs.dataset.vl==='ja'?PICS.vja:PICS.voices,k=vs.dataset.voice;if(vs.value)box[k]=vs.value;else delete box[k];savePics();
-      const keep=S.lang;if(keep==='mix')S.lang=vs.dataset.vl;hello(k);S.lang=keep}
-    if(nm){PICS.names[nm.dataset.nm]=nm.value.slice(0,16);savePics();applyNames();renderPals();renderMeet();renderHome()}});
   document.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g){go(g.dataset.go);return}
     const lb=e.target.closest('[data-lang]');if(lb){S.lang=lb.dataset.lang;save();applyLang();say(tr('English','にほんご','한국어'));return}
-    const lv=e.target.closest('[data-lv]');if(lv){const i=+lv.dataset.lv;if(i<S.unlocked)startRound(i);else{oops();lv.animate?.([{transform:'translateX(-6px)'},{transform:'translateX(6px)'},{transform:'none'}],{duration:300})}return}
-    const pp=e.target.closest('[data-pal]');if(pp){const p=PALS[pp.dataset.pal];happy();speak(tr('Hi! I am '+p.name+'!','こんにちは！ '+p.name+' だよ！','안녕! 나는 '+p.name+'!'),pp.dataset.pal);pp.firstElementChild.classList.remove('cheer');void pp.offsetWidth;pp.firstElementChild.classList.add('cheer')}});
-  $('#meet').addEventListener('click',e=>{const hb=e.target.closest('[data-hello]');if(hb){hello(hb.dataset.hello);return}
-    const sb=e.target.closest('[data-col]');if(sb){const [n,c]=SW[+sb.dataset.ci];setCol(sb.dataset.col,c,n);return}
-    const cr=e.target.closest('[data-colreset]');if(cr){setCol(cr.dataset.colreset,null);return}
-    const rm=e.target.closest('[data-rm]');if(rm){const k=rm.dataset.rm;delete PICS.pics[k];savePics();msg(tr('Picture removed. '+PALS[k].name+' is back to blocks.','しゃしんを けしたよ。'+PALS[k].name+' は ブロックに もどったよ。','사진을 지웠어요. '+PALS[k].name+'은(는) 다시 블록이에요.'));renderPals();renderMeet();renderHome();$('#logo').innerHTML=pal('pip','happy',1.1)}});
+    const lv=e.target.closest('[data-lv]');if(lv){const i=+lv.dataset.lv;if(i<S.unlocked)startRound(i);else{oops();lv.animate?.([{transform:'translateX(-6px)'},{transform:'translateX(6px)'},{transform:'none'}],{duration:300})}return}});
   $('#go').onclick=()=>{let i=0;for(let k=0;k<S.unlocked;k++)if(S.stars[k]<3){i=k;break}else i=k;startRound(i)};
   $('#unlock').onclick=()=>{S.unlocked=LV.length;save();renderHome()};
   document.addEventListener('click',e=>{const box=e.target.closest('.rst');if(!box)return;const q=box.querySelector('.rstq'),d=box.querySelector('.rstdone');
     if(e.target.closest('.rst-open')){q.hidden=!q.hidden;d.textContent='';if(!q.hidden){q.scrollIntoView({block:'nearest',behavior:'smooth'});box.querySelector('.rst-no').focus({preventScroll:true})}}
     else if(e.target.closest('.rst-no'))q.hidden=true;
-    else if(e.target.closest('.rst-yes')){const keep={sound:S.sound,voice:S.voice,hm:S.hm,hp:S.hp,lang:S.lang,qw:S.qw,marble:S.marble,sl:S.sl};
-      S=Object.assign(def(),keep);MG=null;R=null;save();q.hidden=true;applyLang();if(view==='badges')renderBadges();
+    else if(e.target.closest('.rst-yes')){const keep={sound:S.sound,voice:S.voice,hm:S.hm,lang:S.lang,sl:S.sl};
+      S=Object.assign(def(),keep);R=null;save();q.hidden=true;applyLang();if(view==='badges')renderBadges();
       d.innerHTML=show(tr('All progress has been reset. Ready for a fresh start!','きろくを リセットしました。さあ、さいしょから はじめよう！','기록을 모두 지웠어요. 처음부터 시작해요!'));box.querySelector('.rst-open').focus()}});
   $('#snd').onclick=()=>{S.sound=!S.sound;save();header();if(S.sound)happy()};
   $$('[data-add]').forEach(b=>b.onclick=()=>{LT=mod(LT+(+b.dataset.add),720);setHands(lsvg,LT);updLearn();tick()});
@@ -1302,13 +800,11 @@ function start(d){let ls=null;try{ls=JSON.parse(localStorage.getItem(K))}catch(e
   $('#voice').onclick=()=>{S.voice=!S.voice;if(!S.sound&&S.voice)S.sound=true;save();header();if(S.voice)say(tr('Read aloud is on. I will read the questions to you.','よみあげ オン。もんだいを よむね。'))};
   document.addEventListener('click',e=>{const lv=e.target.closest('[data-go=learn]');if(lv)setTimeout(()=>say(LEARN),200)});
   $('#hm').onchange=e=>{S.hm=e.target.checked;save();drawLearn()};
-  $('#hp').onchange=e=>{S.hp=e.target.checked;save();drawLearn()};
-  $$('.qwt').forEach(c=>c.onchange=e=>{S.qw=e.target.checked;save();applyLang();if(view==='learn')updLearn()});
   $('#sllevels').addEventListener('click',e=>{const b=e.target.closest('[data-sl]');if(!b)return;const i=+b.dataset.sl;if(i<S.slUnl)startRound(i,true);else oops()});
   $('#stog').onclick=()=>{S.sl=!S.sl;save();slBand();header();if(S.sl){happy();say(SLX.p,'nar')}};
   $('#splayb').onclick=()=>go('speak');
   $('#slart').innerHTML=`<div class="bub2">${EAR}</div><div class="bub2">${MIC}</div>`;
-  mBind();go('home');applyLang()}
+  go('home');applyLang()}
 const h=window.claude?.hot;h?.ready?h.ready(start):start(h?.data??{});
 })();
 </script>

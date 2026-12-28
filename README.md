@@ -1,38 +1,19 @@
-# Tick Tock Blocks
+# Tick Tock Time
 
-A colourful game that helps young children learn to tell the time, on analog and digital clocks.
+A colourful game that helps young children learn to tell the time on analog and digital clocks.
+
+Play it at https://ccabiles.github.io/tick-tock-blocks/
 
 ## Features
 
-- Five levels: o'clock, half past, quarters, five minutes and every minute
-- Four kinds of question: read the clock, match the words, find the right clock, and drag the hands to set the time
+- Five levels: o'clock, thirty minutes, 15/30/45, five minutes, every minute
+- Four question types: read the clock, match the words, find the matching clock, move the hands
+- Times are said the way a digital clock reads: "three fifteen", "three thirty", "three forty-five"
 - Stars, streaks and 17 achievement badges
-- A practice clock with draggable hands that reads the time aloud
-- Play in English, Japanese (日本語), Korean (한국어), or English mixed with Japanese or Korean
-- Read-aloud mode for children who can't read yet, with a different voice for each character
-- Paint each character a colour of your choice, or add your own picture and name (saved in your browser)
-
-## Play
-
-Open `index.html` in a web browser. It's a single file with no build step.
-Progress is saved in the browser's local storage.
-
-To host it for free, turn on GitHub Pages in the repository settings (Settings → Pages → Deploy from branch → `main`, root folder).
-
-## Voices
-
-The game uses the voices built into your device or browser. It picks the most natural-sounding
-ones it can find and gives each character its own pitch and pace. For the best voices:
-
-- **Microsoft Edge** (Windows or Mac) has very natural "Online (Natural)" voices.
-- **iPhone / iPad**: Settings → Accessibility → Spoken Content → Voices → English, then download an
-  "Enhanced" or "Premium" voice.
-- **Mac**: System Settings → Accessibility → Spoken Content → System voice → Manage Voices.
-- **Android**: Settings → Accessibility → Text-to-speech, and install a high-quality voice.
-
-You can pick a voice for each character under "Meet the Block Pals".
-
-For Japanese, the game uses a Japanese voice on the device (for example Kyoko or O-Ren on Apple devices, or Nanami in Microsoft Edge). For Korean, it uses a Korean voice (for example Yuna on Apple devices, or SunHi in Microsoft Edge).
+- Practice clock with draggable hands, the digital time and the time in words
+- Read-aloud instructions for children who can't read yet
+- English, Japanese, Korean, or English mixed with Japanese or Korean
+- Grown-ups button to reset all progress
 
 ## Speak & listen (optional)
 
@@ -41,11 +22,13 @@ clock or digital time) with speaking questions (look at a clock, press the micro
 Answers can be spoken in English, Japanese or Korean.
 
 Speaking needs a browser with speech recognition (Chrome, Edge or Safari) and the game opened from
-its own web address, such as GitHub Pages. Elsewhere, every question becomes a listening question.
+its own web address. Elsewhere, every question becomes a listening question.
 
-## Marble run (optional)
+## Add it to a home screen
 
-Turn it on from the home page. Build a track so the marble reaches the goal across 17 puzzle levels.
-Each level previews its new piece, and winning a level unlocks a new piece or marble.
-Pieces: straight track, curves, bumpers, loops, dominoes, jump ramps, trampolines, see-saws,
-funnels, carts, bridges, pulleys and swings.
+On iPhone or iPad, open the website in Safari, tap Share, then Add to Home Screen.
+On Android, use Chrome's menu, then Add to Home screen.
+
+## Running locally
+
+Open `index.html` in any modern browser. Progress is saved in the browser's local storage.
