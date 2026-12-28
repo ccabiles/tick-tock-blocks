@@ -9,11 +9,18 @@ Play it at https://ccabiles.github.io/tick-tock-blocks/
 - Five levels: o'clock, thirty minutes, 15/30/45, five minutes, every minute
 - Four question types: read the clock, match the words, find the matching clock, move the hands
 - Times are said the way a digital clock reads: "three fifteen", "three thirty", "three forty-five"
-- Stars, streaks and 17 achievement badges
+- Stars, streaks and 18 achievement badges
 - Practice clock with draggable hands, the digital time and the time in words
 - Read-aloud instructions for children who can't read yet
 - English, Japanese, or English mixed with Japanese
 - Grown-ups button to reset all progress
+
+## My day
+
+A picture schedule of the day. Drag pictures (wake up, brush teeth, get dressed, breakfast, school,
+lunch, play time, homework, dinner, bath time, story time, sleep) onto times grouped into morning,
+afternoon, evening and night. Each time shows an analog clock, the digital time and the time in words.
+Times can be changed with − and +, and Read my day reads the whole schedule aloud.
 
 ## Speak & listen (optional)
 

@@ -191,7 +191,32 @@ footer{padding:22px 18px 40px;text-align:center;color:var(--soft);font-size:14px
 .view{padding-bottom:40px}
 .mbw{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:center}
 @media(max-width:760px){.mbw{grid-template-columns:minmax(0,1fr)}}
-.slb{background:#e8458b;color:#fff}.slb h2{color:#fff}
+.slb{background:#e8458b;color:#fff}
+.dayb{background:#2fb36a;color:#fff}.dayb h2{color:#fff}
+#dayart{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}#dayart div{width:96px;height:96px;background:#fff;border:3px solid var(--line);border-radius:22px;box-shadow:0 6px 0 var(--line);display:grid;place-items:center}#dayart svg{width:72px;height:72px}
+.dgrid{display:grid;grid-template-columns:320px minmax(0,1fr);gap:22px;align-items:start}
+.dside{position:sticky;top:10px;background:var(--card);border:3px solid var(--line);border-radius:22px;padding:14px;box-shadow:0 6px 0 var(--line)}
+.dside h2,#dschh{margin:0 0 10px;font-size:22px}
+.dtray{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.dact{display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 4px;border-radius:16px;border:3px solid var(--line);background:#fff;color:#1d1a3a;font-weight:700;font-size:14px;line-height:1.15;touch-action:none;cursor:grab;box-shadow:0 4px 0 var(--line);user-select:none;-webkit-user-select:none}
+.dact svg{width:54px;height:54px;pointer-events:none}.dact span{pointer-events:none}.dact .jp{font-size:.8em}
+.dact.on{background:#ffe27a;outline:3px solid var(--blue);outline-offset:2px}
+.dtools{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}.dtools #dread{grid-column:1/-1;display:flex;align-items:center;justify-content:center;gap:8px}.dtools #dread svg{width:26px;height:26px}
+.dpart{display:flex;align-items:center;gap:8px;margin:16px 0 6px;font-size:20px}.dpart svg{width:32px;height:32px}
+.dslot{display:grid;grid-template-columns:76px 150px minmax(0,1fr);gap:12px;align-items:center;padding:10px;margin-bottom:10px;border:3px solid var(--line);border-radius:20px;background:var(--card);box-shadow:0 5px 0 var(--line)}
+.dslot.dp-morning{background:light-dark(#fff6da,#3a3320)}.dslot.dp-afternoon{background:light-dark(#e3f4ff,#1f3140)}.dslot.dp-evening{background:light-dark(#ffe6d6,#3d2a20)}.dslot.dp-night{background:light-dark(#e6e2ff,#26224a)}
+.dslot.hl{outline:4px solid var(--blue);outline-offset:2px;transform:scale(1.01)}
+.dclk svg{width:76px;height:76px;display:block}
+.dtime b{font-size:30px;display:block;line-height:1}.dtime small{display:block;color:var(--soft);font-weight:600;margin:4px 0}
+.dadj{display:flex;gap:6px}.dadj button{width:40px;height:36px;border-radius:12px;border:3px solid var(--line);background:#fff;color:#1d1a3a;font-size:20px;font-weight:700}
+.dbox{position:relative;min-height:96px;border:3px dashed color-mix(in srgb,var(--line) 45%,transparent);border-radius:16px;display:flex;align-items:center;justify-content:center;padding:6px}
+.dbox .dact{flex-direction:row;gap:10px;font-size:18px;padding:6px 14px 6px 6px}.dbox .dact svg{width:70px;height:70px}
+.dph{color:var(--soft);font-weight:600;text-align:center}
+.dx{position:absolute;top:-12px;right:-12px;width:34px;height:34px;border-radius:50%;border:3px solid var(--line);background:#fff;color:#1d1a3a;font-weight:700;font-size:18px;line-height:1}
+.dx.del{font-size:14px}
+@media(max-width:560px){.dslot{grid-template-columns:60px minmax(0,1fr)}.dclk svg{width:60px;height:60px}.dbox{grid-column:1/-1}}
+@media(max-width:820px){.dgrid{grid-template-columns:minmax(0,1fr)}.dside{top:0;z-index:5;padding:10px;border-radius:0 0 22px 22px}.dside h2{display:none}.dtray{grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}.dtray .dact{font-size:12px;padding:4px 2px;border-width:2px;box-shadow:0 3px 0 var(--line)}.dtray .dact svg{width:40px;height:40px}.dtray .dact .jp{display:none}.dtools{margin-top:8px;display:flex;flex-wrap:nowrap}.dtools .btn{min-height:40px;font-size:14px;padding:4px 10px;flex:1}.dtools .btn svg{width:18px;height:18px}#dmsg{margin:6px 0 0;min-height:0}}
+.dghost{position:fixed;left:0;top:0;z-index:80;pointer-events:none;width:88px;height:88px;background:#fff;border:3px solid var(--line);border-radius:18px;filter:drop-shadow(0 6px 6px rgba(0,0,0,.3))}.dghost svg{width:100%;height:100%}.slb h2{color:#fff}
 div.rst{text-align:center;margin-top:18px}.rstq{max-width:34em;margin:10px auto;background:var(--card);border:3px solid var(--line);border-radius:22px;padding:14px 18px;box-shadow:0 6px 0 var(--line);font-weight:600}.btn.red{background:#e8302a;color:#fff}
 #slart{display:flex;justify-content:center;gap:24px}#slart .bub2{width:150px;height:150px;border-radius:50%;background:#fff;border:3px solid var(--line);box-shadow:0 7px 0 var(--line);display:grid;place-items:center;color:#e8458b}#slart .bub2 svg{width:90px;height:90px}#slart .bub2:last-child{color:#2f6bff}
 .sl-ear{display:flex;justify-content:center;margin:8px 0 16px}.sl-ear .btn{display:inline-flex;align-items:center;gap:10px;font-size:22px;padding:14px 26px}.sl-ear svg{width:40px;height:40px}
@@ -218,6 +243,7 @@ div.rst{text-align:center;margin-top:18px}.rstq{max-width:34em;margin:10px auto;
   <nav class="nav">
     <div class="langs" role="group" aria-label="Language / ことば"><button data-lang="en">EN</button><button data-lang="ja" lang="ja">日本語</button><button data-lang="mix">EN + 日本語</button></div>
     <button class="chip" data-go="learn" data-t="learn">Practice clock</button>
+    <button class="chip" data-go="day"><span data-t="dayrun">My day</span></button>
     <button class="chip" data-go="speak" id="schip" hidden><span data-t="slrun">Speak &amp; listen</span></button>
     <button class="chip" data-go="badges"><span id="bico"></span><span data-t="badges">Badges</span> <b id="bc">0</b></button>
     <span class="chip" title="Stars collected"><span id="sico"></span><b id="sc">0</b></span>
@@ -252,6 +278,13 @@ div.rst{text-align:center;margin-top:18px}.rstq{max-width:34em;margin:10px auto;
         <div class="rstq" hidden role="alertdialog"><p data-t="rstq">Start again from the beginning?</p>
           <div class="next"><button class="btn red rst-yes" data-t="rsty">Yes, reset everything</button><button class="btn alt rst-no" data-t="rstn">Cancel</button></div></div>
         <p class="rstdone" role="status" aria-live="polite" style="font-weight:700;min-height:1.4em"></p></div>
+    </div>
+  </div>
+  <div class="band dayb">
+    <div class="wrap mbw">
+      <div><h2 data-t="dayrun">My day</h2><p data-t="dayp">Make a picture schedule of your day.</p>
+        <div class="cta"><button class="btn" id="dopen"></button></div></div>
+      <div id="dayart" aria-hidden="true"></div>
     </div>
   </div>
   <div class="band slb">
@@ -306,6 +339,17 @@ div.rst{text-align:center;margin-top:18px}.rstq{max-width:34em;margin:10px auto;
   <p id="slhow" style="font-size:19px;font-weight:600"></p>
   <p class="bubble" id="slnote" style="max-width:46em"></p>
   <div class="levels" id="sllevels"></div>
+</section>
+
+<section id="day" class="view wrap" hidden>
+  <h1 data-t="dayrun">My day</h1>
+  <p id="dhow" style="color:var(--soft)"></p>
+  <div class="dgrid">
+    <div class="dside"><h2 id="dpicsh"></h2><div class="dtray" id="dtray"></div>
+      <div class="dtools"><button class="btn blue sm" id="dread"></button><button class="btn alt sm" id="dadd"></button><button class="btn alt sm" id="dclear"></button></div>
+      <p id="dmsg" role="status" aria-live="polite" style="font-weight:700;min-height:1.4em"></p></div>
+    <div><h2 id="dschh"></h2><div class="dlist" id="dlist"></div></div>
+  </div>
 </section>
 
 <section id="badges" class="view wrap" hidden>
@@ -496,6 +540,7 @@ const BADGES=[
   {id:'fast',name:tr('Quick tick','すばやい チクタク'),d:tr('Answer 10 questions in under 4 seconds','4びょう いないに 10かい せいかい'),c:'#00a2d6',g:'⚡',ok:s=>s.fast>=10},
   {id:'jar',name:tr('Star jar','ほしの びん'),d:tr('Collect 50 stars','ほしを 50こ あつめる'),c:'#f59f00',g:'50',ok:s=>s.total>=50},
   {id:'tower',name:tr('Star tower','ほしの タワー'),d:tr('Collect 200 stars','ほしを 200こ あつめる'),c:'#c77700',g:'200',ok:s=>s.total>=200},
+  {id:'day',name:tr('Day planner','よてい めいじん'),d:tr('Put 6 pictures on your day schedule','よていに えを 6まい おく'),c:'#2fb36a',g:'☀',ok:s=>s.dayDone},
   {id:'explore',name:tr('Clock explorer','とけい たんけんか'),d:tr('Play with the practice clock','れんしゅう どけいで あそぶ'),c:'#8a5a44',g:'?',ok:s=>s.explored},
   {id:'ear',name:tr('Good listener','ききじょうず','듣기 대장'),d:tr('Get 10 listening questions right','きく もんだいで 10かい せいかい','듣기 문제 10개 맞히기'),c:'#e8458b',g:'♪',ok:s=>s.heard>=10},
   {id:'mic',name:tr('Clear speaker','はなしじょうず','말하기 대장'),d:tr('Say 10 times correctly out loud','こえで 10かい ただしく いう','소리 내어 10번 맞게 말하기'),c:'#ff7a1a',g:'Aa',ok:s=>s.said>=10},
@@ -505,13 +550,13 @@ function medal(b,got){const u=++UID;const c=got?b.c:'#9a96ad',fs=b.g.length>2?24
   return `<svg viewBox="0 0 100 112" aria-hidden="true"><defs><radialGradient id="mdsh${u}" cx=".35" cy=".3" r=".75"><stop offset="0" stop-color="#fff" stop-opacity=".35"/><stop offset=".55" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".28"/></radialGradient></defs><path d="M30 60l-10 48 16-8 10 12 8-46z" fill="${got?'#ff5a5f':'#bbb'}"/><path d="M70 60l10 48-16-8-10 12-8-46z" fill="${got?'#2f6bff':'#ccc'}"/><circle cx="50" cy="46" r="42" fill="${c}" stroke="#1d1a3a" stroke-width="4"/><circle cx="50" cy="46" r="42" fill="url(#mdsh${u})"/><circle cx="50" cy="46" r="33" fill="none" stroke="#fff" stroke-width="3" stroke-dasharray="4 5" opacity=".7"/><ellipse cx="38" cy="26" rx="18" ry="9" transform="rotate(-25 38 26)" fill="#fff" opacity=".35"/><text x="50" y="${46+fs*.36}" font-size="${fs}" font-weight="700" fill="#fff" text-anchor="middle" font-family="Fredoka,sans-serif">${got?b.g:'?'}</text></svg>`}
 
 /* ---------- state ---------- */
-const def=()=>({stars:[0,0,0,0,0],unlocked:1,total:0,badges:{},best:0,streak:0,sets:0,fast:0,perfect:0,explored:false,sound:true,voice:true,hm:true,hp:false,lang:'en',sl:false,slUnl:1,slStars:[0,0,0,0,0],heard:0,said:0,mDone:[],skin:'red',skins:['red'],mSeen:[]});
+const def=()=>({stars:[0,0,0,0,0],unlocked:1,total:0,badges:{},best:0,streak:0,sets:0,fast:0,perfect:0,explored:false,sound:true,voice:true,hm:true,hp:false,lang:'en',sl:false,slUnl:1,slStars:[0,0,0,0,0],heard:0,said:0,day:[],dayDone:false});
 let S=def(),R=null,LT=180,view='home';
 function save(){try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}}
 
 /* ---------- views ---------- */
 function go(v){view=v;$$('.view').forEach(s=>s.hidden=s.id!==v);window.scrollTo(0,0);
-  if(v==='home')renderHome();if(v==='badges')renderBadges();if(v==='learn')openLearn();if(v==='speak')slMap();slStop();
+  if(v==='home')renderHome();if(v==='badges')renderBadges();if(v==='learn')openLearn();if(v==='speak')slMap();if(v==='day')dayOpen();slStop();
   if(v!=='play')R=null;try{speechSynthesis.cancel()}catch(e){}}
 function header(){$('#sc').textContent=S.total;$('#bc').textContent=Object.keys(S.badges).length+'/'+BADGES.length;
   $('#snd').innerHTML=spk(S.sound)+show(S.sound?tr('Sound on','おと オン'):tr('Sound off','おと オフ'));
@@ -520,7 +565,7 @@ function header(){$('#sc').textContent=S.total;$('#bc').textContent=Object.keys(
 function applyLang(){document.documentElement.lang=LANGS[S.lang].length===1?LANGS[S.lang][0]:'en';
   $$('[data-t]').forEach(e=>e.innerHTML=show(T[e.dataset.t]));$$('[data-lang]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.lang===S.lang)));
   $('#hhear').innerHTML=spk(1)+show(T.listen);header();renderHome();
-  if(view==='badges')renderBadges();if(view==='learn')drawLearn();slBand();if(view==='speak')slMap();
+  if(view==='badges')renderBadges();if(view==='learn')drawLearn();slBand();dayLang();if(view==='speak')slMap();
   if(view==='play'&&R&&R.q&&!R.q.done&&R.i<10)next()}
 
 let hsvg;
@@ -769,6 +814,89 @@ function slQ(l,t,type){const st=$('#stage'),w=TW(t),sayBtn=`<button class="say" 
   $('#qsay').addEventListener('click',()=>speak(R.q.ins));
   if(type==='speak')setTimeout(()=>{if(R&&R.q&&R.q.t===t&&!R.q.done)say(R.q.ins)},R.i===0?300:150)}
 
+/* ---------- my day: daily routine schedule ---------- */
+const DAYX={
+  run:tr('My day','わたしの いちにち'),
+  p:tr('Make a picture schedule of your day. Drag pictures like waking up, brushing teeth and bedtime onto the right times.','いちにちの よていを えで つくろう。おきる、はみがき、ねる などの えを じかんの ところに ドラッグしてね。'),
+  open:tr('Plan my day','よていを つくる'),
+  how:tr('Drag a picture onto a time, or tap a picture and then tap a time. Drag a picture off the schedule to take it away. Use − and + to change a time.','えを じかんの ところに ドラッグしてね。えを タップしてから じかんを タップしても いいよ。そとに ドラッグすると とれるよ。− と + で じかんを かえられるよ。'),
+  pics:tr('Pictures','え'),sched:tr('My schedule','よてい'),
+  read:tr('Read my day','よていを よむ'),clear:tr('Clear pictures','えを ぜんぶ とる'),add:tr('Add a time','じかんを たす'),
+  drop:tr('Drop a picture here','ここに えを おいてね'),del:tr('Remove this time','この じかんを けす'),
+  empty:tr('Your schedule is empty. Drag some pictures onto the times first!','まだ えが ないよ。さきに えを じかんの ところに おいてね！'),
+  pick:tr('Now tap a time to put it there.','つぎに じかんを タップしてね。'),
+  parts:{morning:tr('Morning','あさ'),afternoon:tr('Afternoon','ひる'),evening:tr('Evening','ゆうがた'),night:tr('Night','よる')}
+};
+T.dayrun=DAYX.run;T.dayp=DAYX.p;
+const DAYP=t=>{const h=Math.floor(t/60);return h>=5&&h<12?'morning':h>=12&&h<17?'afternoon':h>=17&&h<20?'evening':'night'};
+const SUNI={morning:'<svg viewBox="0 0 24 24"><circle cx="12" cy="14" r="5" fill="#ffc93c" stroke="#b88414"/><path d="M12 4v3M4 14h3M17 14h3M6.3 8.3l2 2M17.7 8.3l-2 2" stroke="#ff8a3d" stroke-width="2" stroke-linecap="round"/><path d="M2 19h20" stroke="#1d1a3a" stroke-width="2" stroke-linecap="round"/></svg>',
+  afternoon:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="5.5" fill="#ffc93c" stroke="#b88414"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2" stroke="#ff8a3d" stroke-width="2" stroke-linecap="round"/></svg>',
+  evening:'<svg viewBox="0 0 24 24"><path d="M6 17a6 6 0 0 1 12 0z" fill="#ff8a3d" stroke="#c4561a"/><path d="M2 17h20M4 21h16" stroke="#1d1a3a" stroke-width="2" stroke-linecap="round"/></svg>',
+  night:'<svg viewBox="0 0 24 24"><path d="M15 3a9 9 0 1 0 6 13A7 7 0 0 1 15 3z" fill="#ffe27a" stroke="#b88414"/><circle cx="6" cy="6" r="1" fill="#ffe27a"/><circle cx="9" cy="3" r=".8" fill="#ffe27a"/></svg>'};
+/* original picture cards, drawn in the game's own style */
+const ACTS={
+  wake:{n:tr('Wake up','おきる'),s:'<rect x="6" y="36" width="52" height="14" rx="4" fill="#7b5cff" stroke="#1d1a3a" stroke-width="2.5"/><rect x="6" y="30" width="14" height="10" rx="4" fill="#fff" stroke="#1d1a3a" stroke-width="2.5"/><path d="M6 50v6M58 50v6" stroke="#1d1a3a" stroke-width="3" stroke-linecap="round"/><circle cx="44" cy="17" r="8" fill="#ffc93c" stroke="#b88414" stroke-width="2"/><path d="M44 4v3M32 17h-3M59 17h-3M35 8l2 2M53 8l-2 2" stroke="#ff8a3d" stroke-width="2.5" stroke-linecap="round"/>'},
+  teeth:{n:tr('Brush teeth','はみがき'),s:'<rect x="8" y="34" width="40" height="8" rx="4" fill="#2f6bff" stroke="#1d1a3a" stroke-width="2.5" transform="rotate(-30 28 38)"/><rect x="40" y="14" width="16" height="10" rx="3" fill="#fff" stroke="#1d1a3a" stroke-width="2.5" transform="rotate(-30 48 19)"/><path d="M42 12l2 -4M46 10l2 -4M50 8l2 -4" stroke="#7fd3ff" stroke-width="2.5" stroke-linecap="round"/><circle cx="18" cy="52" r="4" fill="#bfeaff" stroke="#2f8fd6" stroke-width="1.5"/><circle cx="27" cy="55" r="3" fill="#bfeaff" stroke="#2f8fd6" stroke-width="1.5"/>'},
+  dress:{n:tr('Get dressed','きがえる'),s:'<path d="M22 10l-14 8 6 12 6-3v27h24V27l6 3 6-12-14-8c-2 5-6 7-10 7s-8-2-10-7z" fill="#ff5a5f" stroke="#1d1a3a" stroke-width="2.5" stroke-linejoin="round"/><path d="M26 14c2 3 4 4 6 4s4-1 6-4" stroke="#fff" stroke-width="2" fill="none" opacity=".7"/>'},
+  breakfast:{n:tr('Breakfast','あさごはん'),s:'<path d="M8 30h48c0 14-10 24-24 24S8 44 8 30z" fill="#ffb703" stroke="#1d1a3a" stroke-width="2.5"/><ellipse cx="32" cy="30" rx="24" ry="5" fill="#fff6e0" stroke="#1d1a3a" stroke-width="2.5"/><circle cx="24" cy="29" r="3" fill="#c77700"/><circle cx="34" cy="28" r="3" fill="#c77700"/><circle cx="41" cy="30" r="2.5" fill="#c77700"/><path d="M46 8l-8 22" stroke="#9a97b3" stroke-width="4" stroke-linecap="round"/>'},
+  school:{n:tr('School','がっこう'),s:'<path d="M8 28L32 12l24 16z" fill="#ff5a5f" stroke="#1d1a3a" stroke-width="2.5" stroke-linejoin="round"/><rect x="12" y="28" width="40" height="28" fill="#ffe27a" stroke="#1d1a3a" stroke-width="2.5"/><rect x="27" y="40" width="10" height="16" fill="#8a4a1c" stroke="#1d1a3a" stroke-width="2"/><rect x="16" y="33" width="8" height="7" fill="#bfe8ff" stroke="#1d1a3a" stroke-width="1.5"/><rect x="40" y="33" width="8" height="7" fill="#bfe8ff" stroke="#1d1a3a" stroke-width="1.5"/><circle cx="32" cy="22" r="3.5" fill="#fff" stroke="#1d1a3a" stroke-width="1.5"/><path d="M32 4v8M32 4h8v5h-8" fill="#5cc93b" stroke="#1d1a3a" stroke-width="1.8"/>'},
+  lunch:{n:tr('Lunch','ひるごはん'),s:'<path d="M8 40L32 16l24 24z" fill="#ffd9a0" stroke="#1d1a3a" stroke-width="2.5" stroke-linejoin="round"/><path d="M11 40h42l-2 6H13z" fill="#5cc93b" stroke="#1d1a3a" stroke-width="2"/><path d="M13 46h38l-2 5H15z" fill="#ff5a5f" stroke="#1d1a3a" stroke-width="2"/><path d="M15 51h34v4H15z" fill="#ffd9a0" stroke="#1d1a3a" stroke-width="2"/>'},
+  play:{n:tr('Play time','あそぶ'),s:'<circle cx="30" cy="34" r="20" fill="#2f6bff" stroke="#1d1a3a" stroke-width="2.5"/><path d="M12 28c10 4 26 4 36 0M14 44c10-4 22-4 32 0" stroke="#ffc93c" stroke-width="4" fill="none"/><path d="M30 14v40" stroke="#fff" stroke-width="3"/><circle cx="23" cy="25" r="4" fill="#fff" opacity=".45"/>'},
+  homework:{n:tr('Homework','しゅくだい'),s:'<rect x="10" y="12" width="34" height="44" rx="3" fill="#fff" stroke="#1d1a3a" stroke-width="2.5"/><path d="M16 22h22M16 30h22M16 38h14" stroke="#9a97b3" stroke-width="2.5" stroke-linecap="round"/><path d="M52 14l6 6-24 24-8 2 2-8z" fill="#ffc93c" stroke="#1d1a3a" stroke-width="2.5" stroke-linejoin="round"/><path d="M48 18l6 6" stroke="#1d1a3a" stroke-width="2"/>'},
+  dinner:{n:tr('Dinner','ばんごはん'),s:'<ellipse cx="32" cy="38" rx="24" ry="14" fill="#fff" stroke="#1d1a3a" stroke-width="2.5"/><ellipse cx="32" cy="37" rx="15" ry="8" fill="#ff8a3d" stroke="#c4561a" stroke-width="2"/><circle cx="27" cy="35" r="3" fill="#5cc93b"/><circle cx="36" cy="37" r="3" fill="#5cc93b"/><path d="M6 16v14M3 16v8M9 16v8M3 24h6M58 14c-4 0-4 10 0 12v18" stroke="#9a97b3" stroke-width="2.5" fill="none" stroke-linecap="round"/>'},
+  bath:{n:tr('Bath time','おふろ'),s:'<path d="M6 32h52v6c0 10-8 16-18 16H24C14 54 6 48 6 38z" fill="#fff" stroke="#1d1a3a" stroke-width="2.5"/><path d="M8 34h48" stroke="#7fd3ff" stroke-width="4"/><circle cx="20" cy="26" r="6" fill="#e3f6ff" stroke="#7fbfe0" stroke-width="2"/><circle cx="31" cy="23" r="7" fill="#e3f6ff" stroke="#7fbfe0" stroke-width="2"/><circle cx="43" cy="26" r="5" fill="#e3f6ff" stroke="#7fbfe0" stroke-width="2"/><path d="M14 54l-3 5M50 54l3 5" stroke="#1d1a3a" stroke-width="3" stroke-linecap="round"/><path d="M52 32V12a4 4 0 0 0-8 0" stroke="#9a97b3" stroke-width="3" fill="none"/>'},
+  story:{n:tr('Story time','えほん'),s:'<path d="M32 16c-8-5-18-5-26-2v38c8-3 18-3 26 2z" fill="#14a3a3" stroke="#1d1a3a" stroke-width="2.5" stroke-linejoin="round"/><path d="M32 16c8-5 18-5 26-2v38c-8-3-18-3-26 2z" fill="#2fc2c0" stroke="#1d1a3a" stroke-width="2.5" stroke-linejoin="round"/><path d="M12 24c5-1 10-1 14 1M12 32c5-1 10-1 14 1M38 25c4-2 9-2 14-1M38 33c4-2 9-2 14-1" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"/>'},
+  sleep:{n:tr('Sleep','ねる'),s:'<path d="M40 8a20 20 0 1 0 14 32A16 16 0 0 1 40 8z" fill="#ffe27a" stroke="#b88414" stroke-width="2.5"/><text x="44" y="22" font-size="11" font-weight="700" fill="#2f6bff" font-family="Fredoka,sans-serif">z</text><text x="51" y="14" font-size="9" font-weight="700" fill="#2f6bff" font-family="Fredoka,sans-serif">z</text><circle cx="14" cy="12" r="2" fill="#ffc93c"/><circle cx="56" cy="52" r="1.6" fill="#ffc93c"/>'}
+};
+const DAYDEF=()=>[420,435,450,465,720,900,960,1080,1140,1170,1200].map(t=>({t,a:null}));
+const actSvg=k=>`<svg viewBox="0 0 64 64" aria-hidden="true">${ACTS[k].s}</svg>`;
+const dig24=t=>digital(t%720===0&&t>=720?720:t);
+function dayWords(t){return TW(t)}
+function daySay(i){const d=S.day[i];if(!d||!d.a)return;const w=TW(d.t),a=ACTS[d.a].n,pt=DAYX.parts[DAYP(d.t)];
+  speak(tr('At '+w.en+' in the '+pt.en.toLowerCase()+': '+a.en+'.',pt.ja+'の '+w.ja+'：'+a.ja+'。'))}
+function dayOpen(){header();if(!Array.isArray(S.day)||!S.day.length)S.day=DAYDEF();dayDraw()}
+function dayDraw(){$('#dhow').innerHTML=show(DAYX.how);
+  $('#dtray').innerHTML=Object.keys(ACTS).map(k=>`<button class="dact${DSEL===k?' on':''}" data-act="${k}" aria-label="${ACTS[k].n.en}">${actSvg(k)}<span>${show(ACTS[k].n)}</span></button>`).join('');
+  S.day.sort((a,b)=>a.t-b.t);let last='';
+  $('#dlist').innerHTML=S.day.map((d,i)=>{const pt=DAYP(d.t),head=pt!==last?`<h3 class="dpart dp-${pt}">${SUNI[pt]}${show(DAYX.parts[pt])}</h3>`:'';last=pt;
+    return `${head}<div class="dslot dp-${pt}" data-slot="${i}"><div class="dclk">${lvClockT(d.t)}</div>
+      <div class="dtime"><b>${digital(d.t)}</b><small>${show(TW(d.t))}</small><span class="dadj"><button data-dt="${i}" data-by="-15" aria-label="15 minutes earlier">−</button><button data-dt="${i}" data-by="15" aria-label="15 minutes later">+</button></span></div>
+      <div class="dbox">${d.a?`<button class="dact placed" data-act="${d.a}" data-from="${i}" aria-label="${ACTS[d.a].n.en} at ${digital(d.t)}">${actSvg(d.a)}<span>${show(ACTS[d.a].n)}</span></button><button class="dx" data-dx="${i}" aria-label="Take the picture away">×</button>`
+        :`<span class="dph">${show(DAYX.drop)}</span><button class="dx del" data-ddel="${i}" aria-label="${DAYX.del.en}" title="${DAYX.del.en}">🗑</button>`}</div></div>`}).join('');
+  $('#dmsg').innerHTML=''}
+function lvClockT(t){const m=t%60,h=Math.floor(t/60)%12;return clockSVG(t).replace('class="mh" data-hand="m"',`class="mh" data-hand="m" transform="rotate(${m*6} 100 100)"`).replace('class="hh" data-hand="h"',`class="hh" data-hand="h" transform="rotate(${(h*60+m)/2} 100 100)"`)}
+let DSEL=null,DD=null,DSUP=0;
+function dayPlace(i,k,from){const d=S.day[i];if(from!=null&&from!==i){const old=d.a;d.a=k;S.day[from].a=old}else d.a=k;
+  DSEL=null;save();tone(660,.06,'triangle',.1);dayDraw();daySay(S.day.indexOf(d));dayBadge()}
+function dayBadge(){if(S.day.filter(d=>d.a).length>=6&&!S.dayDone){S.dayDone=true;save();award()}}
+function daySlotAt(x,y){const e=document.elementFromPoint(x,y);return e&&e.closest('.dslot')}
+function dayBind(){
+  $('#day').addEventListener('pointerdown',e=>{const c=e.target.closest('[data-act]');if(!c||e.button>0)return;DD={k:c.dataset.act,from:c.dataset.from!=null?+c.dataset.from:null,x0:e.clientX,y0:e.clientY,on:false,id:e.pointerId}});
+  window.addEventListener('pointermove',e=>{const d=DD;if(!d||e.pointerId!==d.id)return;
+    if(!d.on){if(Math.hypot(e.clientX-d.x0,e.clientY-d.y0)<8)return;d.on=true;const g=document.createElement('div');g.className='dghost';g.innerHTML=actSvg(d.k);document.body.appendChild(g);d.g=g;tone(520,.05,'triangle',.08)}
+    e.preventDefault();d.g.style.transform=`translate(${e.clientX-44}px,${e.clientY-44}px)`;d.cx=e.clientX;d.cy=e.clientY;
+    if(!d.raf){const loop=()=>{if(DD!==d||!d.on){d.raf=0;return}const H=innerHeight,E=70,v=d.cy>H-E?(d.cy-(H-E))/3:d.cy<E?-(E-d.cy)/3:0;if(v){scrollBy(0,v);$$('.dslot.hl').forEach(x=>x.classList.remove('hl'));const sl=daySlotAt(d.cx,d.cy);if(sl)sl.classList.add('hl')}d.raf=requestAnimationFrame(loop)};d.raf=requestAnimationFrame(loop)}
+    $$('.dslot.hl').forEach(x=>x.classList.remove('hl'));const sl=daySlotAt(e.clientX,e.clientY);if(sl)sl.classList.add('hl')},{passive:false});
+  const end=e=>{const d=DD;if(!d||e.pointerId!==d.id)return;DD=null;if(!d.on)return;DSUP=performance.now();d.g.remove();$$('.dslot.hl').forEach(x=>x.classList.remove('hl'));
+    if(e.type==='pointercancel')return;const sl=daySlotAt(e.clientX,e.clientY);
+    if(sl)dayPlace(+sl.dataset.slot,d.k,d.from);else if(d.from!=null){S.day[d.from].a=null;save();tick();dayDraw()}};
+  window.addEventListener('pointerup',end);window.addEventListener('pointercancel',end);
+  $('#day').addEventListener('click',e=>{if(DSUP&&performance.now()-DSUP<300){DSUP=0;return}DSUP=0;
+    const dt=e.target.closest('[data-dt]');if(dt){const d=S.day[+dt.dataset.dt];d.t=mod(d.t+(+dt.dataset.by),1440);save();tick();dayDraw();return}
+    const dx=e.target.closest('[data-dx]');if(dx){S.day[+dx.dataset.dx].a=null;save();tick();dayDraw();return}
+    const dl=e.target.closest('[data-ddel]');if(dl){S.day.splice(+dl.dataset.ddel,1);save();tick();dayDraw();return}
+    const c=e.target.closest('[data-act]');
+    if(c&&c.dataset.from!=null){daySay(+c.dataset.from);return}
+    if(c){DSEL=DSEL===c.dataset.act?null:c.dataset.act;dayDraw();if(DSEL){$('#dmsg').innerHTML=show(DAYX.pick);say(cat(ACTS[DSEL].n,tr('. ','。'),DAYX.pick))}return}
+    const sl=e.target.closest('.dslot');if(sl&&DSEL){dayPlace(+sl.dataset.slot,DSEL,null);return}});
+  $('#dread').onclick=()=>{const L=S.day.filter(d=>d.a);if(!L.length){$('#dmsg').innerHTML=show(DAYX.empty);say(DAYX.empty);return}
+    speak(cat(...L.map(d=>{const w=TW(d.t),a=ACTS[d.a].n;return tr('At '+w.en+', '+a.en.toLowerCase()+'. ',w.ja+'、'+a.ja+'。')})))};
+  $('#dclear').onclick=()=>{S.day.forEach(d=>d.a=null);DSEL=null;save();dayDraw()};
+  $('#dadd').onclick=()=>{const t=S.day.length?mod(S.day[S.day.length-1].t+60,1440):480;S.day.push({t,a:null});save();tick();dayDraw()};
+  $('#dopen').onclick=()=>go('day')}
+
+function dayLang(){$('#dopen').innerHTML=show(DAYX.open);$('#dpicsh').innerHTML=show(DAYX.pics);$('#dschh').innerHTML=show(DAYX.sched);$('#dread').innerHTML=spk(1)+show(DAYX.read);$('#dadd').innerHTML='+ '+show(DAYX.add);$('#dclear').innerHTML=show(DAYX.clear);if(view==='day')dayDraw()}
+
 /* ---------- boot ---------- */
 function start(d){let ls=null;try{ls=JSON.parse(localStorage.getItem(K))}catch(e){}
   S=Object.assign(def(),ls||{},(d&&d.S)||{});if(!Array.isArray(S.stars)||S.stars.length!==5)S.stars=[0,0,0,0,0];if(!Array.isArray(S.slStars)||S.slStars.length!==5)S.slStars=[0,0,0,0,0];if(!LANGS[S.lang])S.lang='en';
@@ -803,6 +931,7 @@ function start(d){let ls=null;try{ls=JSON.parse(localStorage.getItem(K))}catch(e
   $('#stog').onclick=()=>{S.sl=!S.sl;save();slBand();header();if(S.sl){happy();say(SLX.p,'nar')}};
   $('#splayb').onclick=()=>go('speak');
   $('#slart').innerHTML=`<div class="bub2">${EAR}</div><div class="bub2">${MIC}</div>`;
+  $('#dayart').innerHTML=['wake','school','dinner','sleep'].map(k=>`<div>${actSvg(k)}</div>`).join('');dayBind();
   go('home');applyLang()}
 const h=window.claude?.hot;h?.ready?h.ready(start):start(h?.data??{});
 })();
