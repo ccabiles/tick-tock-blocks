@@ -12,14 +12,14 @@ Play it at https://ccabiles.github.io/tick-tock-blocks/
 - Stars, streaks and 17 achievement badges
 - Practice clock with draggable hands, the digital time and the time in words
 - Read-aloud instructions for children who can't read yet
-- English, Japanese, Korean, or English mixed with Japanese or Korean
+- English, Japanese, or English mixed with Japanese
 - Grown-ups button to reset all progress
 
 ## Speak & listen (optional)
 
 Turn it on from the home page. Each round mixes listening questions (hear a time, tap the matching
 clock or digital time) with speaking questions (look at a clock, press the microphone and say the time).
-Answers can be spoken in English, Japanese or Korean.
+Answers can be spoken in English or Japanese.
 
 Speaking needs a browser with speech recognition (Chrome, Edge or Safari) and the game opened from
 its own web address. Elsewhere, every question becomes a listening question.
